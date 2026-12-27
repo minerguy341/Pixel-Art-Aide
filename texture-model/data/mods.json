@@ -1,0 +1,2252 @@
+[
+ {
+  "slug": "colorful-hearts",
+  "title": "Colorful Hearts",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/colorful-hearts",
+  "source": "https://github.com/Terrails/colorful-hearts",
+  "reject": "no block/item textures",
+  "authors": [
+   "Terrails"
+  ],
+  "version": "26.2.0.0",
+  "mc": "26.2",
+  "url": "https://cdn.modrinth.com/data/wQfMUdZT/versions/zOFPqPBG/colorfulhearts-neoforge-26.2-26.2.0.0.jar",
+  "sha512": "749a1411618ad89381f67556f6bcb224afecd571aa20989bf7a1d6833358a424a38774ac289dcc951b58e699ce209e3220ed42eaa7f1a428aba5c8cbbe711ac0",
+  "textures": 0
+ },
+ {
+  "slug": "biome-replacer",
+  "title": "Biome Replacer",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/biome-replacer",
+  "source": "https://github.com/WerDei/Biome-Replacer",
+  "reject": "no block/item textures",
+  "authors": [
+   "werdei",
+   "LegendarySpy"
+  ],
+  "version": "3.1-newt-fabric",
+  "mc": "26.3",
+  "url": "https://cdn.modrinth.com/data/DAXbR0Wj/versions/RFvpvuiP/biomereplacer-3.1-newt-fabric.jar",
+  "sha512": "ec216b9d9d8f8d0841be4bf809cdb3cfc8409e4d694856b30b194590821a4eed55b7ec134b19bb97f503e9675bbbb728315688a2ffcd64b97ee5236ed651e1a1",
+  "textures": 0
+ },
+ {
+  "slug": "bl4cks-sit",
+  "title": "Sit",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/bl4cks-sit",
+  "source": "https://github.com/bl4ckscor3/Sit",
+  "reject": "no block/item textures",
+  "authors": [
+   "bl4ckscor3"
+  ],
+  "version": "v1.5.3",
+  "mc": "26.4.1",
+  "url": "https://cdn.modrinth.com/data/VKXzIykF/versions/QuhCT2SB/sit-fabric-26.4.1-1.5.3.jar",
+  "sha512": "3d48aa69ca22d82400133599ddce78ce337672f6fa18354f8e5600a31b46607667f49b54b3249444a51ff11854976c1122f0725ed98a7a8b2df2854298ff496f",
+  "textures": 0
+ },
+ {
+  "slug": "cobblefurnies",
+  "title": "CobbleFurnies",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/cobblefurnies",
+  "source": "https://github.com/LunazStudios/CobbleFurnies",
+  "reject": "licence wording: LICENSE: All Rights Reserved",
+  "authors": [
+   "LunazStudios"
+  ],
+  "version": "1.2.1-26.3",
+  "mc": "26.3",
+  "url": "https://cdn.modrinth.com/data/AXY1OO9m/versions/OzhVwZs9/CobbleFurnies-Fabric-26.3-1.2.1.jar",
+  "sha512": "364d491e5c9e82a5bac3b9cd7211b132b1ff7b0dcd1e0131fad54c1b020419d4ff85b3fd9895942212dd0cfc6c4a39a39910b860d5e2c267d58da7eac77987a4",
+  "textures": 648
+ },
+ {
+  "slug": "automobility",
+  "title": "Automobility",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/automobility",
+  "source": "https://github.com/FoundationGames/Automobility",
+  "reject": null,
+  "authors": [
+   "FoundationGames"
+  ],
+  "version": "0.5.0.h",
+  "mc": "1.21.1",
+  "url": "https://cdn.modrinth.com/data/rqIsPf9F/versions/PHugwn1A/automobility-0.5.0.h%2B1.21.1-neoforge.jar",
+  "sha512": "45bc68d503767a2544f8d8b4eadfa57094d65af22753273222cac0375ae314a1e2adb052d6b5e616230c490e51bd28135abc4ab7624c1e9f979c9b294bc49cef",
+  "textures": 22
+ },
+ {
+  "slug": "chatanimation",
+  "title": "Chat Animation [Smooth Chat]",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/chatanimation",
+  "source": "https://github.com/Ezzenix/ChatAnimation",
+  "reject": "no block/item textures",
+  "authors": [
+   "Ezzenix"
+  ],
+  "version": "1.3.7+neoforge-26.4",
+  "mc": "26.4.1",
+  "url": "https://cdn.modrinth.com/data/DnNYdJsx/versions/yL5Y8K3B/chatanimation-neoforge-1.3.7%2Bmc26.4.jar",
+  "sha512": "c63e533410a797fed6319fba562c7051b7ef96a9ee8ca8bcb7c0e2cdc2bc731eebd7594328d677eeb5fd1c47c33f0a29a5a0ac971897bc55d64f3f77bb4f5a81",
+  "textures": 0
+ },
+ {
+  "slug": "bridging-mod",
+  "title": "Bridging Mod",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/bridging-mod",
+  "source": "https://github.com/squeeglii/BridgingMod",
+  "reject": "no block/item textures",
+  "authors": [
+   "CG360"
+  ],
+  "version": "2.7.1+26.3.neoforge",
+  "mc": "26.3",
+  "url": "https://cdn.modrinth.com/data/lO3s8hjs/versions/68WrYCI6/BridgingMod-2.7.1%2B26.3.neoforge-release.jar",
+  "sha512": "fae17139a86f037534ead5c22399bb8feed3c682a5decc42866b61730dac17b3f8e0393b04521333d4ffc4ab4e2a38e046f2baaf8a9bf63f3bb768421840a7a0",
+  "textures": 0
+ },
+ {
+  "slug": "betternether",
+  "title": "BetterNether",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/betternether",
+  "source": "https://github.com/quiqueck/BetterNether",
+  "reject": "licence wording: LICENSE: ASSETS for a Listing) are licensed under CC BY",
+  "authors": [],
+  "version": "21.800.6",
+  "mc": "1.21.8",
+  "url": "https://cdn.modrinth.com/data/MpzVLzy5/versions/o2g95Ikr/better-nether-21.800.6.jar",
+  "sha512": "6be8449975680749c9b4620201b8f97af630f3e59ba9bfbbe1b081f3981d7a026659f15a271b13983cbbeebb271592a41d52e04a7af9e63982b2a6ae75c1bfd4",
+  "textures": 843
+ },
+ {
+  "slug": "better-f1-reborn",
+  "title": "Better F1 Reborn",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/better-f1-reborn",
+  "source": "https://github.com/MovTery/Better-F1-Reborn",
+  "reject": "no block/item textures",
+  "authors": [
+   "MovTery"
+  ],
+  "version": "1.3",
+  "mc": "26.4",
+  "url": "https://cdn.modrinth.com/data/2JIeCmxb/versions/bPg0KS3S/betterf1-fabric-26.4-1.3.jar",
+  "sha512": "e04ee2be51ac7c3f580d43424f074c9ba39fb1e8168a7f21bc0a0e9af96eb27ec85460982f93672ae3799f7851c11d102377859d23d687747679a6ebfd0f444b",
+  "textures": 0
+ },
+ {
+  "slug": "eating-animation",
+  "title": "Eating Animation",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/eating-animation",
+  "source": "https://github.com/Theoness1/EatingAnimation",
+  "reject": null,
+  "authors": [
+   "PinkGoosik",
+   "theoness1"
+  ],
+  "version": "1.9.73",
+  "mc": "1.21.3",
+  "url": "https://cdn.modrinth.com/data/rUgZvGzi/versions/Mr1c5IWQ/eating-animation-1.21.3%2B1.9.73.jar",
+  "sha512": "95307088b482b52cf61a2b414685308f85fa4222b1c72e53ab5ada35d1304cc0f5df114e4eee03972013cf3c207ded5a4cfe7387c90e13a39da843b95650196c",
+  "textures": 127
+ },
+ {
+  "slug": "beautify-refabricated",
+  "title": "Beautify: Refabricated",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/beautify-refabricated",
+  "source": "https://github.com/Suel-ki/beautify-stonecutter",
+  "reject": null,
+  "authors": [
+   "Pandarix",
+   "Suel_ki"
+  ],
+  "version": "3.7.6-fabric+26.4.1",
+  "mc": "26.4.1",
+  "url": "https://cdn.modrinth.com/data/DhSSvaxs/versions/tZpxrqNw/beautify-3.7.6-fabric%2B26.4.1.jar",
+  "sha512": "6b8357e7af46b806b44827a0df4ae992340c1305817b02843a81e7304e3910439adf033078b4aa93eeaaac3acb6eb37e0a0c0adc4b1967cef593a0cd60ea5d46",
+  "textures": 125
+ },
+ {
+  "slug": "enders-delight",
+  "title": "Ender's Delight",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/enders-delight",
+  "source": "https://github.com/Ax3dGaming/EndersDelight/tree/master",
+  "reject": "licence wording: neoforge.mods.toml: All Rights Reserved",
+  "authors": [
+   "furti-two",
+   "ax3dgaming1"
+  ],
+  "version": "1.3.1",
+  "mc": "1.21.1",
+  "url": "https://cdn.modrinth.com/data/2uEhdGKt/versions/5S67w5gs/endersdelight-1.3.1.jar",
+  "sha512": "d39de482cd41537f647b6d96cc1fb2201295198f783579f6c35e0c9ed91ba0ae386a5ca8cdf6a1c6ed02bae4f1901b9dd6896e189893d15eca1baab87666014a",
+  "textures": 61
+ },
+ {
+  "slug": "dynamictreesplus",
+  "title": "Dynamic Trees Plus",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/dynamictreesplus",
+  "source": "https://github.com/DynamicTreesTeam/DynamicTreesPlus",
+  "reject": null,
+  "authors": [
+   "Nyfaria",
+   "Harleyoc1",
+   "MaxHyper"
+  ],
+  "version": "1.3.2",
+  "mc": "1.21.1",
+  "url": "https://cdn.modrinth.com/data/qaO9Dqpu/versions/LX5fWOvU/DynamicTreesPlus-neoforge-1.21.1-1.3.2.jar",
+  "sha512": "e5ccd43fb43c6d1417fcc070f87a15a606ed062415bd00e72a8fb8ea30b195f5a23f5629e17844e232368653f0cd2bfd48d77b71aedd46fe64a92e7e7c731a76",
+  "textures": 8
+ },
+ {
+  "slug": "cobblemon-fight-or-flight-reborn",
+  "title": "Cobblemon Fight or Flight Reborn",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/cobblemon-fight-or-flight-reborn",
+  "source": "https://github.com/LyquidQrystal/fightorflight",
+  "reject": "licence wording: LICENSE: All rights reserved",
+  "authors": [
+   "LyquidQrystal",
+   "Vaniron"
+  ],
+  "version": "0.12.0NF",
+  "mc": "1.21.1",
+  "url": "https://cdn.modrinth.com/data/cTdIg5HZ/versions/M4b8BPDN/fightorflight-neoforge-0.12.0.jar",
+  "sha512": "601c7b77205c51002d3675cca1a20d000a338414566cad289f4931d836b8b46f83f5856f177cdf8a58d106e45a0014f37779bac71e9e6a61cfd53d0123ed8d50",
+  "textures": 2
+ },
+ {
+  "slug": "alternate-current",
+  "title": "Alternate Current",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/alternate-current",
+  "source": "https://github.com/SpaceWalkerRS/alternate-current",
+  "reject": "licence wording: neoforge.mods.toml: All rights reserved",
+  "authors": [
+   "Space Walker"
+  ],
+  "version": "neoforge-mc26.4-1.9.0",
+  "mc": "26.4",
+  "url": "https://cdn.modrinth.com/data/r0v8vy1s/versions/NbmWxH3f/alternate_current-mc26.4-1.9.0.jar",
+  "sha512": "10bc9ea5c1b9a8142ecee1ee214384692c2cdcea629f73f4356c7ab39bd264f3589ca469297a2f1c4a358a4d3a9428be41ac69400b0376b034d70101f06437c8",
+  "textures": 0
+ },
+ {
+  "slug": "construction-wand",
+  "title": "Construction Wand",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/construction-wand",
+  "source": "https://github.com/Theta-Dev/ConstructionWand",
+  "reject": null,
+  "authors": [
+   "theta-dev"
+  ],
+  "version": "1.20.2-2.12",
+  "mc": "1.20.2",
+  "url": "https://cdn.modrinth.com/data/bV2crgLh/versions/hOOCABkw/constructionwand-1.20.2-2.12.jar",
+  "sha512": "4f655eca4f24dfe2556036c8b6a37e28218a6fb34b73eef917e59bd53ccc06200caad93b374b549c387886e18f38bf2f85a1b667963aac6fc2fdfd6cf6aa74cf",
+  "textures": 7
+ },
+ {
+  "slug": "decorative-blocks",
+  "title": "Decorative Blocks",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/decorative-blocks",
+  "source": "https://github.com/lilypuree/Decorative-Blocks",
+  "reject": null,
+  "authors": [
+   "lilypuree"
+  ],
+  "version": "5.0.2+fabric",
+  "mc": "1.20.4",
+  "url": "https://cdn.modrinth.com/data/t6BIRVZn/versions/txbqjIbZ/Decorative%20Blocks-Fabric-1.20.4-5.0.2.jar",
+  "sha512": "52ad0ff54307cca7763f9581efd4020bed22c0b5541dbe9ca880faf23997ce81fa753b6b806df463e5e5786509e020bced95bd98e2e3cbef6f076327860471ee",
+  "textures": 108
+ },
+ {
+  "slug": "better-beds",
+  "title": "Better Beds",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/better-beds",
+  "source": "https://github.com/TeamMidnightDust/BetterBeds",
+  "reject": "no block/item textures",
+  "authors": [
+   "Motschen"
+  ],
+  "version": "1.4.1-fabric",
+  "mc": "1.21.4",
+  "url": "https://cdn.modrinth.com/data/kKwy3HU9/versions/Sv5GlUgP/betterbeds-fabric-1.4.1.jar",
+  "sha512": "7aa36097f3b17dbe2fd508ff1b1e55c294257bb5e5e81a38cf27df234e82088c7ca09cba9e891da4793f6ebf7d567aea6ffc74565ad589d9bc7177a0315e13f1",
+  "textures": 0
+ },
+ {
+  "slug": "create-diesel-generators",
+  "title": "Create: Diesel Generators",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/create-diesel-generators",
+  "source": "https://github.com/george8188625/Create-Diesel-Generators",
+  "reject": null,
+  "authors": [
+   "GeorgeVI"
+  ],
+  "version": "1.21.1-1.3.16",
+  "mc": "1.21.1",
+  "url": "https://cdn.modrinth.com/data/ZM3tt6p1/versions/yzsE99E2/createdieselgenerators-1.21.1-1.3.16.jar",
+  "sha512": "af43bdbceb4b3443833ee8e97ff7b516516c3bd785efb7e4fd6befb436f65964e53ead3bec77a45ef86ebb2d8057f9cd6c85fda2eff87707c2c7becd0e3c85fb",
+  "textures": 254
+ },
+ {
+  "slug": "expanded-delight",
+  "title": "Expanded Delight",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/expanded-delight",
+  "source": "https://github.com/ianm1647/expandeddelight",
+  "reject": null,
+  "authors": [
+   "ianm1647"
+  ],
+  "version": "0.1.4-neoforge",
+  "mc": "1.21.1",
+  "url": "https://cdn.modrinth.com/data/e9V6wFcR/versions/RTRYPIJp/expandeddelight-0.1.4.jar",
+  "sha512": "13a2bd17c5c184902da9eb78ce9b993073864301e8cb4a038f7fd7e596188826ef13381cf615533286f53eaeaabfc4c8b27ab91113a15ea68e4bd9f84ca16b8b",
+  "textures": 154
+ },
+ {
+  "slug": "better-archeology",
+  "title": "Better Archeology",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/better-archeology",
+  "source": "https://github.com/Pandarix/BetterArcheology-MultiLoaded",
+  "reject": "licence wording: LICENSE: All Rights Reserved",
+  "authors": [
+   "Dunk3ll1cht",
+   "Pandarix"
+  ],
+  "version": "26.3.x-1.3.9",
+  "mc": "26.3",
+  "url": "https://cdn.modrinth.com/data/zCh7omyG/versions/ORCVRudw/betterarcheology-neoforge-26.3-1.3.9.jar",
+  "sha512": "3433ba6082a4c45d9bc2d899efe31b47238307be89b03cb4ffeb4eae3b37d731cc219e8ab9dd21168cabdd22d9b4ad60efa4505249d289fc022006e31c837200",
+  "textures": 50
+ },
+ {
+  "slug": "custom-splash-screen",
+  "title": "Custom Splash Screen",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/custom-splash-screen",
+  "source": "https://github.com/TeamMidnightDust/CustomSplashScreen",
+  "reject": "no block/item textures",
+  "authors": [
+   "Motschen"
+  ],
+  "version": "2.2.2",
+  "mc": "1.21.1",
+  "url": "https://cdn.modrinth.com/data/BwFQLeCh/versions/LspxE3dn/customsplashscreen-2.2.2.jar",
+  "sha512": "0cee9fcd1b0afc1eba0e64320871627af944cdb49471e2a9b468abedf871bb5e2cee857a693d39662153e491b46873e92336380291c4769105c48a3c0e975c0c",
+  "textures": 0
+ },
+ {
+  "slug": "betterf3",
+  "title": "BetterF3",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/betterf3",
+  "source": "https://github.com/TreyRuffy/BetterF3",
+  "reject": "no block/item textures",
+  "authors": [
+   "TreyRuffy",
+   "cominixo"
+  ],
+  "version": "20.0.0",
+  "mc": "26.3",
+  "url": "https://cdn.modrinth.com/data/8shC1gFX/versions/1rOnEBD0/BetterF3-20.0.0-NeoForge-26.3.jar",
+  "sha512": "84218e4095728c31a0caae53105298a31e0bbe5830ecc2d892ebeaf459ff2b7623bcda5e4e478b320d3bd8413df9061a487fbecf921e4c64cd2352fcce18578c",
+  "textures": 0
+ },
+ {
+  "slug": "dynamic-trees-quark",
+  "title": "Dynamic Trees - Quark",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/dynamic-trees-quark",
+  "source": "https://github.com/DynamicTreesTeam/DynamicTrees-Quark",
+  "reject": null,
+  "authors": [
+   "MaxHyper",
+   "Harleyoc1"
+  ],
+  "version": "2.6.1",
+  "mc": "1.21.1",
+  "url": "https://cdn.modrinth.com/data/9paueCZy/versions/rn17sHPV/dtquark-2.6.1.jar",
+  "sha512": "c0e4ec5933d12869f7d24e33468a1902736e0705e550eb45408328946a63af2265dc2fdf4bbf3d97e33bbd9c8fd7c2612f6a0ada8c5795c74ea429a75d99adf4",
+  "textures": 11
+ },
+ {
+  "slug": "animal_feeding_trough",
+  "title": "Animal Feeding Trough",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/animal_feeding_trough",
+  "source": "https://github.com/Slexom/animal-feeding-trough",
+  "reject": "no block/item textures",
+  "authors": [
+   "Slexom"
+  ],
+  "version": "1.2.1+26.3",
+  "mc": "26.3",
+  "url": "https://cdn.modrinth.com/data/bRFWnJ87/versions/pTYiM3Eb/animal_feeding_trough-1.2.1%2B26.3.jar",
+  "sha512": "022351f8ab792530352c2761d628308c64b01844497881b37c10e9b9dfd657b9428cab2dba1de946b61ccd25811037a4d8e19e7c61abfc3e8f85793dd5a93566",
+  "textures": 0
+ },
+ {
+  "slug": "connector",
+  "title": "Sinytra Connector",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/connector",
+  "source": "https://github.com/Sinytra/Connector",
+  "reject": "no block/item textures",
+  "authors": [],
+  "version": "3.0.0-beta.7+26.1.2",
+  "mc": "26.1.2",
+  "url": "https://cdn.modrinth.com/data/u58R1TMW/versions/Fdq3p4uT/connector-3.0.0-beta.7%2B26.1.2-full.jar",
+  "sha512": "cea58e0dcdf47f6ee5de331b7eb4c85cb9398a3398b1253ed4a5bdaa90f23cab717ab525f10b7a766c32e3e79a2ac57d4def230bbb2db0eabe12a43a0b16c5ae",
+  "textures": 0
+ },
+ {
+  "slug": "exposure",
+  "title": "Exposure",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/exposure",
+  "source": "https://github.com/mortuusars/Exposure",
+  "reject": null,
+  "authors": [
+   "mortuusars"
+  ],
+  "version": "1.9.24",
+  "mc": "1.20.1",
+  "url": "https://cdn.modrinth.com/data/hB899VmG/versions/NZrW0Sbm/exposure-fabric-1.20.1-1.9.24.jar",
+  "sha512": "a2a56dd816ba146f6a69b0dbcc35ef9c40cb5685023feaefe02747d536d036fa7263ab2ee600ddb33cc98a3c3eb5161060bbf23bb38d1744bac88e384b8a2373",
+  "textures": 52
+ },
+ {
+  "slug": "dynamicsurroundingsfabric",
+  "title": "Dynamic Surroundings",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/dynamicsurroundingsfabric",
+  "source": "https://github.com/OreCruncher/DynamicSurroundingsFabric",
+  "reject": "licence wording: README.md: Textures** made for the mod: [CC BY",
+  "authors": [
+   "OreCruncher"
+  ],
+  "version": "5.3.0",
+  "mc": "26.3",
+  "url": "https://cdn.modrinth.com/data/H7fshfpD/versions/qmLRGFbL/dynamicsurroundings-neoforge-26.3-5.3.0.jar",
+  "sha512": "085b895ec39bd482ccdade633a9c28e42ea21f0a8891dcaeb7d8189bf9183f7f8b328f059bcc1c4863032696f362ea19dddeac39c9d8a0276469e5d719665c7e",
+  "textures": 0
+ },
+ {
+  "slug": "detail-armor-bar-reconstructed",
+  "title": "Detail Armor Bar Reconstructed",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/detail-armor-bar-reconstructed",
+  "source": "https://github.com/coredex-source/DetailArmorBarReconstructed",
+  "reject": "no block/item textures",
+  "authors": [
+   "Coredex"
+  ],
+  "version": "5.3.3-beta.1-26.4.1-fabric",
+  "mc": "26.4",
+  "url": "https://cdn.modrinth.com/data/Si9Uim4y/versions/9DS8HsVJ/DetailArmorBarReconstructed-5.3.3-beta.1-26.4.1-fabric.jar",
+  "sha512": "e5047323e0a035f43845b2b70464d96c376376ef467c316f208cd2b1cbc2ba0ef1f27a285b88a8bca0b4e6cb617dac8be39b5862b4451a39e72faf8211799e88",
+  "textures": 0
+ },
+ {
+  "slug": "botarium",
+  "title": "Botarium",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/botarium",
+  "source": "https://github.com/terrarium-earth/Botarium",
+  "reject": "no block/item textures",
+  "authors": [
+   "ThatGravyBoat",
+   "AlexNijjar",
+   "CodexAdrian"
+  ],
+  "version": "2.3.4",
+  "mc": "1.20.1",
+  "url": "https://cdn.modrinth.com/data/2u6LRnMa/versions/f3ATcSfq/botarium-fabric-1.20.1-2.3.4.jar",
+  "sha512": "03589a8d05c17dbb4271c212d0eb00c53d9d5c0705f63c7816ff9e099245db71f94e7c544e323beaeac28d30bd3807eeccb1352792cb6d778ff6ecf68f4635c7",
+  "textures": 0
+ },
+ {
+  "slug": "crate-delight",
+  "title": "Crate Delight",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/crate-delight",
+  "source": "https://github.com/axperty/cratedelight",
+  "reject": null,
+  "authors": [
+   "Axperty"
+  ],
+  "version": "26.12.22-26.3-forge",
+  "mc": "26.4.1",
+  "url": "https://cdn.modrinth.com/data/9rlXSyLg/versions/Jnthca1K/cratedelight-26.12.22-26.3-forge.jar",
+  "sha512": "5a3dec5d8a322b2fb6d6efa551f7530be9fdfc093255c68b45d85fc046722dd21af577337542d90d52f54e45c862f54e9c3d5490a36d21673569e54010a74499",
+  "textures": 53
+ },
+ {
+  "slug": "building-wands",
+  "title": "Building Wands",
+  "license": "Apache-2.0",
+  "page": "https://modrinth.com/mod/building-wands",
+  "source": "https://github.com/nicguzzo/wands",
+  "reject": "licence wording: license.txt: All rights reserved",
+  "authors": [
+   "nicguzzo"
+  ],
+  "version": "3.3.5_release_fabric_26.4",
+  "mc": "26.4",
+  "url": "https://cdn.modrinth.com/data/XkisZUfp/versions/wSIlP6bV/BuildingWands_3.3.5_release_fabric_26.4.jar",
+  "sha512": "7485e7d13b2de2f1a18e75c88406488c1b4496990394526a37cfa2ee56fecf2218af41f1ccff970eaf4c870af41a8e2836ecfd531d43ed670a90ac5f99fce963",
+  "textures": 21
+ },
+ {
+  "slug": "dynamictrees",
+  "title": "Dynamic Trees",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/dynamictrees",
+  "source": "https://github.com/DynamicTreesTeam/DynamicTrees",
+  "reject": null,
+  "authors": [
+   "Nyfaria",
+   "Harleyoc1",
+   "MaxHyper"
+  ],
+  "version": "1.20.1-1.4.12",
+  "mc": "1.20.1",
+  "url": "https://cdn.modrinth.com/data/vdjF5PL5/versions/EfG1HBXA/DynamicTrees-1.20.1-1.4.12.jar",
+  "sha512": "cf8c6c8fd19321be40746a4a5c91a649ce5177f373b58c563653ae24649f1eb0dbf1fb3e3d869288090d4301ebeecd4498a30c45ef2bb04c6390a08f5945f057",
+  "textures": 35
+ },
+ {
+  "slug": "delightful",
+  "title": "Delightful",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/delightful",
+  "source": null,
+  "reject": null,
+  "authors": [
+   "brnbrd"
+  ],
+  "version": "3.8.1-1.20.1",
+  "mc": "1.20.1",
+  "url": "https://cdn.modrinth.com/data/JtSnhtNJ/versions/HbEQIqIu/Delightful-1.20.1-3.8.1.jar",
+  "sha512": "040e79077bd590e5cca6ed2352b55d0c2d982c3823b898a9582f22defb79877e1abf9d69772ef41073c330f11a2ea0d3b9f1ed65c2ee3dff1aec083ac6176312",
+  "textures": 409
+ },
+ {
+  "slug": "barbeques-delight-forge",
+  "title": "Barbeque's Delight [Forge/NeoForge]",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/barbeques-delight-forge",
+  "source": "https://github.com/Minecraft-LightLand/BarbequesDelight",
+  "reject": null,
+  "authors": [],
+  "version": "1.3.0",
+  "mc": "1.21.1",
+  "url": "https://cdn.modrinth.com/data/rtu7uERF/versions/rvUhMw6d/barbequesdelight-1.3.0.jar",
+  "sha512": "27d8338f862934a2eb7efb62cffcbba6675c00e4dcd1b66a482ad3a07d68aafe9f9e320525da50314cdbdc59d7b0b71d3f72b830b1f32d9f2c14293a62d54815",
+  "textures": 32
+ },
+ {
+  "slug": "createaddition",
+  "title": "Create Crafts & Additions",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/createaddition",
+  "source": "https://github.com/mrh0/createaddition",
+  "reject": "licence wording: neoforge.mods.toml: All rights reserved",
+  "authors": [
+   "mrh0"
+  ],
+  "version": "neoforge-1.21.1-1.7.2",
+  "mc": "1.21.1",
+  "url": "https://cdn.modrinth.com/data/kU1G12Nn/versions/hsjVajlP/createaddition-1.7.2.jar",
+  "sha512": "f3a3ddb5600189da818fc71ea659d17f0d1097c5ad664433eed400b3ecc67d0f9305b348e5b7c5fd872d7a6e51330c7158b3181e77192c576c205a74dd0298ff",
+  "textures": 116
+ },
+ {
+  "slug": "athena-ctm",
+  "title": "Athena",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/athena-ctm",
+  "source": "https://github.com/terrarium-earth/Athena",
+  "reject": "no block/item textures",
+  "authors": [
+   "ThatGravyBoat",
+   "CodexAdrian"
+  ],
+  "version": "4.9.0",
+  "mc": "26.4.1",
+  "url": "https://cdn.modrinth.com/data/b1ZV3DIJ/versions/sX09cMwU/athena-4.9.0.jar",
+  "sha512": "e88d4c1493716768698e8c5a86802232316247818440d388e06bea52462ef6153ca0b597fb37f8c373c1e37ef8874ac1844696a24525814b9dc1a674eeaa854b",
+  "textures": 0
+ },
+ {
+  "slug": "create-new-age",
+  "title": "Create: New Age",
+  "license": "BSD-3-Clause",
+  "page": "https://modrinth.com/mod/create-new-age",
+  "source": "https://gitlab.com/antarcticgardens/create-new-age",
+  "reject": null,
+  "authors": [
+   ".constantly",
+   "Andromeda-Galaxy29",
+   "nullBlade",
+   "slimakot"
+  ],
+  "version": "1.2.0+mc1.21.1",
+  "mc": "1.21.1",
+  "url": "https://cdn.modrinth.com/data/FTeXqI9v/versions/IwtuwMZy/create-new-age-1.2.0%2Bneoforge-mc1.21.1.jar",
+  "sha512": "5075c6482b800af7044b594ad694855e7d56f386cb0354967eafe99d77e84b4e26ee7f880d287672d24d84ea8086fd074b7695e46632f32f215b31ce859ada72",
+  "textures": 80
+ },
+ {
+  "slug": "better-trim-tooltips",
+  "title": "Better Trim Tooltips",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/better-trim-tooltips",
+  "source": "https://github.com/Andrew6rant/Better-Trim-Tooltips",
+  "reject": "no block/item textures",
+  "authors": [
+   "Andrew6rant"
+  ],
+  "version": "better-trim-tooltips-1.0.1-1.20",
+  "mc": "1.20.2",
+  "url": "https://cdn.modrinth.com/data/WMoUFmXc/versions/azD5oArr/better-trim-tooltips-1.0.1.jar",
+  "sha512": "10c9be97adf6f1ffe10698ceea953bc3219d5043b86aa995bdd0e4e72353ab618462ab9da97b830d6ec679763c204e482176ef2b6b75c117589b3efd569d245d",
+  "textures": 0
+ },
+ {
+  "slug": "create-ore-excavation",
+  "title": "Create Ore Excavation",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/create-ore-excavation",
+  "source": "https://github.com/tom5454/Create-Ore-Excavation",
+  "reject": null,
+  "authors": [
+   "tom5454"
+  ],
+  "version": "1.20.1-1.6.2-fabric",
+  "mc": "1.20.1",
+  "url": "https://cdn.modrinth.com/data/ResbpANg/versions/7ATSqt1i/createoreexcavation-fabric-1.20-1.6.2.jar",
+  "sha512": "09f47dff3eb28720971d76e985c82061992323a74246d063fe2416c21b7b7d805031ee943069a4a263e6993dfeda90457f2be4e54c30126ab5d19a531c02f61c",
+  "textures": 9
+ },
+ {
+  "slug": "detail-armor-bar",
+  "title": "Detail Armor Bar",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/detail-armor-bar",
+  "source": "https://github.com/RedLime/DetailArmorBar",
+  "reject": "no block/item textures",
+  "authors": [
+   "RedLime"
+  ],
+  "version": "2.6.3+1.21.3-fabric",
+  "mc": "1.21.4",
+  "url": "https://cdn.modrinth.com/data/hAt6ty93/versions/LXTkh6x1/DetailArmorBar-2.6.3%2B1.21.3-fabric.jar",
+  "sha512": "03da64915e567b556cceffcd7a2410ce1bb1b5bbf197b7ab59838502f3f70ec8c8c9f896a04e476e7134d69598b9dd53d2a8443a967da3c10b333e82b6419927",
+  "textures": 0
+ },
+ {
+  "slug": "farmers-delight-refabricated",
+  "title": "Farmer's Delight Refabricated",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/farmers-delight-refabricated",
+  "source": "https://github.com/MehVahdJukaar/FarmersDelightRefabricated",
+  "reject": "port of farmers-delight"
+ },
+ {
+  "slug": "fallingleaves",
+  "title": "Falling Leaves",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/fallingleaves",
+  "source": "https://github.com/Fourmisain/fallingleaves",
+  "reject": "no block/item textures",
+  "authors": [
+   "randommcsomethin",
+   "Fourmisain",
+   "BrekiTomasson"
+  ],
+  "version": "2.0.10+26.4",
+  "mc": "26.4",
+  "url": "https://cdn.modrinth.com/data/WhbRG4iK/versions/afeXnU8G/fallingleaves-2.0.10%2B26.4.jar",
+  "sha512": "f1d794c6f133c92ea0e222ec0f45cba5e0026a2a181888668e07c984f364653eae8fd65364874a7569a07c5b4a04e8f94201d627da26c88a0adaa8f74dd1067a",
+  "textures": 0
+ },
+ {
+  "slug": "farmers-delight-fabric",
+  "title": "[Deprecated] Farmer's Delight [Fabric]",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/farmers-delight-fabric",
+  "source": "https://github.com/newhoryzon/farmers-delight-fabric",
+  "reject": "port of farmers-delight"
+ },
+ {
+  "slug": "chefs-delight",
+  "title": "Chef's Delight - Farmer's Delight Villagers",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/chefs-delight",
+  "source": null,
+  "reject": "no block/item textures",
+  "authors": [
+   "redstonegamesb"
+  ],
+  "version": "1.0.61-fa-26.3",
+  "mc": "26.3",
+  "url": "https://cdn.modrinth.com/data/pvcsfne4/versions/YE0dXA51/chefsdelight-1.0.61-fa-26.3.jar",
+  "sha512": "ef5d953f82b722db0334932caeda3967cc1c3b8c6cf94512a06f09c94e0e103bad26bbd21aa0575519cae4c8fb89eeb034d3bf12109a1ce308f6ac078bf31c88",
+  "textures": 0
+ },
+ {
+  "slug": "create-deco",
+  "title": "Create Deco",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/create-deco",
+  "source": "https://github.com/talrey/CreateDeco",
+  "reject": "licence wording: neoforge.mods.toml: All Rights Reserved",
+  "authors": [
+   "Ordana",
+   "Baileybun",
+   "talrey"
+  ],
+  "version": "2.2.0",
+  "mc": "1.21.1",
+  "url": "https://cdn.modrinth.com/data/sMvUb4Rb/versions/gpYsjYWc/createdeco-2.2.0.jar",
+  "sha512": "f958a6e9d21b803aaa1d010879b26349183c6f83584a602789f8568d9e2c6a9ff3e7adcb7554f3c085240d051d20e87be619f70632b7d5f4648391a44d2e63ae",
+  "textures": 589
+ },
+ {
+  "slug": "dramatic-doors",
+  "title": "Dramatic Doors",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/dramatic-doors",
+  "source": "https://github.com/Kitteh6660/DramaticDoors",
+  "reject": "taller copies of doors from other sources"
+ },
+ {
+  "slug": "cobblemonraiddens",
+  "title": "Cobblemon Raid Dens",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/cobblemonraiddens",
+  "source": "https://github.com/necro50n3/cobblemon-raiddens",
+  "reject": "licence wording: credits.md: assets remain licensed under CC BY",
+  "authors": [
+   "necroso1"
+  ],
+  "version": "0.14.11+1.21.1",
+  "mc": "1.21.1",
+  "url": "https://cdn.modrinth.com/data/GebWh45l/versions/4IEMpwW9/cobblemonraiddens-neoforge-0.14.11%2B1.21.1.jar",
+  "sha512": "4c3b85f4ba7b2daebe5c86d1b79b2a47c19e146aaac5980e27bcbc2ce5136871a24c469a14cfa9ff6250f31b287cdf86f033683a419248a5ca4608b9a39ba442",
+  "textures": 36
+ },
+ {
+  "slug": "complete-shield-fixes",
+  "title": "Shield Fixes",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/complete-shield-fixes",
+  "source": "https://github.com/Walksy/ShieldFixes",
+  "reject": "no block/item textures",
+  "authors": [
+   "OutcastMaya",
+   "Walksy"
+  ],
+  "version": "2.1.1+26.4",
+  "mc": "26.4",
+  "url": "https://cdn.modrinth.com/data/HfLFMeJe/versions/iTSRg5I8/ShieldFixes-2.1.1%2B26.4.jar",
+  "sha512": "4cc47cda6aca49e10e414e670458b1a775a1fa79ca53693b8de15827ca16245b36d32c9aadbb0eb23db10e64fb40456a2aae63db90d72bedbebee1cef28959cb",
+  "textures": 0
+ },
+ {
+  "slug": "farmers-delight",
+  "title": "Farmer's Delight",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/farmers-delight",
+  "source": "https://github.com/vectorwing/FarmersDelight",
+  "reject": null,
+  "authors": [
+   "vectorwing"
+  ],
+  "version": "1.21.1-1.3.4",
+  "mc": "1.21.1",
+  "url": "https://cdn.modrinth.com/data/R2OftAxM/versions/XTVZDOol/FarmersDelight-1.21.1-1.3.4.jar",
+  "sha512": "1f6f8796469f747cff36f477b4f589a3d69613882399f9ee7f86db36c7bca9aa4828731f43db15dc6c7f5a4c1bbe3d4092a232e8cef010b09cec0581848fda90",
+  "textures": 348
+ },
+ {
+  "slug": "appleskin",
+  "title": "AppleSkin",
+  "license": "Unlicense",
+  "page": "https://modrinth.com/mod/appleskin",
+  "source": "https://github.com/squeek502/AppleSkin",
+  "reject": "no block/item textures",
+  "authors": [
+   "squeek502"
+  ],
+  "version": "3.0.10+mc26.4",
+  "mc": "26.4",
+  "url": "https://cdn.modrinth.com/data/EsAfCjCV/versions/isur8gjV/appleskin-fabric-mc26.4-3.0.10.jar",
+  "sha512": "385a0142faf58f37a8c821ce3166a524ec21e6b86fc59cda02a142cab9b7f54206dddc59082f9524329727d56f5374f7b2c96eedd14099e642b525a53cec8212",
+  "textures": 0
+ },
+ {
+  "slug": "betterend",
+  "title": "BetterEnd",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/betterend",
+  "source": "https://github.com/quiqueck/BetterEnd",
+  "reject": "licence wording: LICENSE: ASSETS for a Listing) are licensed under CC BY",
+  "authors": [],
+  "version": "4.0.15",
+  "mc": "1.20.1",
+  "url": "https://cdn.modrinth.com/data/gc8OEnCC/versions/iXOeZwfF/better-end-4.0.15.jar",
+  "sha512": "bc9edc566c6cc307025148390de264a089ade461cd245d880fb242bc4fa7956f51f942af44c2a180710f3b510cd7bd017d793c7c70abe1dae971526b57ab175c",
+  "textures": 1223
+ },
+ {
+  "slug": "artifacts",
+  "title": "Artifacts",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/artifacts",
+  "source": "https://github.com/ochotonida/artifacts",
+  "reject": null,
+  "authors": [
+   "florens",
+   "ochotonida"
+  ],
+  "version": "9.5.20",
+  "mc": "1.20.1",
+  "url": "https://cdn.modrinth.com/data/P0Mu4wcQ/versions/wvGxoBog/artifacts-forge-9.5.20.jar",
+  "sha512": "d3d95d6ef25deed30038a61c087cdb73164c5383eeea78f826300f8a9c3e7c86ac58a67f30b2545c087017c4e8bcbe4d3a641d23fa0614dde646e1f5fd985fe0",
+  "textures": 45
+ },
+ {
+  "slug": "abridged",
+  "title": "Abridged",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/abridged",
+  "source": "https://github.com/CelestiumMC/abridged",
+  "reject": "no block/item textures",
+  "authors": [
+   "Apollo"
+  ],
+  "version": "2.0.2-neoforge-26.2",
+  "mc": "26.2",
+  "url": "https://cdn.modrinth.com/data/tb5O1ssC/versions/A6FAdsTB/abridged-2.0.2-neoforge-26.2.jar",
+  "sha512": "32e5f302b1ba0591333079e63594fe54f556b96522585aa80057ae63d3fe4f31fe307067af5443ada9f51a5f322902093388da09b2edb021d8ab9065f6b3680d",
+  "textures": 0
+ },
+ {
+  "slug": "better-nether-map",
+  "title": "Better Nether Map",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/better-nether-map",
+  "source": "https://github.com/Jummit/better-nether-map",
+  "reject": "no block/item textures",
+  "authors": [
+   "Syrikal",
+   "Jummit",
+   "Patbox"
+  ],
+  "version": "4.3.0+26.1",
+  "mc": "26.4.1",
+  "url": "https://cdn.modrinth.com/data/fdtm99de/versions/kyGtszbV/nethermap-4.3.0%2B26.1.jar",
+  "sha512": "0d754eb4d68aaee81a7b676d33956497834f8a9e4fb0bad6ed9f5193be2e8d993245337dd03f39907ea164a430ebd5f1a37adc7e7ce6de604df5f314a2c6f705",
+  "textures": 0
+ },
+ {
+  "slug": "ends-delight",
+  "title": "End's Delight",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/ends-delight",
+  "source": "https://github.com/FoggyHillside/End-s-Delight",
+  "reject": null,
+  "authors": [
+   "FoggyHillside"
+  ],
+  "version": "2.6.1+forge.1.20.1",
+  "mc": "1.20.1",
+  "url": "https://cdn.modrinth.com/data/yHN0njMr/versions/FHVQqUkN/ends_delight-2.6.1%2Bforge.1.20.1.jar",
+  "sha512": "c57faa63d9f016326be78c5ba286509bc29e752e594a47bb514607dbae44202640e7d767c437a1e5b480c4ff3f037c1ba1dd9833357866d0275c16126f1b932d",
+  "textures": 81
+ },
+ {
+  "slug": "create-fabric",
+  "title": "Create Fabric",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/create-fabric",
+  "source": "https://github.com/Fabricators-of-Create/Create",
+  "reject": "licence wording: LICENSE.md: Assets License (All Rights Reserved",
+  "authors": [
+   "alphamode",
+   "Pepper_Bell",
+   "tropheusj",
+   "IThundxr"
+  ],
+  "version": "6.0.8.1+build.1744-mc1.20.1",
+  "mc": "1.20.1",
+  "url": "https://cdn.modrinth.com/data/Xbc0uyRg/versions/HAqwA6X1/create-fabric-6.0.8.1%2Bbuild.1744-mc1.20.1.jar",
+  "sha512": "6edaddb93bc87bf8204376d3ceddd3e3dfec1d716556a5925802f2ade59ce5a660ded50088fa94188842ff83fc29445363dfa5d423e425b1574092833b6fa896",
+  "textures": 1085
+ },
+ {
+  "slug": "dynamic-trim",
+  "title": "Dynamic Trim",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/dynamic-trim",
+  "source": "https://github.com/Andrew6rant/Dynamic-Trim",
+  "reject": "no block/item textures",
+  "authors": [
+   "Bawnorton",
+   "Andrew6rant"
+  ],
+  "version": "2.0.0-neoforge+1.21",
+  "mc": "1.21",
+  "url": "https://cdn.modrinth.com/data/zFCKsjVY/versions/Gub5kZ2S/Dynamic-Trim-2.0.0-neoforge%2B1.21.jar",
+  "sha512": "25e424fd2769a72e3fe2b5fae8083770804e54bd48bd62c63f0ae5acfc4c92c1e6c303a9b882a14949c7f434ea893cc315c24dbccecdad0b1410dde5b07a2c87",
+  "textures": 0
+ },
+ {
+  "slug": "enhanced-attack-indicator",
+  "title": "Enhanced Attack Indicator",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/enhanced-attack-indicator",
+  "source": "https://github.com/Minenash/Enhanced-Attack-Indicator",
+  "reject": "no block/item textures",
+  "authors": [
+   "Minenash"
+  ],
+  "version": "1.2.0+1.21.6-neo",
+  "mc": "1.21.9",
+  "url": "https://cdn.modrinth.com/data/eTy17BBS/versions/5xUUVbLh/enhanced_attack_indicator-1.2.0%2B1.21.6-neo.jar",
+  "sha512": "38423ae7b82ffa8700f8b36321d5e33508249093a9956b5e8ed57ef9969035f72c6aa1c604ee41d92ea4d46a24708d1a09306b6658a50d86cef3b5d1cbea890a",
+  "textures": 0
+ },
+ {
+  "slug": "cobblecuisine",
+  "title": "CobbleCuisine",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/cobblecuisine",
+  "source": "https://github.com/Fyre520/CobbleCuisine-Java",
+  "reject": "licence wording: LICENSE.txt: All rights reserved",
+  "authors": [
+   "fyre520",
+   "tredevelops",
+   "EasyMochi"
+  ],
+  "version": "2.2.0-alpha1",
+  "mc": "1.21.1",
+  "url": "https://cdn.modrinth.com/data/dlx62Wp3/versions/TrpdaPfQ/cobblecuisine-2.2.0-1.8.4-alpha1.jar",
+  "sha512": "8cbaae484209b7c4eaed3859bd7cb50c51ca4fe964c46f9c133fa6a78267006c965f741a97cd13d4bb25c28a4aaac52a06695dc8b0612ac0622d30d38fbe53e7",
+  "textures": 235
+ },
+ {
+  "slug": "betterend-crashed-ships-tweaks",
+  "title": "BetterEnd Crashed Ships Tweaks",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/betterend-crashed-ships-tweaks",
+  "source": "https://github.com/muon-rw/BetterEnd-Crashed-Ships",
+  "reject": "no block/item textures",
+  "authors": [
+   "muon-rw"
+  ],
+  "version": "1.0.0",
+  "mc": "1.20.1",
+  "url": "https://cdn.modrinth.com/data/QmTVMKNG/versions/E4nLamkA/betterend-crashed-ships-1.0.0.jar",
+  "sha512": "fcef3491079610e635767681ab1cf5d7b2864112f5afb66be638993602909a048260d0620c92a89048579ac056873cd4e4fcefcc847f54752efc75541fc7c6bd",
+  "textures": 0
+ },
+ {
+  "slug": "blur-plus",
+  "title": "Blur+",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/blur-plus",
+  "source": "https://github.com/Motschen/Blur",
+  "reject": "no block/item textures",
+  "authors": [
+   "Motschen"
+  ],
+  "version": "6.3.1+26.3-neoforge",
+  "mc": "26.3",
+  "url": "https://cdn.modrinth.com/data/NK39zBp2/versions/MMDqvgIl/blur-neoforge-6.3.1%2B26.3.jar",
+  "sha512": "843bb95e1c7c36ddb0719302345ffb604141b9fd21ae55b7d2748c2f54a3df51d349631c6ba4afb1c0f95daab9fa3220dcb8b028dbae24030b03bad1e60a0d65",
+  "textures": 0
+ },
+ {
+  "slug": "accessories",
+  "title": "Accessories",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/accessories",
+  "source": "https://github.com/wisp-forest/accessories/",
+  "reject": "no block/item textures",
+  "authors": [
+   "chyzman",
+   "miscellaneouszeal",
+   "Blodhgarm",
+   "Noaaan"
+  ],
+  "version": "1.0.0-beta.49+1.20.1",
+  "mc": "1.20.1",
+  "url": "https://cdn.modrinth.com/data/jtmvUHXj/versions/mee7rWXz/accessories-fabric-1.0.0-beta.49%2B1.20.1.jar",
+  "sha512": "0192a74390679bc294922281dd021fa0686303dbfda25c86b0d5f5771b392221854816927b8865fe7c29100110a16b460dba2d6218c3202b150ff75515425ce6",
+  "textures": 0
+ },
+ {
+  "slug": "farmers-knives",
+  "title": "Farmer's Knives",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/farmers-knives",
+  "source": "https://github.com/ianm1647/farmersknives",
+  "reject": null,
+  "authors": [
+   "ianm1647",
+   "Rebel459"
+  ],
+  "version": "1.21.1-4.2.0",
+  "mc": "1.21.1",
+  "url": "https://cdn.modrinth.com/data/uc3VdfLM/versions/JwAgXOvz/farmersknives-fabric-1.21.1-4.2.0.jar",
+  "sha512": "bdc04134e422ee7c76e4c8bc01ddfcb21b4b8a411f0a754b91c2541bcb16a7230d3f5712b6933ec571a1e331179bba94dab591b8b86ea8b2fd8e4fcd03e88742",
+  "textures": 56
+ },
+ {
+  "slug": "bygone-nether",
+  "title": "Bygone Nether",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/bygone-nether",
+  "source": "https://github.com/izofar/bygone-nether",
+  "reject": null,
+  "authors": [
+   "izofar"
+  ],
+  "version": "1.4.0",
+  "mc": "1.21.11",
+  "url": "https://cdn.modrinth.com/data/kt3BLgXB/versions/HOsapKUP/bygonenether-1.4.0-1.21.11-neoforge.jar",
+  "sha512": "1ba4a84dd569fb3233a45fc9e164ee4b442d918e7530a9fa086d8c97821315a81eabd63ea46c4ee3b05bf42b3aa8daa358daee595ef4c2a247ac01e3c0208f69",
+  "textures": 34
+ },
+ {
+  "slug": "cozy-home",
+  "title": "Lucky's Cozy Home: Refurnished",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/cozy-home",
+  "source": "https://github.com/PrelawAverage/cozyhome-fabric",
+  "reject": null,
+  "authors": [
+   "LuckyOwl"
+  ],
+  "version": "1.1.20",
+  "mc": "1.21.1",
+  "url": "https://cdn.modrinth.com/data/TNcLBDkY/versions/jJUWZCaQ/Luckys-Cozyhome-Refurnished-1.1.20.jar",
+  "sha512": "8964b597c1a400970b834a1a4058df9332a687a7452ffc889ba8fe3cb35347d8512011d3679a24e7d1fa0f5f9904de3e1f7710b95f2e1fe6cb5b43b0c9f12847",
+  "textures": 974
+ },
+ {
+  "slug": "faster-random",
+  "title": "Faster Random",
+  "license": "Apache-2.0",
+  "page": "https://modrinth.com/mod/faster-random",
+  "source": "https://github.com/AnOpenSauceDev/FastRandom",
+  "reject": "no block/item textures",
+  "authors": [
+   "Steveplays",
+   "AnOpenSauceDev"
+  ],
+  "version": "5.1.0",
+  "mc": "1.21.1",
+  "url": "https://cdn.modrinth.com/data/RfFxanNh/versions/BbFqiKvi/fasterrandom-5.1.0.jar",
+  "sha512": "af2d0825ec4e3521fd82b0a5fd5a3f04daf98e09b138d099407861c03a4e17546900befd791a7abe7cbe109c3045dee0646d02f1703b8e68bc37903d21c20acd",
+  "textures": 0
+ },
+ {
+  "slug": "explosive-enhancement",
+  "title": "Explosive Enhancement",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/explosive-enhancement",
+  "source": "https://github.com/Superkat32/Explosive-Enhancement",
+  "reject": "no block/item textures",
+  "authors": [
+   "Superkat32"
+  ],
+  "version": "1.4.2-26.4",
+  "mc": "26.4",
+  "url": "https://cdn.modrinth.com/data/OSQ8mw2r/versions/Dpuz2Ntg/explosive-enhancement-1.4.2-26.4.jar",
+  "sha512": "cc831b3cba97b70a3a7f0b1089e3956e2825066b84935e026d8b3e4ac3eeea0229dda6f06149e6df521bc763d317012afba4179079c95fbe9c85729b2ad9ed5e",
+  "textures": 0
+ },
+ {
+  "slug": "dynamic-trees-biomes-o-plenty",
+  "title": "Dynamic Trees - Biomes O' Plenty",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/dynamic-trees-biomes-o-plenty",
+  "source": "https://github.com/DynamicTreesTeam/DynamicTrees-BOP",
+  "reject": null,
+  "authors": [
+   "MaxHyper"
+  ],
+  "version": "1.20.1-3.3.4",
+  "mc": "1.20.1",
+  "url": "https://cdn.modrinth.com/data/8QHjGuhP/versions/q452WIQH/DynamicTreesBOP-1.20.1-3.3.4.jar",
+  "sha512": "ccb8801237cedea2941b48b4e6723b87e65402f15f1f25aad04a3f6b45aa11e860be4e22c5af8b30d53a524cfaec24d877cecdc544afbd8c3cbc873cadb7dd8c",
+  "textures": 46
+ },
+ {
+  "slug": "emiffect",
+  "title": "EMIffect",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/emiffect",
+  "source": "https://git.sr.ht/~flamarine/emiffect",
+  "reject": "no block/item textures",
+  "authors": [
+   "moechakucha"
+  ],
+  "version": "2.1.6+mc1.21.1",
+  "mc": "1.21.1",
+  "url": "https://cdn.modrinth.com/data/705gWllI/versions/S6Q6duUj/emiffect-neoforge-2.1.6%2Bmc1.21.1.jar",
+  "sha512": "60db5a6c2649d58de5514f851cda63c3bef9eb46a827f1f587cca1fa935fe9f8ef8d0fdf3ed71adb4b58193a72f9ce7ea2e9d4d83e274ee70faa6265b4c80dd6",
+  "textures": 0
+ },
+ {
+  "slug": "security-craft",
+  "title": "SecurityCraft",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/security-craft",
+  "source": "https://github.com/Geforce132/SecurityCraft",
+  "reject": "licence wording: project page: art, and modded blocks are not and will not be",
+  "authors": [
+   "bl4ckscor3",
+   "Geforce132",
+   "ChainmailPickax3",
+   "Redstone_Dubstep"
+  ],
+  "version": "v1.10.2.1-beta1",
+  "mc": "26.4",
+  "url": "https://cdn.modrinth.com/data/v8jzRtAt/versions/EpEA2FRs/%5B26.4.1%5D%20SecurityCraft%20v1.10.2.1-beta1.jar",
+  "sha512": "d5d48f7101599ac8edb7e97945d1a3ae4cf3b05861d9c88fbe7e0cedfba29297fa03efdb615bce0d74ebf99d27789f2f39b39d5c4a91d1a36339a8a13875f33a",
+  "textures": 243
+ },
+ {
+  "slug": "winterly",
+  "title": "Winterly",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/winterly",
+  "source": "https://github.com/tyap-lyap/winterly",
+  "reject": null,
+  "authors": [
+   "PinkGoosik",
+   "aSomik"
+  ],
+  "version": "0.11.2+1.21",
+  "mc": "1.21.1",
+  "url": "https://cdn.modrinth.com/data/CEvDfomf/versions/71ZoZ58B/winterly-0.11.2%2B1.21.jar",
+  "sha512": "69432c4dc4a8904fdc905db44f975f7fe4040e1b8f9bf6333d9aa994fdffa5532d2c45c113a9eb1aeacf6fdc787f10b620ce69732e9e95860fd8eea9da43f1bd",
+  "textures": 53
+ },
+ {
+  "slug": "prefab",
+  "title": "Prefab",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/prefab",
+  "source": "https://github.com/Brian-Wuest/MC-Prefab-Fabric",
+  "reject": "licence wording: neoforge.mods.toml: All rights reserved",
+  "authors": [
+   "Brian-Wuest"
+  ],
+  "version": "2.2.0",
+  "mc": "26.3",
+  "url": "https://cdn.modrinth.com/data/pTJ1ZloG/versions/IrDTLOS4/prefab-neoforge-2.2.0.jar",
+  "sha512": "3590939142221e1f1a7f7c297ff4c37bf6a667c3b550d656b855f5e842ac1abf58ec6c2ff4abff9aff8c2b0d83875dd6446bd15c136d9066a1a032ff88249e2f",
+  "textures": 104
+ },
+ {
+  "slug": "xaeroplus",
+  "title": "XaeroPlus",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/xaeroplus",
+  "source": "https://github.com/rfresh2/XaeroPlus/",
+  "reject": "licence wording: license.zentus: All rights reserved",
+  "authors": [
+   "rfresh2"
+  ],
+  "version": "2.37.4+neoforge-1.21.4",
+  "mc": "1.21.4",
+  "url": "https://cdn.modrinth.com/data/EnPUzSTg/versions/45PnVf2F/XaeroPlus-2.37.4%2Bneoforge-1.21.4-WM1.46.0-MM26.5.0.jar",
+  "sha512": "b32ced061231a4a8e9e71567b1928429fffab1912a7fa3eb8f3c55b7def4fca3546be0460f764edf88ac0caefb80282a7394c7cdce989f2aee3f23b998c1db07",
+  "textures": 0
+ },
+ {
+  "slug": "justenoughbreeding",
+  "title": "Just Enough Breeding (JEBr)",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/justenoughbreeding",
+  "source": "https://github.com/Christofmeg/JustEnoughBreeding",
+  "reject": "no block/item textures",
+  "authors": [
+   "Christofmeg"
+  ],
+  "version": "3.4.1",
+  "mc": "26.3",
+  "url": "https://cdn.modrinth.com/data/9Pk89J3g/versions/yzEDJM6w/justenoughbreeding-neoforge-26.3-3.4.1.jar",
+  "sha512": "341214852780b7c3dd48684c937ad24a635ba2a3f21bfe8447656872538b039cdb4bc11693c362ec9e681094effb6623d0aeb499bbce5b64b2e9f6b0caeb48a8",
+  "textures": 0
+ },
+ {
+  "slug": "ubes-delight",
+  "title": "Ube's Delight",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/ubes-delight",
+  "source": "https://github.com/ChefMooon/ubes-delight",
+  "reject": null,
+  "authors": [
+   "ChefMooon"
+  ],
+  "version": "26.4-0.4.16",
+  "mc": "26.4.1",
+  "url": "https://cdn.modrinth.com/data/PYjpoAys/versions/q4TEbidW/ubesdelight-fabric-26.4-0.4.16.jar",
+  "sha512": "099fd19690100f565cca37371112675de5ea2d8cb0959e97f96428c0618bb6c4b7e3a8389c553acb57ad355325c04f5807e19b2d8817893eb800f96936a4a740",
+  "textures": 212
+ },
+ {
+  "slug": "structure-layout-optimizer",
+  "title": "Structure Layout Optimizer",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/structure-layout-optimizer",
+  "source": "https://github.com/TelepathicGrunt/StructureLayoutOptimizer",
+  "reject": "no block/item textures",
+  "authors": [
+   "TelepathicGrunt"
+  ],
+  "version": "1.1.8+26.4-neoforge",
+  "mc": "26.4",
+  "url": "https://cdn.modrinth.com/data/ayPU0OHc/versions/1tg3ogXK/structure_layout_optimizer-1.1.8%2B26.4.1-neoforge.jar",
+  "sha512": "6725ed86893738d70252ffeb60f3a5cc545e1433b616402f19b93235386bc5f02706b0338e0d03a37df6fb1583d5a4dcfc6e8185e82b119c437c6bacf36d4c6b",
+  "textures": 0
+ },
+ {
+  "slug": "regions-unexplored",
+  "title": "Regions Unexplored",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/regions-unexplored",
+  "source": "https://github.com/Apollounknowndev/RegionsUnexplored",
+  "reject": null,
+  "authors": [
+   "Apollo",
+   "KirboSoftware",
+   "MianReplicate",
+   "UHQ-GAMES"
+  ],
+  "version": "0.6.3-neoforge-21.1",
+  "mc": "1.21.1",
+  "url": "https://cdn.modrinth.com/data/Tkikq67H/versions/M9SMxdTX/regions-unexplored-0.6.3-neoforge-21.1.jar",
+  "sha512": "744b7c37cfc7613c0c5f8507a309f61adcb117ab4ac1c572ea7b167fa7bc64d6ab0096ef7a1f0be7d33c0614cf01f76b88f25cf35936040938930c82c8f42501",
+  "textures": 864
+ },
+ {
+  "slug": "spartan-weaponry",
+  "title": "Spartan Weaponry",
+  "license": "Apache-2.0",
+  "page": "https://modrinth.com/mod/spartan-weaponry",
+  "source": "https://github.com/ObliviousSpartan/SpartanWeaponry",
+  "reject": null,
+  "authors": [
+   "ObliviousSpartan"
+  ],
+  "version": "1.20.1-3.2.1",
+  "mc": "1.20.1",
+  "url": "https://cdn.modrinth.com/data/icU5P2Mk/versions/4U6gwadt/SpartanWeaponry-1.20.1-forge-3.2.1-all.jar",
+  "sha512": "3dd17f56dea15a1dd87b433612876fd0ebb426eca5dc2311f5cd7098cad549243ac25fe872bae28b0a18f0d7ae4a35070df2ec5c3be392cb916b8fbb44b38dfb",
+  "textures": 672
+ },
+ {
+  "slug": "guard-villagers-fabricquilt",
+  "title": "Guard Villagers (Fabric/Quilt)",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/guard-villagers-fabricquilt",
+  "source": null,
+  "reject": null,
+  "authors": [
+   "mrsterner"
+  ],
+  "version": "2.1.3-26.2",
+  "mc": "26.2",
+  "url": "https://cdn.modrinth.com/data/59rkB3YY/versions/QJ3t6MkY/guardvillagers-2.1.3-26.2.jar",
+  "sha512": "322c4e0cd2b2b6d992432be7ece18d9080bdb81802201015ac63b672863ad0bbecfdbefd20a2e92148a41ebbe36de404d085e413981ab700bede1722a7b8e1c6",
+  "textures": 1
+ },
+ {
+  "slug": "trinkets",
+  "title": "Trinkets",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/trinkets",
+  "source": "https://github.com/emilyalexandra/trinkets",
+  "reject": "no block/item textures",
+  "authors": [
+   "Emi",
+   "exaptations"
+  ],
+  "version": "3.10.0",
+  "mc": "1.21.1",
+  "url": "https://cdn.modrinth.com/data/5aaWibi9/versions/JagCscwi/trinkets-3.10.0.jar",
+  "sha512": "3ea846c945a0559696501ff65b373c8ee8fd9b394604e9910b4ed710c3e07cadc674a615a2c3b385951a42253a418201975df951b3100053ed39afadc70221c9",
+  "textures": 0
+ },
+ {
+  "slug": "moogs-voyager-structures",
+  "title": "MVS - Moog's Voyager Structures",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/moogs-voyager-structures",
+  "source": "https://github.com/Moog-s-Mods/MoogsVoyagerStructures",
+  "reject": "no block/item textures",
+  "authors": [
+   "FinnDog_123",
+   "joshieman"
+  ],
+  "version": "5.2.1",
+  "mc": "26.4.1",
+  "url": "https://cdn.modrinth.com/data/OQAgZMH1/versions/HR51fyq3/MoogsVoyagerStructures-universal-1.21-5.2.1.jar",
+  "sha512": "62709546b44966bd3e1ace4d2659c1852af0db2c74a5bd02ec8883e88b41867aeccac13aee0d7f27ef5106d071fda73397e7c42dc77ec85653a8245407458c09",
+  "textures": 0
+ },
+ {
+  "slug": "mobsbegone",
+  "title": "MobsBeGone",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/mobsbegone",
+  "source": "https://github.com/OkaeriGameStudio/MobsBeGone",
+  "reject": "no block/item textures",
+  "authors": [
+   "EasyMochi"
+  ],
+  "version": "0.0.9",
+  "mc": "1.21.1",
+  "url": "https://cdn.modrinth.com/data/hXvXSxxg/versions/ZGbHcluC/MobsBeGone-0.0.9.jar",
+  "sha512": "79152cb0ae938ff339145aa5b16e4d72415c26ac8691f35504c5aeb4f17237a1c1df1ea5a9095952a852e4e1e8896aa24aeb9ef67eae71acd89d5be9b28cc605",
+  "textures": 0
+ },
+ {
+  "slug": "macaws-fences-and-walls",
+  "title": "Macaw's Fences and Walls",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/macaws-fences-and-walls",
+  "source": "https://github.com/sketchmacaw/Fences",
+  "reject": null,
+  "authors": [
+   "sketchmacaw"
+  ],
+  "version": "1.2.1",
+  "mc": "26.3",
+  "url": "https://cdn.modrinth.com/data/GmwLse2I/versions/FqeBH5BQ/mcw-fences-1.2.1-mc26.3neoforge.jar",
+  "sha512": "350109bfcf7c60dc823e5ba5a4a7dcdabec0e54ebf79fa187edba48ae1635964ecb69a6bed1f26fcd10cb73b01db98afdf02f0bbd3f5eee2583531a43f5e09c7",
+  "textures": 59
+ },
+ {
+  "slug": "talkbubbles",
+  "title": "TalkBubbles",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/talkbubbles",
+  "source": "https://github.com/Globox1997/TalkBubbles",
+  "reject": "no block/item textures",
+  "authors": [
+   "Globox1997"
+  ],
+  "version": "1.1.0+26.3-neoforge",
+  "mc": "26.3",
+  "url": "https://cdn.modrinth.com/data/BUpChT1v/versions/MITkO3Ov/talkbubbles-neoforge-1.1.0%2B26.3.jar",
+  "sha512": "5ba598b051d13ff51a72e625c8776c9997d723ff743f40427857bb6d62b343462b008e9fb717b87da032c1f251814f46dc4a2de5f657afd1471f406484003f01",
+  "textures": 0
+ },
+ {
+  "slug": "mekanism",
+  "title": "Mekanism",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/mekanism",
+  "source": "https://github.com/mekanism/Mekanism",
+  "reject": null,
+  "authors": [],
+  "version": "10.8.0.89",
+  "mc": "26.4.1",
+  "url": "https://cdn.modrinth.com/data/Ce6I4WUE/versions/AAe7Bgtb/Mekanism-26.4.1-10.8.0.89.jar",
+  "sha512": "388846127b08117cb14a87c0610896f371adae1f285c25acb6e89bfa5c3cb84feb6d6fb21371f8a9ce768abf34a4e249327383b30aad29b438dd95331a2d76c0",
+  "textures": 713
+ },
+ {
+  "slug": "walksylib",
+  "title": "WalksyLib",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/walksylib",
+  "source": "https://github.com/Walksy/WalksyLib",
+  "reject": "no block/item textures",
+  "authors": [
+   "Walksy"
+  ],
+  "version": "2.0.10+26.4",
+  "mc": "26.4",
+  "url": "https://cdn.modrinth.com/data/7P86n6Vg/versions/YTq4eCYX/WalksyLib-2.0.10%2B26.4.jar",
+  "sha512": "25c3c00154aca23eed37f5a854252706683e6bafa700c5929699fe2a9bade73c319824fbb08b3536f07be50dc360b6b2c09a8ed420310a11e0929737989dd550",
+  "textures": 0
+ },
+ {
+  "slug": "illager-invasion",
+  "title": "Illager Invasion",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/illager-invasion",
+  "source": "https://github.com/Fuzss/illagerinvasion",
+  "reject": "licence wording: project page: All rights reserved",
+  "authors": [
+   "Safro",
+   "LunaPixelStudios",
+   "ZekeZ",
+   "Fuzs",
+   "tamlighter",
+   "L2",
+   "cowsha"
+  ],
+  "version": "26.2.0",
+  "mc": "26.2",
+  "url": "https://cdn.modrinth.com/data/jSV9w0J5/versions/1EML9Osa/IllagerInvasion-v26.2.0-mc26.2.x-Fabric.jar",
+  "sha512": "3e2e5c3d07ae8afaa226b09c9ff44662753f39a18a75fa17492dd5db2f44fdbf14110ca9a79086ab93a0cbc1b7f4015f1a1b0a88a0a378ebe9dd1d133c4f243b",
+  "textures": 42
+ },
+ {
+  "slug": "ukus-armor-hud",
+  "title": "uku's Armor HUD",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/ukus-armor-hud",
+  "source": "https://github.com/uku3lig/armor-hud.git",
+  "reject": "no block/item textures",
+  "authors": [
+   "uku"
+  ],
+  "version": "0.15.0+mc26.4-neoforge",
+  "mc": "26.4.1",
+  "url": "https://cdn.modrinth.com/data/wF189hn9/versions/iCWxAqoe/ukus-armor-hud-neoforge-0.15.0%2Bmc26.4.jar",
+  "sha512": "a9e28f543862ce59d4badbd735eeee801f85abbe1ede3f481babc17bed7ea16c4da47dedbce8adf901e3c3d117fcf2146b0dda664cdc8bf6c4d1dce25e7f708b",
+  "textures": 0
+ },
+ {
+  "slug": "particle-rain",
+  "title": "Particle Rain",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/particle-rain",
+  "source": "https://github.com/PigCart/particle-rain",
+  "reject": "no block/item textures",
+  "authors": [
+   "PigCart"
+  ],
+  "version": "v4.0.5+1.20.1-forge",
+  "mc": "1.20",
+  "url": "https://cdn.modrinth.com/data/nrikgvxm/versions/uYcm7WIM/particlerain-4.0.5%2B1.20.1-forge.jar",
+  "sha512": "8f07a4ba47ecb1293edc248916ac15ed9c3abe4e75ab3d7295eb78dcbb86fd8d859575232721055bd522adcf74f0f6a4226ca4413b85a91fdf28212f7cd4d37a",
+  "textures": 0
+ },
+ {
+  "slug": "sodium-dynamic-lights",
+  "title": "Sodium Dynamic Lights",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/sodium-dynamic-lights",
+  "source": "https://github.com/txnimc/SodiumDynamicLights",
+  "reject": "no block/item textures",
+  "authors": [
+   "ol1v3"
+  ],
+  "version": "2.0.2+26.4.1-neoforge",
+  "mc": "26.4.1",
+  "url": "https://cdn.modrinth.com/data/PxQSWIcD/versions/6XxrcWhs/sodium_dynamic_lights-2.0.2%2B26.4.1-neoforge.jar",
+  "sha512": "80c730fc192b20555bebe5692ee4e3221bf22aa54511dddf1c53012650d05bd097ca1e170f21a6fde8e003a1d7ef48547d071d14f6ce2b3d9db4555c56239982",
+  "textures": 0
+ },
+ {
+  "slug": "smooth-scrolling-refurbished",
+  "title": "Smooth Scrolling Refurbished",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/smooth-scrolling-refurbished",
+  "source": "https://github.com/JustAlittleWolf/SmoothScrollingRefurbished",
+  "reject": "no block/item textures",
+  "authors": [
+   "JustAlittleWolf"
+  ],
+  "version": "1.11.1",
+  "mc": "26.4.1",
+  "url": "https://cdn.modrinth.com/data/trr0scVt/versions/f1xAbVsF/SmoothScrollingRefurbished%2B26.4-1.11.1.jar",
+  "sha512": "b20c329c544cb1da1f30d791e8a35f84cbe5d87bd200e1d3992d2c7ef55589c3b40d35c3df21c9d6c919cf003fd73cb4a1d0cc517f861fba154956a1af881742",
+  "textures": 0
+ },
+ {
+  "slug": "xaero-zoomout",
+  "title": "Xaero Zoomout",
+  "license": "Apache-2.0",
+  "page": "https://modrinth.com/mod/xaero-zoomout",
+  "source": "https://github.com/TerminalMC/XaeroZoomout",
+  "reject": "no block/item textures",
+  "authors": [
+   "NotRyken"
+  ],
+  "version": "2.0.0+26.1.2",
+  "mc": "26.2",
+  "url": "https://cdn.modrinth.com/data/T6oqPfxF/versions/q2a7uANY/xaerozoomout-neoforge-2.0.0%2B26.1.2.jar",
+  "sha512": "83ac24076960060ebd9307443708b53767bf6ad741ae50ab33d4adc3312124b2b72cd15205cb0ac54c5ca6ef6225e83619bb7f816809af6e5e76d0ce6b419c12",
+  "textures": 0
+ },
+ {
+  "slug": "goety",
+  "title": "Goety - The Dark Arts",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/goety",
+  "source": "https://github.com/Polarice3/Goety-2",
+  "reject": "file too large",
+  "authors": [
+   "Polarice3",
+   "Vivideru"
+  ]
+ },
+ {
+  "slug": "macaws-doors",
+  "title": "Macaw's Doors",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/macaws-doors",
+  "source": "https://github.com/sketchmacaw/MacawsDoors",
+  "reject": null,
+  "authors": [
+   "sketchmacaw"
+  ],
+  "version": "1.1.5",
+  "mc": "26.3",
+  "url": "https://cdn.modrinth.com/data/kNxa8z3e/versions/xfU8SZ7D/mcw-doors-1.1.5-mc26.3fabric.jar",
+  "sha512": "fec014859a250042914190053b29b0c8c6eae86187dd90160ffb2a036898720de2500c424178972fccc7c62edeca838805feb836d18d6c0ef34c7c6b1b329d53",
+  "textures": 860
+ },
+ {
+  "slug": "more-delight",
+  "title": "More Delight (for Farmer's Delight)",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/more-delight",
+  "source": "https://github.com/axperty/moredelight",
+  "reject": null,
+  "authors": [
+   "Axperty"
+  ],
+  "version": "26.12.22-26.3-fabric",
+  "mc": "26.3",
+  "url": "https://cdn.modrinth.com/data/znHQQtuU/versions/3nAHjMDh/moredelight-26.12.22-26.3-fabric.jar",
+  "sha512": "9d83319aa03a5cc07cf582cdaa7d6ebcc9eecf7168c2a890e218477df447f96e52403e2d4bb42c6d9834fa6d887e4da00479bc522355587931e0df0e13e67014",
+  "textures": 41
+ },
+ {
+  "slug": "the-lost-cities",
+  "title": "The Lost Cities",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/the-lost-cities",
+  "source": "https://github.com/McJtyMods/LostCities",
+  "reject": "no block/item textures",
+  "authors": [
+   "McJty"
+  ],
+  "version": "26.4-13.0.1-fabric",
+  "mc": "26.4",
+  "url": "https://cdn.modrinth.com/data/8VDCUS3b/versions/vyy7PJuh/lostcities-fabric-26.4-26.4-13.0.1-fabric.jar",
+  "sha512": "3eafd64194176a007a71bcd52cfbf00a683b862f3de42b6355d4eecf43d970bd6827fa089b40244c350b992aaf1a4854e0ed69e03997a8bd297df20eee5d8148",
+  "textures": 0
+ },
+ {
+  "slug": "ranged-weapon-api",
+  "title": "Ranged Weapon API",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/ranged-weapon-api",
+  "source": "https://github.com/FabricExtras/RangedWeaponAPI",
+  "reject": "no block/item textures",
+  "authors": [
+   "ZsoltMolnarrr"
+  ],
+  "version": "4.0.0+26.3-fabric",
+  "mc": "26.3",
+  "url": "https://cdn.modrinth.com/data/AqaIIO6D/versions/5ywtfrkS/ranged_weapon_api-fabric-4.0.0%2B26.3.jar",
+  "sha512": "16b32dbb748d74e110f13d0b7189ed961878647268de282d7a60fb20936763df45a2df8a51a77eb04de6d091aa9faae674efaf06b75a4042614f09082c1555bd",
+  "textures": 0
+ },
+ {
+  "slug": "snow-real-magic",
+  "title": "Snow! Real Magic! \u26c4",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/snow-real-magic",
+  "source": "https://github.com/Snownee/SnowRealMagic",
+  "reject": null,
+  "authors": [
+   "settingdust",
+   "Snownee"
+  ],
+  "version": "26.4.5+fabric",
+  "mc": "26.4.1",
+  "url": "https://cdn.modrinth.com/data/iJNje1E8/versions/LKCJxd03/SnowRealMagic-mc26.4-Fabric-26.4.5.jar",
+  "sha512": "edab3069f1458b0773cbac0dc1c4c2e8bd0fed83202036e7c431f8319fc5f25a164d908a8c8194bb32c4d9ed292877db038de01042ba402751b23808e1eb5c01",
+  "textures": 20
+ },
+ {
+  "slug": "mmmmmmmmmmmm",
+  "title": "MmmMmmMmmMmm",
+  "license": "CC0-1.0",
+  "page": "https://modrinth.com/mod/mmmmmmmmmmmm",
+  "source": null,
+  "reject": "licence wording: license_mmmmmmmmmmmm.md: All Rights Reserved",
+  "authors": [
+   "Plantkillable",
+   "MehVahdJukaar"
+  ],
+  "version": "1.21-2.1.2",
+  "mc": "1.21.1",
+  "url": "https://cdn.modrinth.com/data/Adega8YN/versions/DldwQTMc/dummmmmmy-1.21-2.1.2-neoforge.jar",
+  "sha512": "822fb8cfb22fb64893f3ac9000e6c68f49ffdc2816161bca7b06db6b51d0e6839f2a20ce36cb36518519ec01a04f4f852fe8c253da3020836f99f8bf4fa55609",
+  "textures": 1
+ },
+ {
+  "slug": "world-play-time",
+  "title": "World Play Time",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/world-play-time",
+  "source": "https://github.com/Khajiitos/WorldPlayTime",
+  "reject": "no block/item textures",
+  "authors": [
+   "Khajiitos"
+  ],
+  "version": "1.2.4",
+  "mc": "26.1",
+  "url": "https://cdn.modrinth.com/data/YkKeggdl/versions/hp8h3MUQ/worldplaytime-1.2.4-26.1-FABRIC.jar",
+  "sha512": "56a8cfce76bad17d7d70459a2879c71b78101d213c2f4dc595a11c972aba69af0ecfbd659a28c23ca908ea46002e5fd2fec279cf6863a94bbbd8a3af020991f9",
+  "textures": 0
+ },
+ {
+  "slug": "things",
+  "title": "Things",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/things",
+  "source": "https://github.com/wisp-forest/things",
+  "reject": null,
+  "authors": [
+   "glisco"
+  ],
+  "version": "0.4.2+1.21",
+  "mc": "1.21.1",
+  "url": "https://cdn.modrinth.com/data/VzAGdu9D/versions/C9vVXLgu/things-0.4.2%2B1.21.jar",
+  "sha512": "4aed06e275cb4f2614cdc687184ad40e12bb0d658a40fb1c0d4ca284d53de76827f7f0c56a53be5bf3ee7c1370667d98811441db2bf7ae06ab42fe41198a8bac",
+  "textures": 39
+ },
+ {
+  "slug": "iron-furnaces",
+  "title": "Iron Furnaces",
+  "license": "Apache-2.0",
+  "page": "https://modrinth.com/mod/iron-furnaces",
+  "source": "https://github.com/Qelifern/IronFurnaces",
+  "reject": "licence wording: project page: textures used from the Thermal Series are used with CoFH permission",
+  "authors": [
+   "Qelifern"
+  ],
+  "version": "4.4.2",
+  "mc": "26.1.2",
+  "url": "https://cdn.modrinth.com/data/yPlaLxD1/versions/kUNp0q7z/ironfurnaces-neoforge-26.1.2-4.4.2.jar",
+  "sha512": "c8f1f1179b843a22249a8f7d3e8c80d8478a53e6b4c96482b8d83e45db4aa602032719dd516f6b6748eedae5e9d62e98d5620962c338a0485f9c62f922b3286f",
+  "textures": 153
+ },
+ {
+  "slug": "inmisaddon",
+  "title": "InmisAddon",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/inmisaddon",
+  "source": "https://github.com/Globox1997/InmisAddon",
+  "reject": "no block/item textures",
+  "authors": [
+   "Globox1997"
+  ],
+  "version": "1.0.6+1.21.1",
+  "mc": "1.21.1",
+  "url": "https://cdn.modrinth.com/data/c4aa1Mqq/versions/iVsDuofY/inmisaddon-1.0.6.jar",
+  "sha512": "e532226cf995753a302bbcd19800a48d8d979fdf32afb2a9ff9c6c569ef6b7a68fad330a70a0d2e85c1f276652f988f6efb727a678d70ac802b8750e35bfeaf4",
+  "textures": 0
+ },
+ {
+  "slug": "lets-do-addon-structures",
+  "title": "[Let's Do Addon] Structures",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/lets-do-addon-structures",
+  "source": "https://github.com/Ninjdai1/letsdo-addon-structures/",
+  "reject": "no block/item textures",
+  "authors": [
+   "Ninjdai"
+  ],
+  "version": "1.7.2",
+  "mc": "1.20.1",
+  "url": "https://cdn.modrinth.com/data/2PaVx3ow/versions/mtZfFNP2/letsdo-addon-structures-1.7.2.jar",
+  "sha512": "e5bf5caf3839806f90cc43febfc4f318c475964bd9026b4e5008b87192aa7d2fd7b005910c2ff72ba56f12549ed1dd2f458e0b936385e7da15f202874a6bd01d",
+  "textures": 0
+ },
+ {
+  "slug": "inmis",
+  "title": "Inmis",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/inmis",
+  "source": "https://github.com/Draylar/inmis",
+  "reject": null,
+  "authors": [
+   "draylar",
+   "Globox1997"
+  ],
+  "version": "2.8.2-1.21.1",
+  "mc": "1.21.1",
+  "url": "https://cdn.modrinth.com/data/I0UYcPa0/versions/iE11BIfP/inmis-2.8.2-1.21.1.jar",
+  "sha512": "245e77e43f19408f37656f51e97246bb12aae9f4bc30db47c9a2cb3fc1cfd555264c34a1370221f940ebc168dc46463dc7972ca57806152c9bce90be65dddc2e",
+  "textures": 9
+ },
+ {
+  "slug": "shield-statuses",
+  "title": "Shield Statuses",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/shield-statuses",
+  "source": "https://github.com/Walksy/ShieldStatus",
+  "reject": "no block/item textures",
+  "authors": [
+   "Walksy",
+   "OutcastMaya"
+  ],
+  "version": "4.2.2+26.4",
+  "mc": "26.4",
+  "url": "https://cdn.modrinth.com/data/GfoMZ9Ly/versions/cjNtvPtS/ShieldStatus-4.2.2%2B26.4.jar",
+  "sha512": "e93d25534e9eb994a00c51910c6f43f00858cc97f2bd824ea5f221b7a4a9de06d55b3d48db6eb322879b6fb0536bc81b034ff259f68ec91ada069d5f12423820",
+  "textures": 0
+ },
+ {
+  "slug": "sparsestructures",
+  "title": "Sparse Structures",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/sparsestructures",
+  "source": "https://github.com/MaxenceDC/sparsestructures",
+  "reject": "no block/item textures",
+  "authors": [
+   "m"
+  ],
+  "version": "3.1.6",
+  "mc": "26.4.1",
+  "url": "https://cdn.modrinth.com/data/qwvI41y9/versions/PPc2eNDU/sparsestructures-neoforge-26.4.1-3.1.6.jar",
+  "sha512": "d3a041d7004ab618f23786540aaeb0d8b4b5edb5e071647270f7549c63168cc8ecd5fe09123afc3c8650be2a9995644163ed92ab2cdf76e0de71149f50bcf0e7",
+  "textures": 0
+ },
+ {
+  "slug": "show-me-your-skin",
+  "title": "Show Me Your Skin!",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/show-me-your-skin",
+  "source": "https://codeberg.org/enjarai/show-me-your-skin",
+  "reject": "no block/item textures",
+  "authors": [
+   "enjarai"
+  ],
+  "version": "2.0.3+26.2",
+  "mc": "26.2",
+  "url": "https://cdn.modrinth.com/data/bD7YqcA3/versions/CJdn8ttg/show-me-your-skin-2.0.3%2B26.2.jar",
+  "sha512": "14c4081cd83472f906f974540a38bc4bd5358ed1b4fd420c7b85dc748724c2024c3c5ba1f84496d861f5ef3164ccb727cdfa5fbabd118637223b99672b5c3501",
+  "textures": 0
+ },
+ {
+  "slug": "tinkers-construct",
+  "title": "Tinkers' Construct",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/tinkers-construct",
+  "source": "https://github.com/SlimeKnights/TinkersConstruct",
+  "reject": null,
+  "authors": [
+   "alexbegt",
+   "mDiyo",
+   "KnightMiner"
+  ],
+  "version": "3.12.1.231",
+  "mc": "1.20.1",
+  "url": "https://cdn.modrinth.com/data/rxIIYO6c/versions/Fv0zTUuh/TConstruct-1.20.1-3.12.1.231.jar",
+  "sha512": "e8b78225f379249b0edf0ddcb2b84aed4bf8712e1fb1a5faae9a17c0ac6ff2c697a684c0dd9b5ea4af1e0e2bfb3eeb206e1c16f4900a38d270592ced6115adea",
+  "textures": 12556
+ },
+ {
+  "slug": "lost-cities-modern-tweaks",
+  "title": "Lost Cities Modern Tweaks",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/lost-cities-modern-tweaks",
+  "source": null,
+  "reject": "no block/item textures",
+  "authors": [
+   "morriswmz"
+  ],
+  "version": "7.0.0",
+  "mc": "26.4",
+  "url": "https://cdn.modrinth.com/data/HdIQwHGq/versions/PG0phvE2/lostcities-modern-tweaks-v7.0.0.zip",
+  "sha512": "4f2c2441b73dcc7ce16026ca9a3a628cdeba116ef8437d7319a4893a54ef56c95028eb19d1e09e7431e894db85c4c18c3168faa02bd08b997c56794fcc684105",
+  "textures": 0
+ },
+ {
+  "slug": "tectonic",
+  "title": "Tectonic",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/tectonic",
+  "source": "https://github.com/Apollounknowndev/tectonic",
+  "reject": "no block/item textures",
+  "authors": [
+   "Apollo",
+   "DawnKiro"
+  ],
+  "version": "3.1.0+beta3-neoforge-26.3",
+  "mc": "26.3",
+  "url": "https://cdn.modrinth.com/data/lWDHr9jE/versions/MJhdPB0E/tectonic-3.1.0%2Bbeta3-neoforge-26.3.jar",
+  "sha512": "679bc249e1269e13eda24898773b82728ccb55a1fd0432e351445c99d149d525fe786b31427ba739ec550a0f7d8ab371b203474415b2b05d66eae2abc2e344ac",
+  "textures": 0
+ },
+ {
+  "slug": "moar-concrete",
+  "title": "Moar Concrete",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/moar-concrete",
+  "source": "https://github.com/mcjamweasel/moar-concrete-mod-1.21",
+  "reject": null,
+  "authors": [
+   "mcjamweasel"
+  ],
+  "version": "2.1.1+mc26.3",
+  "mc": "26.3",
+  "url": "https://cdn.modrinth.com/data/lXDzrLAm/versions/W6fgNCXK/moarconcrete-neoforge-2.1.1-mc26.3-26.4.1.jar",
+  "sha512": "ba8099432abaa4505007837b63d5fb55ebe83c51680e72abaa6fb8f0208151915734362d7c565df35f5b2ea80a341b2dcbaf4d7d1a0aa61cd55611b5113e1c43",
+  "textures": 48
+ },
+ {
+  "slug": "structure-pool-api",
+  "title": "Structure Pool API",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/structure-pool-api",
+  "source": "https://github.com/FabricExtras/StructurePoolAPI",
+  "reject": "no block/item textures",
+  "authors": [
+   "ZsoltMolnarrr"
+  ],
+  "version": "1.3.0+26.3-fabric",
+  "mc": "26.3",
+  "url": "https://cdn.modrinth.com/data/LrYZi08Q/versions/Zxs162Py/structure_pool_api-fabric-1.3.0%2B26.3.jar",
+  "sha512": "3848879b5cdbc78d9be10fb94b98b65db24868560a96464f21247649d5688bd41f1f1ca34b4fa63d77d807aae0c2fcc7c3721454b6f5082a43f83a6b1d178561",
+  "textures": 0
+ },
+ {
+  "slug": "first-person-model",
+  "title": "First-person Model",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/first-person-model",
+  "source": "https://github.com/tr7zw/FirstPersonModel/",
+  "reject": "no block/item textures",
+  "authors": [
+   "tr7zw"
+  ],
+  "version": "2.8.0",
+  "mc": "26.4.1",
+  "url": "https://cdn.modrinth.com/data/H5XMjpHi/versions/Us9d1l5Y/firstperson-neoforge-2.8.0-mc26.4.jar",
+  "sha512": "c0d91eb28c6207a2b7fb2d0478a21a510e53bbcfed3cba01385a439fc544718e982d5b6cc5a37d04e5e5477ea2e8573cf5122b412dd4235cd1391175b4fe996b",
+  "textures": 0
+ },
+ {
+  "slug": "lithostitched",
+  "title": "Lithostitched",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/lithostitched",
+  "source": "https://github.com/Apollounknowndev/lithostitched/",
+  "reject": "no block/item textures",
+  "authors": [
+   "Apollo"
+  ],
+  "version": "2.0.9-neoforge-26.4",
+  "mc": "26.4.1",
+  "url": "https://cdn.modrinth.com/data/XaDC71GB/versions/Fv057Fck/lithostitched-2.0.9-neoforge-26.4.jar",
+  "sha512": "359c44f15cc58c762c5185fca1a2cc80e6d2b82ada3044c9536eeb21984a20a110e6c4833a68e3ee9c08ef5cef4c397d2a12f88fed5687ec777387865a9d7278",
+  "textures": 0
+ },
+ {
+  "slug": "highlight",
+  "title": "Highlight",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/highlight",
+  "source": "https://github.com/Resourceful-Bees/Highlight",
+  "reject": "no block/item textures",
+  "authors": [
+   "epic_oreo",
+   "ThatGravyBoat"
+  ],
+  "version": "4.3.0",
+  "mc": "26.3",
+  "url": "https://cdn.modrinth.com/data/Vz96hXMh/versions/15RXdmuJ/hightlight-26.3-4.3.0.jar",
+  "sha512": "d501c11050059236f066a4ea947901f2fdcf263b6af9a284218484f36a5201dcc8e9272ca50af505db1633c12a3106024a95432ebcfa7bd5f4154ebef6f53308",
+  "textures": 0
+ },
+ {
+  "slug": "yigd",
+  "title": "You're in Grave Danger",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/yigd",
+  "source": "https://github.com/B1n-ry/Youre-in-grave-danger/tree/1.17.1",
+  "reject": "licence wording: neoforge.mods.toml: All rights reserved",
+  "authors": [
+   "b1n-ry"
+  ],
+  "version": "2.0.13",
+  "mc": "1.21.1",
+  "url": "https://cdn.modrinth.com/data/HnD1GX6e/versions/Axk4bfXT/youre-in-grave-danger-neoforge-2.0.13.jar",
+  "sha512": "562ea8d82184139e361db5f959ad5a993bbd76d34532248e0f89dd5ef7e2555f2a79e12d353fd389a7508bc34b6e1b654616c67e975ea7cb8a43f1e972284f61",
+  "textures": 3
+ },
+ {
+  "slug": "oceans-delight",
+  "title": "Ocean's Delight",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/oceans-delight",
+  "source": "https://github.com/Scouter456/Oceans_Delight",
+  "reject": "licence wording: neoforge.mods.toml: All rights reserved",
+  "authors": [
+   "Scouter567"
+  ],
+  "version": "1.0.4",
+  "mc": "1.21.1",
+  "url": "https://cdn.modrinth.com/data/DGiq4ZSW/versions/ja5Qg1xw/oceansdelight-neoforge-1.0.4-1.21.1.jar",
+  "sha512": "8079160938175f9d0c1b8f10587c40e3c6b54210511109331f0bb37a845aa90522f60c4e668688e8a0b4023e0464b80d44f50a6af39572fe519d48c9581a9f15",
+  "textures": 27
+ },
+ {
+  "slug": "rightclickharvest",
+  "title": "RightClickHarvest",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/rightclickharvest",
+  "source": "https://github.com/JamCoreModding/RightClickHarvest",
+  "reject": "no block/item textures",
+  "authors": [],
+  "version": "4.7.2+26.4.x",
+  "mc": "26.4.1",
+  "url": "https://cdn.modrinth.com/data/Cnejf5xM/versions/oKHCTjFl/rightclickharvest-neoforge-4.7.2-26.4.x.jar",
+  "sha512": "1e1d22fda6db507212160ab7556bfe84fc7788d802dce85a8d0ca101db0c48372b145f6b7701d10556b11e528dac20eca11fb6984b2c34abefce90d044e92cd0",
+  "textures": 0
+ },
+ {
+  "slug": "mariums-soulslike-weaponry",
+  "title": "Marium's Soulslike Weaponry",
+  "license": "CC0-1.0",
+  "page": "https://modrinth.com/mod/mariums-soulslike-weaponry",
+  "source": "https://github.com/mariumbacchus/Soulslike-Weaponry",
+  "reject": "licence wording: mods.toml: All rights reserved",
+  "authors": [
+   "mariumbacchus"
+  ],
+  "version": "1.4.10-1.20.1-forge",
+  "mc": "1.20.1",
+  "url": "https://cdn.modrinth.com/data/oX6SohLj/versions/smKwvZlP/soulslike-weaponry-1.4.10-1.20.1-forge.jar",
+  "sha512": "198f0dcd36b40bfa3954ef5df456d077449863d7761e2e43ac6cd756999ba636a1fdc69ddfde865a02902f5bfd2bf2ad410cd93300fdaed30c35b7cd94db0bfc",
+  "textures": 226
+ },
+ {
+  "slug": "repurposed-structures-farmers-delight-compat",
+  "title": "Repurposed Structures - Farmer's Delight Compat",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/repurposed-structures-farmers-delight-compat",
+  "source": "https://github.com/TelepathicGrunt/RepurposedStructuresCompatDatapacks",
+  "reject": "no block/item textures",
+  "authors": [
+   "TelepathicGrunt"
+  ],
+  "version": "9",
+  "mc": "26.3",
+  "url": "https://cdn.modrinth.com/data/P5wB88AS/versions/wXNC2HuB/repurposed_structures_farmers_delight_compat_v9.jar",
+  "sha512": "e41c2320471c278182ebadb524ce0bc1ae92af1e2a6b8ba03dfc1ad7e55f48e57c06253a4bb70b926fc4ef82a06fca7c7f726c9246a7b51bd47a93d393d804cb",
+  "textures": 0
+ },
+ {
+  "slug": "trek",
+  "title": "Trek",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/trek",
+  "source": null,
+  "reject": "no block/item textures",
+  "authors": [
+   "hotsuop",
+   "Hugger",
+   "ALDgamer"
+  ],
+  "version": "B0.6.2.2+mod",
+  "mc": "26.4.1",
+  "url": "https://cdn.modrinth.com/data/h2jngREY/versions/TFjJK1xm/trek-B0.6.2.2.jar",
+  "sha512": "02e118978ab028ce0414eb501df97f968a570913a3af1618e6ac32862cde2e062c7f23695f0f1fde5e1a7e3e0873995ccd0f46c71fc49554c6a57217cf4d32b0",
+  "textures": 0
+ },
+ {
+  "slug": "spartan-shields",
+  "title": "Spartan Shields",
+  "license": "Apache-2.0",
+  "page": "https://modrinth.com/mod/spartan-shields",
+  "source": "https://github.com/ObliviousSpartan/SpartanShields",
+  "reject": null,
+  "authors": [
+   "ObliviousSpartan"
+  ],
+  "version": "1.20.1-3.1.1",
+  "mc": "1.20.1",
+  "url": "https://cdn.modrinth.com/data/W5rjEyqs/versions/kDAJWHFl/SpartanShields-1.20.1-forge-3.1.1.jar",
+  "sha512": "1876ea520c34ee79ef65c9dfdb79f9389da29391f35cc82a9d42cf6a76411bd21c6b992c18762c0957cf8ae71fd484f6d5b9d880c54bff2129253613a2ff95ec",
+  "textures": 50
+ },
+ {
+  "slug": "immersivethunder",
+  "title": "ImmersiveThunder",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/immersivethunder",
+  "source": "https://github.com/netcatgirl/ImmersiveThunder",
+  "reject": "no block/item textures",
+  "authors": [
+   "netcatgirl"
+  ],
+  "version": "1.3.0+1.21.6+fabric",
+  "mc": "1.21.6",
+  "url": "https://cdn.modrinth.com/data/uKjKoMsj/versions/lDvKkCFz/immersivethunder-fabric-1.21.6-1.3.0.jar",
+  "sha512": "eb5a25b95bcb22d18e2a39cf1cfd85ec25a84a42fbe08dbbb8574e4c00bdcc40c254c24d881ff11138a7c39353fe32277e3a23b577ed303fb374816b7419d8b9",
+  "textures": 0
+ },
+ {
+  "slug": "visuality-forge",
+  "title": "Visuality: Reforged",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/visuality-forge",
+  "source": "https://github.com/DragonsPlusMinecraft/VisualityReforged",
+  "reject": "no block/item textures",
+  "authors": [
+   "MarbleGateKeeper",
+   "RaymondBlaze"
+  ],
+  "version": "3.0.0",
+  "mc": "26.4.1",
+  "url": "https://cdn.modrinth.com/data/z13R7Et1/versions/1fbJi8Ke/visuality-3.0.0.jar",
+  "sha512": "215ba8632c94dbce03e7bb4b712504839bff1a0b1d601fd1b3f3109c37ad121495e0d84ee4c88cc9d4fca2d660efff1fd157b227b11896188e3c2caea307adef",
+  "textures": 0
+ },
+ {
+  "slug": "ksyxis",
+  "title": "Ksyxis",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/ksyxis",
+  "source": "https://github.com/VidTu/Ksyxis",
+  "reject": "no block/item textures",
+  "authors": [
+   "VidTu"
+  ],
+  "version": "1.4.6",
+  "mc": "26.4.1",
+  "url": "https://cdn.modrinth.com/data/2ecVyZ49/versions/kzLBJQLn/Ksyxis-1.4.6.jar",
+  "sha512": "1571cd9b15b6733002dd164beab4ad1022fab2c904414b39db6fb609a41c48cca394f1751e5634ebc555795d9bd9dba48c2c280c152d9e0f570795d47a91c1d5",
+  "textures": 0
+ },
+ {
+  "slug": "gd656killicon",
+  "title": "GD656Killicon",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/gd656killicon",
+  "source": "https://github.com/MinecraftGD656/gd656killicon",
+  "reject": "no block/item textures",
+  "authors": [
+   "Minecraft_GD656"
+  ],
+  "version": "1.3.2-1.20.1-forge",
+  "mc": "1.20.1",
+  "url": "https://cdn.modrinth.com/data/dWe4hPBb/versions/zSQIkgKo/gd656killicon-1.3.2-1.20.1-forge.jar",
+  "sha512": "b00dc944507c9ac0f2d81eea9c9910d63cd12e9a0fd5c7a1d2d1be8eb340a190a1e6e0758ad04001a3ecda5e0db492a036589bbb37e72e0e9a66a0c4c010579f",
+  "textures": 0
+ },
+ {
+  "slug": "macaws-trapdoors",
+  "title": "Macaw's Trapdoors",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/macaws-trapdoors",
+  "source": "https://github.com/sketchmacaw/Trapdoors",
+  "reject": null,
+  "authors": [
+   "sketchmacaw"
+  ],
+  "version": "1.1.5",
+  "mc": "26.3",
+  "url": "https://cdn.modrinth.com/data/n2fvCDlM/versions/H4y0vycd/mcw-trapdoors-1.1.5-mc26.3neoforge.jar",
+  "sha512": "7c7407796510f585c2493e885bbe6d8ff1f574d5eec4bcfc1c283392ee800d20241def0ff2aa371697be118d4a87847ceb2b6cd07273765027a768b3b1c2e7b5",
+  "textures": 211
+ },
+ {
+  "slug": "fwaystones",
+  "title": "Wraith Waystones",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/fwaystones",
+  "source": "https://github.com/LordDeatHunter/FabricWaystones/",
+  "reject": null,
+  "authors": [
+   "LordDeatHunter"
+  ],
+  "version": "3.3.6+mc26.1",
+  "mc": "26.1.2",
+  "url": "https://cdn.modrinth.com/data/sTZr7NVo/versions/5h2CGLth/wraith-waystones-3.3.6%2Bmc26.1.jar",
+  "sha512": "8d9b47d003e5f0c0b6cff163b114384d9eb628d63490694fc399b7223851d1c436119cd7e0c79b9498a04e39c4e770d1ce31371f46a1746e696f74dac606e764",
+  "textures": 55
+ },
+ {
+  "slug": "more-mob-variants",
+  "title": "More Mob Variants",
+  "license": "CC0-1.0",
+  "page": "https://modrinth.com/mod/more-mob-variants",
+  "source": "https://github.com/nyuppo/MobVariants",
+  "reject": "no block/item textures",
+  "authors": [
+   "nyuppo"
+  ],
+  "version": "1.3.1.1",
+  "mc": "1.21",
+  "url": "https://cdn.modrinth.com/data/JiEhJ3WG/versions/7mUHEpdy/moremobvariants-fabric%2B1.21-1.3.1.1.jar",
+  "sha512": "e9392854ae9a48dfd2612632e9bbfb05bddf1fe4d0511f5328647fe8b0f2d7ad19c8af0c4a271a5533bf984d1dde8e3d96d551dcbca723231923dd858507aee1",
+  "textures": 0
+ },
+ {
+  "slug": "macaws-paths-and-pavings",
+  "title": "Macaw's Paths and Pavings",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/macaws-paths-and-pavings",
+  "source": "https://github.com/sketchmacaw/Paths-Pavings",
+  "reject": null,
+  "authors": [
+   "sketchmacaw"
+  ],
+  "version": "1.1.1",
+  "mc": "26.3",
+  "url": "https://cdn.modrinth.com/data/VRLhWB91/versions/8OfVcwHY/mcw-paths-1.1.1-mc26.3fabric.jar",
+  "sha512": "2656c023464d4db33550f7c5ed1ce05cea63a3d10eb70e93a9efb586343db0dc835eeff5dccb81eb2f7a76affe363c9f979693ba12c4a15d2c7c0d737bafa336",
+  "textures": 148
+ },
+ {
+  "slug": "tdmon",
+  "title": "TDmon",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/tdmon",
+  "source": "https://discord.com/channels/934267676354834442/1360168303221280788",
+  "reject": "no block/item textures",
+  "authors": [
+   "DiEn212"
+  ],
+  "version": "1.3.1a-gastly+mod",
+  "mc": "1.21.1",
+  "url": "https://cdn.modrinth.com/data/b8PVSzJC/versions/3tnmIJMe/tdmon-1.3.1a-gastly.jar",
+  "sha512": "73434c1ca0bb1c4a3ce2a3c14838270ccf7c6c5814813cbdc1e92b493a6d78c82dd9ffd56bea6b5f218b96ed1f43aaf0f005009de52ea137527c31ee29c6ba52",
+  "textures": 0
+ },
+ {
+  "slug": "shoulder-surfing-reloaded",
+  "title": "Shoulder Surfing Reloaded",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/shoulder-surfing-reloaded",
+  "source": "https://github.com/Exopandora/ShoulderSurfing",
+  "reject": "no block/item textures",
+  "authors": [
+   "Exopandora"
+  ],
+  "version": "26.4.1-5.4.1+forge",
+  "mc": "26.4.1",
+  "url": "https://cdn.modrinth.com/data/kepjj2sy/versions/X2BlrUNR/ShoulderSurfing-Forge-26.4.1-5.4.1.jar",
+  "sha512": "e3b58eb1c9d7896cbd87bcb826f56ee74461d24505a8876d687178726c9f69f589d37ff5ab4581b99bf0de79828c9d3b6da710c9bc89c1a797201dc1686dee1d",
+  "textures": 0
+ },
+ {
+  "slug": "in-control",
+  "title": "In Control!",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/in-control",
+  "source": "https://github.com/McJtyMods/InControl",
+  "reject": "no block/item textures",
+  "authors": [
+   "McJty"
+  ],
+  "version": "26.4-13.1.0-fabric",
+  "mc": "26.4",
+  "url": "https://cdn.modrinth.com/data/KpICtuVx/versions/eeEWHsmN/incontrol-26.4-13.1.0-fabric.jar",
+  "sha512": "677761600b6a370d77ad97f5da262ba47455ad0474cb79be3bb56f694f1ebad996361d5d8c2fdbd434cf70b14fd3d5b0db04520fe32ab4bf057ff43f45488b9d",
+  "textures": 0
+ },
+ {
+  "slug": "numismatic-overhaul",
+  "title": "Numismatic Overhaul",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/numismatic-overhaul",
+  "source": "https://github.com/gliscowo/numismatic-overhaul",
+  "reject": null,
+  "authors": [
+   "Noaaan",
+   "glisco"
+  ],
+  "version": "0.4.0+1.21",
+  "mc": "1.21.1",
+  "url": "https://cdn.modrinth.com/data/ZXm8hVxN/versions/bDriw9KE/numismatic-overhaul-0.4.0%2B1.21.jar",
+  "sha512": "746e1e2fe12d6f7b158ca0d5c7a50e919854b8b3611d47b81662011862ae4135c2da18808f286c2c812c6032ffdd08d2e0e1d8671a9f0813addf89ecfeea65f0",
+  "textures": 45
+ },
+ {
+  "slug": "marlow-crystal-optimizer",
+  "title": "Marlow's Crystal Optimizer",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/marlow-crystal-optimizer",
+  "source": "https://github.com/Bram1903/MarlowsCrystalOptimizer",
+  "reject": "no block/item textures",
+  "authors": [
+   "DevBram",
+   "Pathdos",
+   "Legertje08"
+  ],
+  "version": "2.0.0+mc26.1-26.3",
+  "mc": "26.4",
+  "url": "https://cdn.modrinth.com/data/ozpC8eDC/versions/bGsf0NJz/marlows-crystal-optimizer-2.0.0%2Bmc26.1-26.3.jar",
+  "sha512": "48bc70ee562d6be9235f663a9b53e379c04614ddff5eee5d6c6fb335caefb15fa5bf7d8bf69328848c88a67b011e8306d0bbf034d804e29e9bbe198fda60c948",
+  "textures": 0
+ },
+ {
+  "slug": "weaponmaster",
+  "title": "YDM's Weapon Master",
+  "license": "CC0-1.0",
+  "page": "https://modrinth.com/mod/weaponmaster",
+  "source": null,
+  "reject": "no block/item textures",
+  "authors": [
+   "YourDailyModder"
+  ],
+  "version": "fabric-26.4.1-4.4.4",
+  "mc": "26.4",
+  "url": "https://cdn.modrinth.com/data/qi1sj2da/versions/NoBuRf3G/weaponmaster-fabric-26.4.1-4.4.4.jar",
+  "sha512": "ff74cad32665eb3395ac6696f3d6b1767318eefd9f6dd053091778db3f96191f5f1132baad90fde3c914267bbc4395bf9326a78ad014df848403bec20047ea27",
+  "textures": 0
+ },
+ {
+  "slug": "visuality",
+  "title": "Visuality",
+  "license": "MIT",
+  "page": "https://modrinth.com/mod/visuality",
+  "source": "https://github.com/PinkGoosik/visuality",
+  "reject": "no block/item textures",
+  "authors": [
+   "PinkGoosik"
+  ],
+  "version": "0.8.0+26.4",
+  "mc": "26.4.1",
+  "url": "https://cdn.modrinth.com/data/rI0hvYcd/versions/uSsqGbKU/visuality-0.8.0%2B26.4.jar",
+  "sha512": "dc452f3c94ea38ff9eccae6ad00ec44e12e0a3b8a177f5b13fc90bc33afa9f538ae8de012c02fcc27e5ae9b97ce9590749a01b0305baeb92a6f871e8cc6f2e6d",
+  "textures": 0
+ }
+]
