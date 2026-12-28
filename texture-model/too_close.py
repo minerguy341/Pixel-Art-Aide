@@ -9,13 +9,13 @@ def flat(im):
     im=im.convert('RGBA'); a=np.asarray(im); g=np.full(a.shape[:2]+(3,),128,np.uint8); m=a[...,3]>=128; g[m]=a[m][:,:3]; return g
 def norm(P): l=(P.astype(np.float32)@np.array([.299,.587,.114],np.float32)).reshape(len(P),-1); l=l-l.mean(1,keepdims=True); return l/np.maximum(np.sqrt((l**2).sum(1,keepdims=True)),32.)
 class Refs:
-    def __init__(s,f): z=np.load(f); s.p=z['px']; s.n=z['name']; s.v=norm(s.p); s.c=(s.p.astype(np.int32)@[65536,256,1]).reshape(len(s.p),-1)
-    def score(s,a):
-        """a: 16,16,3 uint8 -> (shading match, its name, identical pixel share, its name)"""
-        D=np.stack([np.rot90(b,k) for b in(a,a[:,::-1]) for k in range(4)]); m=norm(D)@s.v.T; i=m.max(0).argmax(); e=(s.c==(a.astype(np.int32)@[65536,256,1]).ravel()).mean(1); j=e.argmax()
+    def __init__(s,f): z=np.load(f); s.p=z['px']; s.n=z['name']; s.v=norm(s.p); s.c=(s.p.astype(np.int32)@[65536,256,1]).reshape(len(s.p),-1); s.m=z['mask'].reshape(len(s.p),-1) if 'mask' in z.files else None
+    def score(s,a,mask=None):
+        """a: 16,16,3 uint8, mask: which pixels are drawn (items; empty background never counts as identical) -> (shading match, its name, identical pixel share, its name)"""
+        D=np.stack([np.rot90(b,k) for b in(a,a[:,::-1]) for k in range(4)]); m=norm(D)@s.v.T; i=m.max(0).argmax(); same=s.c==(a.astype(np.int32)@[65536,256,1]).ravel(); e=same.mean(1) if mask is None or s.m is None else (same&s.m&mask.ravel()).sum(1)/max(1,mask.sum()); j=e.argmax()
         return float(m.max(0)[i]),str(s.n[i]),float(e[j]),str(s.n[j])
-    def bad(s,a): m,_,e,_=s.score(a); return m>=SIM or e>=COPY
+    def bad(s,a,mask=None): m,_,e,_=s.score(a,mask); return m>=SIM or e>=COPY
 if __name__=='__main__':
     R=Refs(sys.argv[1]); F=[f for p in map(pathlib.Path,sys.argv[2:]) for f in(sorted(p.rglob('*.png')) if p.is_dir() else [p])]; n=0
-    for f in F: m,a,e,b=R.score(flat(Image.open(f))); x=m>=SIM or e>=COPY; n+=x; print('TOO CLOSE' if x else 'ok       ',f'{m:.2f} {a} | identical {e:.0%} {b} | {f.name}')
+    for f in F: im=Image.open(f).convert('RGBA'); m,a,e,b=R.score(flat(im),np.asarray(im)[...,3]>=128); x=m>=SIM or e>=COPY; n+=x; print('TOO CLOSE' if x else 'ok       ',f'{m:.2f} {a} | identical {e:.0%} {b} | {f.name}')
     print(n,'of',len(F),'too close')
