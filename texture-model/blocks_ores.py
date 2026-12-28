@@ -88,7 +88,7 @@ def shade(r,M,flat=(),glint=.85,sheen=0):
             if r.random()<glint: t[tuple(g[i*3 if i*3<m else 0])]=4
         if m>9: t[tuple(c[q.argmax()])]=0
     return np.where(M>0,t,-1)
-ORE={'iron':h('43261F 6C3627 934E31 B37E5E D9B496'),'copper':h('83381C B4552A DE7A3E F6A468 FFD9AC'),'gold':h('8F5D10 C48D1C EDBD30 FFE05E FFF9C4'),'coal':h('0F1014 191B20 24262D 3A3F4A 667081'),
+ORE={'iron':h('6E5243 957058 B98F73 D5B196 EBD5C3'),'copper':h('83381C B4552A DE7A3E F6A468 FFD9AC'),'gold':h('8F5D10 C48D1C EDBD30 FFE05E FFF9C4'),'coal':h('0F1014 191B20 24262D 3A3F4A 667081'),
  'steel':h('3A3E46 525862 6E7580 8B939E B2BAC3'),'patina':h('1F5A4A 2F7F68 4AA588 74C7A8 A8E3CB'),'quartz':h('A9A5A6 C6C2C0 DDDAD6 EFEDEA FFFFFF')}
 def low(M,z,plan):
     """rank 0..1 of every pixel inside its own body, highest on the underside where damp turned the metal green; along a vein it comes and goes"""
@@ -104,7 +104,7 @@ def few(a,most):
         d,u,v=min((sum((i-j)**2 for i,j in zip(u,v))*min(n[u],n[v])**.5,u,v) for i,u in enumerate(C) for v in C[i+1:]); keep,gone=(u,v) if n[u]>=n[v] else (v,u); a[(a==gone).all(-1)]=keep; n[keep]+=n[gone]; C.remove(gone)
     return a
 def stain(kind,c): k=kind if kind in HOST else 'stone_light'; return HOST[k][1]*.55+c*.45
-def ore(metal,kind,plan,seed,green=.36,margin=0,steel=.15,rust=.3,quartz=None,sheen=0):
+def ore(metal,kind,plan,seed,green=.36,margin=0,steel=.08,rust=.15,quartz=None,sheen=0):
     """a deposit set into a host rock. green: share of the copper gone green (margin: along the edges only); steel: share of the iron still steel gray; rust: share of stained rock around iron;
     quartz: a second layout, the white quartz that carries the metal; sheen: see shade()"""
     r=rng(f'{metal}/{kind}/{seed}'); T,R=host(kind,r); M=lay(r,plan); t=shade(r,M,[k for k,p in enumerate(plan,1) if p[-1]=='a'],sheen=sheen); on=M>0; z=patches(r,(5,5),(8,8)); Q=lay(r,quartz) if quartz else 0*M; body=on|(Q>0)
@@ -121,17 +121,17 @@ def ore(metal,kind,plan,seed,green=.36,margin=0,steel=.15,rust=.3,quartz=None,sh
 A='a'
 # metal, name, host, layout, options, visible feature
 PLANS=[
- ('iron','iron ore','stone',[L(2.4,11,1.9,1.9),L(4,14,1.8,1.9),L(5.4,11.6,1.6,1.8),L(8.6,3.4,2,2),L(10.8,1,1.6,1.7),L(11.3,4.4,1.9,1.9),L(12.2,7.4,1.3,1.4),L(14.2,11.4,1.6,1.7),L(13,13.6,1.4,1.5)],{},'rounded rusty red lumps bunched like grapes'),
- ('iron','iron ore','stone_warm',[V([2,3.2,2,3.4,2],(0,3),(4,5),(8,3),(12,6),(16,3)),V([2.2,1.6,2.6,1.8],(4,5),(7,10),(6,13),(8,19)),V(1.3,(7,10),(11,12),(13,11))],{},'rusty red veins that fork'),
- ('iron','iron ore','stone_dark',[L(4,4,2.7,3.3,-20,A),L(8.6,11.8,2.9,2.8,15,A),L(14,5.6,1.9,2.7,30,A),L(15,13.4,1.3,1.6,0,A)],dict(steel=.4),'angular chunks, rusty brown and steel gray'),
- ('iron','iron ore','stone',[V([3.2,3.6,2.8,3.8,3.2],(4,0),(3.4,4),(5,8),(5.6,12),(4,16)),V([1.6,2.6,3,1.6,1.6],(12,0),(12.6,4),(11.4,8),(11,12),(12,16))],dict(steel=.28,sheen=.3),'wavy rust red bands with steel gray streaks'),
- ('iron','iron ore in stone','stone',[L(3.5,4,1.6,4,-32),L(9,11.5,2,4.1,-28),L(13.6,3,1.3,2.8,-35),L(2,13,1.1,2.2,-30)],{},'slanted rusty lenses'),
- ('iron','iron ore in stone','stone_light',[L(3.6,12,2.6,2.7),L(10,4.6,3,2.5,30),L(14.4,11.4,1.8,2.3),L(3,4.6,1.4,1.6)],dict(rust=.6),'round rusty lumps with stained rock around them'),
- ('iron','iron ore in stone','stone_dark',[L(3.6,5,2.4,4.4,-15),L(6.4,10.4,2,2.8,25),V([1.6,1.2,1.6],(6.4,10.4),(10,11),(13,13)),L(13.4,13,1.8,2.8,-10),L(12,4,1.4,2.1,20)],dict(steel=.15),'broad rusty patches joined by a thin vein'),
- ('iron','iron ore in sandstone','sandstone',[L(4,5,1.5,3.6),L(4.6,12.6,1.2,2.2),L(11,11,1.9,3.7),L(12,2.6,1.2,2.2)],dict(rust=.7),'flat rusty lenses lying in the sand beds'),
- ('iron','iron ore in granite','granite_light',[L(4.4,10,2.9,3.6,10,A),L(11.6,3.6,2.8,3.4,-20,A),L(13.4,12.4,1.9,2.3,0,A)],dict(rust=0,steel=.12),'rusty angular chunks between the grains'),
- ('iron','iron ore in slate','slate',[V([1,2.4,2.2,1],(3,-1),(3,3),(4,7),(4,10)),V([1,2.2,1.8,1],(9,5),(8,9),(9,13),(9,16)),V([1,2,2.2,1],(14,-5),(13,-1),(14,3),(14,6))],{},'rusty streaks along the layers'),
- ('iron','iron ore in basalt','basalt',[V([2,2.6,1.6,2.4,2],(0,12),(4,10),(8,6),(12,4),(16,-4)),V(1.3,(8,6),(10,10),(9,13)),L(12,12,1.7,1.9)],dict(rust=.2),'a rusty vein with side branches'),
+ ('iron','iron ore','stone',[L(2.4,11,1.9,1.9),L(4,14,1.8,1.9),L(5.4,11.6,1.6,1.8),L(8.6,3.4,2,2),L(10.8,1,1.6,1.7),L(11.3,4.4,1.9,1.9),L(12.2,7.4,1.3,1.4),L(14.2,11.4,1.6,1.7),L(13,13.6,1.4,1.5)],{},'rounded pale tan lumps bunched like grapes'),
+ ('iron','iron ore','stone_warm',[V([2,3.2,2,3.4,2],(0,3),(4,5),(8,3),(12,6),(16,3)),V([2.2,1.6,2.6,1.8],(4,5),(7,10),(6,13),(8,19)),V(1.3,(7,10),(11,12),(13,11))],{},'pale tan veins that fork'),
+ ('iron','iron ore','stone_dark',[L(4,4,2.7,3.3,-20,A),L(8.6,11.8,2.9,2.8,15,A),L(14,5.6,1.9,2.7,30,A),L(15,13.4,1.3,1.6,0,A)],dict(steel=.2),'angular chunks, light brown and steel gray'),
+ ('iron','iron ore','stone',[V([3.2,3.6,2.8,3.8,3.2],(4,0),(3.4,4),(5,8),(5.6,12),(4,16)),V([1.6,2.6,3,1.6,1.6],(12,0),(12.6,4),(11.4,8),(11,12),(12,16))],dict(steel=.12,sheen=.3),'wavy pale tan bands with steel gray streaks'),
+ ('iron','iron ore in stone','stone',[L(3.5,4,1.6,4,-32),L(9,11.5,2,4.1,-28),L(13.6,3,1.3,2.8,-35),L(2,13,1.1,2.2,-30)],{},'slanted tan lenses'),
+ ('iron','iron ore in stone','stone_light',[L(3.6,12,2.6,2.7),L(10,4.6,3,2.5,30),L(14.4,11.4,1.8,2.3),L(3,4.6,1.4,1.6)],dict(rust=.6),'round tan lumps with stained rock around them'),
+ ('iron','iron ore in stone','stone_dark',[L(3.6,5,2.4,4.4,-15),L(6.4,10.4,2,2.8,25),V([1.6,1.2,1.6],(6.4,10.4),(10,11),(13,13)),L(13.4,13,1.8,2.8,-10),L(12,4,1.4,2.1,20)],dict(steel=.15),'broad tan patches joined by a thin vein'),
+ ('iron','iron ore in sandstone','sandstone',[L(4,5,1.5,3.6),L(4.6,12.6,1.2,2.2),L(11,11,1.9,3.7),L(12,2.6,1.2,2.2)],dict(rust=.7),'flat tan lenses lying in the sand beds'),
+ ('iron','iron ore in granite','granite_light',[L(4.4,10,2.9,3.6,10,A),L(11.6,3.6,2.8,3.4,-20,A),L(13.4,12.4,1.9,2.3,0,A)],dict(rust=0,steel=.12),'tan angular chunks between the grains'),
+ ('iron','iron ore in slate','slate',[V([1,2.4,2.2,1],(3,-1),(3,3),(4,7),(4,10)),V([1,2.2,1.8,1],(9,5),(8,9),(9,13),(9,16)),V([1,2,2.2,1],(14,-5),(13,-1),(14,3),(14,6))],{},'tan streaks along the layers'),
+ ('iron','iron ore in basalt','basalt',[V([2,2.6,1.6,2.4,2],(0,12),(4,10),(8,6),(12,4),(16,-4)),V(1.3,(8,6),(10,10),(9,13)),L(12,12,1.7,1.9)],dict(rust=.2),'a tan vein with side branches'),
 
  ('copper','copper ore','stone',[L(4,4.4,2.6,2.9),L(10,11.6,2.9,2.6),L(13.6,3.6,1.7,2),L(3,12.4,1.4,1.7)],dict(green=.35),'round orange metal nuggets with green tarnish'),
  ('copper','copper ore','stone_dark',[V([2.4,3.2,2,3.2,2.4],(16,0),(11,4),(8,9),(4,12),(0,16)),V(1.2,(11,4),(8,2),(5,3)),V(1.2,(8,9),(11,12),(12,15))],dict(green=.35),'a thick slanted copper vein with green edges'),
@@ -295,8 +295,8 @@ HAND={  # data/blocks_src/ores_<name>.pxg, placed by hand
  'amethyst_block_2':('purple','one broad crystal leaning across smaller ones'),
  'malachite_1':('green','concentric green rings around two eyes'),
  'malachite_block_1':('green','wavy nested bands around flattened eyes'),
- 'iron_ore_1':('red brown','large rusty masses with steel gray cores'),
- 'iron_ore_in_stone_1':('red brown','a slanted rusty vein with a side branch'),
+ 'iron_ore_1':('tan','large tan masses with steel gray cores'),
+ 'iron_ore_in_stone_1':('tan','a slanted tan vein with a side branch'),
  'copper_ore_1':('orange and green','orange metal lumps with green tarnish underneath'),
  'copper_ore_in_stone_1':('orange and green','a wavy orange seam with green edges and two loose lumps'),
  'gold_ore_1':('gold','bright rounded gold nuggets'),
@@ -304,9 +304,9 @@ HAND={  # data/blocks_src/ores_<name>.pxg, placed by hand
  'coal_ore_1':('black','broken black lumps with a blue gray shine'),
  'coal_ore_in_stone_1':('black','a wide soft black seam and a thin one'),
 }
-WORD={'iron':'red brown','copper':'orange and green','gold':'gold','coal':'black'}
+WORD={'iron':'tan','copper':'orange and green','gold':'gold','coal':'black'}
 WHY={'quartz':'crystals grew in an open crack until they met','amethyst':'purple quartz points grew inward from the walls of a hollow in the rock','malachite':'green copper mineral settled layer upon layer around small lumps',
- 'iron':'iron minerals settled in the rock and rusted','copper':'copper metal filled cracks and pores and its surface turned green','gold':'hot water left gold in cracks in the rock','coal':'buried swamp plants were pressed into black layers'}
+ 'iron':'iron minerals settled in the rock','copper':'copper metal filled cracks and pores and its surface turned green','gold':'hot water left gold in cracks in the rock','coal':'buried swamp plants were pressed into black layers'}
 def textures():
     done=set(); mat=lambda name:next(m for m in WHY if m in name)
     def out(name,a,colour,part): return dict(name=name,px=np.clip(np.asarray(a,float),0,255).round().astype(np.uint8),tile=True,material=mat(name),colour=colour,part=part,why=WHY[mat(name)])

@@ -192,12 +192,16 @@ Medians per texture for blocks, lightness on a 0-100 scale:
   Minecraft does. On old model output: colours 14 to 10, stray pixels 34% to 16% (Minecraft 21%). The contrast has to come from training.
 - **New subjects:** storage blocks and ores for metals and gems Minecraft does not have, and 335 item icons (books, maps,
   potions, food, plants, magic things).
+- **Everyday blocks:** `blocks_basic.py` adds 140 textures for the words people type first. Dirt, sand, gravel, bricks, grass,
+  leaves, snow and bookshelves had no example at all, because Minecraft's own art is kept out of training.
+- **Iron ore** is now pale tan like Minecraft's, not rusty orange like the real rock.
 - **Still thin:** ingots, gears, plates, jewellery and armour. An artist started on them but was stopped by a safety check, and
   nothing from it is used.
 
 **Order**
-1. Run `mc1` (9,000 steps, started 15:23 UTC): calibrated art and new blocks, without the new item icons.
-2. "Stone" check at step 1,500; stop if clearly wrong.
-3. Second run continuing from `mc1`, with the item icons.
+1. Run `mc1` (started 15:23 UTC): calibrated art and new blocks. "Stone" at step 1,500: 19 of 24, level with the original
+   model, and "gray stone" 24 of 24. Stopped near step 1,900 to add the item icons and everyday blocks.
+2. Run `mc2` (9,000 steps, started 16:08 UTC) continues from step 1,500 of `mc1` on the full set.
+3. "Stone" and everyday blocks again at step 3,000; stop if clearly worse.
 4. Same scoring as before, plus things Minecraft does not have. 16 of the new item names are kept out of training for this;
    "cheese wheel" and "slice of blueberry pie" also exist in mods, so those two only test recall.

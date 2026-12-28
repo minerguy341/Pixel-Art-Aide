@@ -5,11 +5,11 @@ s = 6D6E72   # stone, shaded
 t = 7B7C80   # stone
 u = 87888B   # stone, lighter patch
 v = 949598   # stone, lit patch
-r = 46281F   # rust, deep shadow
-o = 6E3627   # rust, shaded
-i = 96502F   # rust red-brown
-n = B97C58   # tan rust, lit
-y = DDB593   # tan glint
+r = 6E5243   # raw iron, deep shadow
+o = 957058   # raw iron, shaded
+i = B98F73   # raw iron, tan
+n = D5B196   # raw iron, lit
+y = EBD5C3   # raw iron, glint
 e = 7C848F   # steel gray core
 [grid]
 iosuuuvvuuttttun

@@ -8,7 +8,7 @@ import numpy as np
 from PIL import Image
 LUM=np.array([.2126,.7152,.0722])*100/255
 # (pattern on "kind name", spread to aim for = standard deviation of lightness 0-100, factor on brightness). first match wins
-FAMILY=[(r'block .*coal ore',14,1),(r'block .* ore\b',12,1),(r'block stripped birch log, top face',6,.92),(r'block stripped birch log',4.5,.92),(r'block birch log, top face',14,.93),(r'block birch log',19,1),
+FAMILY=[(r'block snowy grass',22,1),(r'block .*coal ore',14,1),(r'block .* ore\b',12,1),(r'block stripped birch log, top face',6,.92),(r'block stripped birch log',4.5,.92),(r'block birch log, top face',14,.93),(r'block birch log',19,1),
  (r'block stripped .* log, top face',6,.82),(r'block stripped .* log',4.5,.82),(r'block .* log, top face',11,.86),(r'block .* log',7.5,.84),(r'block .*(marble|quartz)',8,1),(r'block .*(amethyst|malachite|prismarine|ruby|sapphire|emerald|jade|diamond)',12.5,.97),
  (r'block .*basalt',8.5,1),(r'block .*obsidian',7.5,.85),(r'block .*brick',7.5,.92),(r'block .*cobble',9.5,.92),(r'block .*(tile|polished)',8,.95),(r'block .*sandstone',7,1),(r'block .*planks',8,1),(r'block .*gneiss',9.5,.95),(r'block .*(iron|gold|copper|bronze|silver|steel|cobalt)',10,1),(r'block ',8,.95),
  (r'item .*(iron|gold|golden|silver|steel).*(sword|dagger)',29,1),(r'item .*(sword|axe|shovel|hoe)',21,1),(r'item .*(soup|stew|fish|salmon|trout|tuna|cod|apple|bread)',19,1),(r'item ',24,1)]

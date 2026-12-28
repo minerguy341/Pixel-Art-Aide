@@ -46,6 +46,7 @@ Thick fluids (lava, honey, slime, oil...) get the drips from Mojang's lava bucke
 
 - `mcstyle.py`: calms our own art to the contrast Minecraft uses for that kind of block or item, and makes harsher mod textures train less often. It only holds overall numbers, no Minecraft pixels.
 - `items_misc.py`, `items.py`: 335 hand-placed item icons (books, maps, potions, food, plants, magic things) and the step that adds them. 16 are kept out of training as tests.
+- `blocks_basic.py`: everyday blocks (dirt, sand, bricks, cobblestone, leaves, grass, planks, wool, bookshelf, furnace...).
 - `blocks_modded.py`: metal and gem storage blocks and modded ores (tin, silver, ruby, uranium...).
 - `blocks_stone.py` (granite, marble), `blocks_wood.py` (logs: bark, cut end, stripped), `blocks_layered.py` (sandstone, limestone, travertine, shale), `blocks_dark.py` (basalt, obsidian, slate, gneiss), `blocks_ores.py` (quartz, amethyst, malachite, ores), `data/blocks_src/*.pxg`: original art. `blocks.py` adds it to the dataset and holds some out for validation.
 - `too_close.py`: checks a texture against game and mod art that you supply yourself. That art is never stored here.
