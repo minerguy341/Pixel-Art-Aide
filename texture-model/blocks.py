@@ -6,6 +6,7 @@ import numpy as np
 from PIL import Image
 ART=['blocks_stone','blocks_wood','blocks_layered','blocks_dark','blocks_ores']  # each has textures()
 HELD={'willow','pink marble','gray granite'}  # whole materials never trained on: does the model carry the idea over?
+# marble counts extra: its thin pale veins were the one thing the first run did not learn
 SRC='blocks.py'; OUT=pathlib.Path('data/images/synthetic3')
 WOOD={'bark':'{m} bark, side of a {m} tree trunk','core':'{m} log core, cut end with growth rings','stripped':'{m} log with the bark removed, smooth {m} wood','stripped core':'cut end of a stripped {m} log, growth rings'}
 def worn(T):
@@ -27,7 +28,7 @@ def rows(T,g0):
         if wood: C+=[WOOD[t['face']].format(m=m)]
         elif ore: C+=[f'rock with {m} in it, {part}']
         else: C+=[' '.join(filter(None,[t.get('colour'),m,'rock']))+{'side':', seen from the side','top':', seen from above'}.get(t.get('face'),'')]
-        yield dict(file=f"images/synthetic3/{n.replace(', ','_').replace(' ','_')}_{v}.png",size=16,kind='block',tile=bool(t['tile']),group=g0+gid.setdefault((n,v),len(gid)),weight=2.5,name=n,category=cat,purpose=pur,materials=[m],recipe=None,parts=[dict(part=part,in_recipe=None,why=why)],colors=[t['colour']] if t.get('colour') else [],lore=[],captions=C,mod='original synthetic art',authors=['project'],license='CC0-1.0',source=SRC,original_path='',vanilla_similarity=None,synthetic=True,holdout=v%6==5 or m in HELD or n in HELD),np.asarray(t['px'],np.uint8)
+        yield dict(file=f"images/synthetic3/{n.replace(', ','_').replace(' ','_')}_{v}.png",size=16,kind='block',tile=bool(t['tile']),group=g0+gid.setdefault((n,v),len(gid)),weight=4. if m=='marble' else 2.5,name=n,category=cat,purpose=pur,materials=[m],recipe=None,parts=[dict(part=part,in_recipe=None,why=why)],colors=[t['colour']] if t.get('colour') else [],lore=[],captions=C,mod='original synthetic art',authors=['project'],license='CC0-1.0',source=SRC,original_path='',vanilla_similarity=None,synthetic=True,holdout=v%6==5 or m in HELD or n in HELD),np.asarray(t['px'],np.uint8)
 if __name__=='__main__':
     import importlib
     T=[t for m in ART for t in importlib.import_module(m).textures()]; T+=worn(T); mats={t['material'] for t in T if t.get('face') not in WOOD and ' ore' not in t['name']}; names={t['name'] for t in T}

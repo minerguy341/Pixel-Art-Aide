@@ -115,3 +115,30 @@ The pilot uses 4 subagents: 2 artists (stone, wood) and 2 judges. The scouting w
 - New hand-drawn textures are committed with their `.pxg` source.
 - Nothing goes into `knowledge/lessons.md` or a style card without your approval.
 - Scores describe previews, not how blocks look in the game.
+
+## Pilot results (marble, granite, logs), 2026-12-28
+
+Two blind judges each named 183 unlabelled textures and compared 35 pairs. They agreed on 156 of 183 names. Counts below
+add both judges together. "Before" is `preview/varied.pt`; "after" is 3,000 more steps on the new textures (best
+checkpoint, step 2,000).
+
+| Named correctly | granite | marble | bark | cut end | stripped | all |
+|---|---|---|---|---|---|---|
+| Before | 3/16 | 15/16 | 8/16 | 8/16 | 3/16 | **37/80 (46%)** |
+| After | 15/16 | 15/16 | 14/16 | 16/16 | 16/16 | **76/80 (95%)** |
+| Minecraft | 4/4 | none | 11/12 | 12/12 | 7/12 | 34/40 |
+| Open mods | 4/4 | 4/4 | 9/10 | 10/10 | 3/10 | 30/38 |
+| Real photos shrunk to 16x16 | 0/6 | 1/6 | 1/6 | 6/6 | 2/6 | 10/30 |
+
+| Side by side | like the real material | fits with game textures |
+|---|---|---|
+| After preferred over before | 33/40 | 31/40 |
+| After preferred over Minecraft and mods | 17/20 | **2/20** |
+
+- **Marble did not improve.** It was already named correctly, and the new version won only 3/8 and 4/8 against the old one.
+- **It does not yet fit beside professional textures.** Up to 53% of its pixels have no similar neighbour, against 11-29%
+  in Minecraft bark, cut ends and granite. The generator also always uses 14 colours, where Minecraft mostly uses 6-9.
+- **Limits.** Small numbers, and both judges are the same kind of AI. They probably know Minecraft's textures by heart,
+  which flatters its naming score. The new textures lean on more contrast than Minecraft does, which makes naming easier.
+- Nothing was copied: no output passed the 0.90 near-copy line against training art. Three oak tops tripped the game-art
+  check only because a pale circle on a dark square resembles a sea lantern; on rings alone the best match was 0.40.
