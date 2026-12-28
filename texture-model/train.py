@@ -1,5 +1,5 @@
 """Train. RTX 5060: python train.py --sizes 16 --out runs/v1   (re-run the same command to resume)"""
-import argparse,copy,json,math,pathlib,random,time,torch,torch.nn.functional as F
+import argparse,copy,json,math,pathlib,random,re,time,torch,torch.nn.functional as F
 from model import UNet,sample; from data import load,pad
 from post import finish,grid
 p=argparse.ArgumentParser(); A=p.add_argument
@@ -19,10 +19,14 @@ else: ck=None
 ema=copy.deepcopy(net).eval().requires_grad_(False); opt=torch.optim.AdamW(net.parameters(),lr=a.lr,weight_decay=.01,betas=(.9,.99))
 if ck: ema.load_state_dict(ck['ema']); opt.load_state_dict(ck['opt']); step=ck['step']
 print(f"{sum(q.numel() for q in net.parameters())/1e6:.1f}M params on {dev}; train {len(tr)} val {len(val)}; start step {step}",flush=True)
+# seamless natural blocks look right from any starting point, so every draw starts somewhere else. Bricks, planks, frames and doors keep their place
+SHIFT={'rock','ore','soil','wet soil','gravel','sand','red sand','clay','snow','moss','soul sand','grass','ice','packed ice','cobbles','leaves','wool','concrete','terracotta','log','stripped log','glowing crystal'}
+LOOSE=[bool(r.get('synthetic')) and r['tile'] and r['category'] in SHIFT and not re.search(r'brick|tile|polished|chisel|pillar|column|smooth|cut |face|side|top|lamp|crack',r['name']) for r in R]
 def batch(ids,aug=True):
     xs=[];cs=[]
     for i in ids:
         x=X[i]
+        if aug and LOOSE[i]: x=torch.roll(x,(random.randrange(x.shape[1]),random.randrange(x.shape[2])),(1,2))
         xs.append(x); cs.append(E[random.choice(R[i]['gen'] if random.random()<a.generic else R[i]['cap']) if aug else R[i]['cap'][0]])
     c,m=pad(cs); return torch.stack(xs).to(dev),c.to(dev),m.to(dev),torch.tensor([R[i]['tile'] for i in ids]).to(dev)
 def loss(n,b,t,drop):

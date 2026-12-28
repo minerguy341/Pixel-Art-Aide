@@ -17,7 +17,7 @@ class Gen:
         if im.info.get('bucket'): return 0.,dict(name="not from training: Mojang's bucket + generated fluid",mod='your game file')
         k=im.size[0]
         if k not in s.ref:
-            R=[r for r in map(json.loads,open(f'{s.root}/dataset.jsonl')) if r['size']==k and pathlib.Path(s.root,r['file']).exists()]; s.ref[k]=(R,np.stack([s.vec(Image.open(f"{s.root}/{r['file']}")) for r in R]))
+            R=[r for r in map(json.loads,open(f'{s.root}/dataset.jsonl')) if r['size']==k and not r.get('holdout') and pathlib.Path(s.root,r['file']).exists()]; s.ref[k]=(R,np.stack([s.vec(Image.open(f"{s.root}/{r['file']}")) for r in R]))
         R,V=s.ref[k]; d=np.abs(V-s.vec(im)).mean(1); i=d.argmin(); return float(max(0,1-d[i]*4)),R[i]
     @staticmethod
     def vec(im): a=np.asarray(im.convert('RGBA')).astype(np.float32)/255; return (a[...,:]*np.concatenate([a[...,3:]]*3+[np.ones_like(a[...,3:])],-1)).ravel()

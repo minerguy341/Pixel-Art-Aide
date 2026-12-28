@@ -35,6 +35,14 @@ def stones(r,c,pal,gap,lit=True,vary=1):
     P=h(pal); k=len(P); b=r.integers(1,1+vary+1,c.max()+1); t=b[np.maximum(c,0)]; u,d,l,q=near4(c)
     if lit: t=t+((u!=c)|(l!=c))*1-(((d!=c)|(q!=c))&(u==c)&(l==c))*1
     return np.where((c<0)[...,None],h(gap)[0],P[np.clip(t,0,k-1)])
+def gravel(r,i):
+    """loose stones only 1-3 pixels wide: every stone has its own tone, a few are lit on top, dark specks lie between them"""
+    P=h(['5F5B59 716D6B 827E7C 938F8D A5A19F','5C5C5F 6E6E71 7F7F82 909093 A2A2A5','635B55 756D67 877F79 98908A AAA29C'][i]); n=46+6*i; c=cells(r,n,1.25,0,2); b=r.permutation(np.resize([1,2,2,3,1,3,2],n)); t=b[c]; u,d,l,q=near4(c)
+    t=t+((u!=c)&(r.random((N,N))<.4)); t=t-((d!=c)&(q!=c)&(r.random((N,N))<.7)); return P[np.clip(t,0,4)]
+def cobbles(r,i):
+    """rounded stones: bright upper left, shaded foot, uneven dark gaps"""
+    P=h('525355 67686A 7C7D7F 929395 AAABAD'); n=[11,12,10][i]; c=cells(r,n,1.2,0,4); b=r.choice([2,2,3],n); t=b[c]; u,d,l,q=near4(c); w=r.random((N,N))
+    e=(d!=c)|(q!=c); top=((u!=c)|(l!=c))&~e; t=np.where(top,b[c]+1,t); t=np.where(e,np.where(w<.35,1,0),t); k=~e&~top&(np.roll(e,-1,0)|np.roll(e,-1,1)); t=np.where(k&(w<.75),b[c]-1,t); t=np.where(~e&(w>.93),t-1,t); return P[np.clip(t,0,4)]
 def grow(r,a,pal,share=.4,where=None):
     """moss, snow: clumps on top, gathering in `where` (the gaps)"""
     z=patches(r,(4,4),(8,8))+(.35*where if where is not None else 0); m=rank(z)>1-share; m&=(near4(m).sum(0)>0); q=h(pal)[steps(mix(r,(8,8)),(.3,.72))]; return np.where(m[...,None],q,a)
@@ -226,7 +234,7 @@ def textures():
     yield from T('dirt','soil','dirt','brown','loose brown crumbs with a few small pebbles','it is soft earth',G,*V('dirt',dirt,4))
     yield from T('coarse dirt','soil','dirt','brown','brown earth with many gray stones','stones are mixed into the earth',G,*V('coarse',lambda r,i:dirt(r,1,11),2))
     yield from T('mud','wet soil','mud','dark brown','smooth dark wet patches','water has soaked the earth',G,*V('mud',lambda r,i:lay(mix(r,(6,4),(8,8),fine=.12),'332D2E 3F3839 4B4444 5A5352',(.2,.6,.9)),2))
-    yield from T('gravel','gravel','gravel','gray','many small loose stones','it is broken rock from rivers',G,*V('gravel',lambda r,i:stones(r,cells(r,19+3*i,1.15,.75,3),['5F5A58 77716E 8D8884 A49F9A','5A5B5E 707174 87888B 9E9FA1','625850 7C7168 938A80 ABA298'][i],'4A4543',vary=2),3))
+    yield from T('gravel','gravel','gravel','gray','many small loose stones','it is broken rock from rivers',G,*V('gravel',gravel,3))
     yield from T('sand','sand','sand','pale yellow','fine even grains','wind and water ground the rock to grains',G,*V('sand',lambda r,i:lay(mix(r,(8,4),(16,16),fine=.6),'CDBA86 D8C794 E1D2A3 EBDEB6',(.18,.55,.88)),3))
     yield from T('red sand','red sand','rusty sand','orange','fine even orange grains','iron in the grains has rusted',G,*V('rsand',lambda r,i:lay(mix(r,(8,4),(16,16),fine=.6),'9E5320 AE6027 BC6E31 C97E40',(.18,.55,.88)),2))
     yield from T('clay','clay','clay','blue gray','smooth flat patches','it is very fine and sticky',G,*V('clay',lambda r,i:lay(patches(r,(8,3),(16,4)),'939AA9 9DA4B2 A8AEBB B3B9C5',(.2,.6,.9)),2))
@@ -252,8 +260,8 @@ def textures():
     yield from T('nether bricks','brick wall','netherrack','dark red','rows of dark red bricks with black joints','they are baked from hot red rock',B,courses(R('n0'),*G4,'2A1218 361820 431F28 512832','180A0E'),courses(R('n1'),*G4,'2A1218 361820 431F28 512832','180A0E'))
     SB=lambda r,i:courses(r,*G4,STONE,'56575A 606164'); yield from T('stone bricks','brick wall','stone','gray','large cut gray stones with thin dark joints','cut stones lock together',B,*V('sb',SB,3))
     yield from T('cracked stone bricks','brick wall','stone','gray','cut gray stones with dark cracks','age has split the stones',B,*V('csb',lambda r,i:crack(r,SB(r,i),'47484B',3),2)); yield from T('mossy stone bricks','brick wall','stone','gray and green','cut gray stones with moss in the joints','moss grows where water sits',B,*V('msb',lambda r,i:grow(r,SB(r,i),MOSS,.34),2))
-    CB=lambda r,i:stones(r,cells(r,[11,14,9][i],1.3,.95),STONE,'4C4D50',vary=2); yield from T('cobblestone','cobbles','stone','gray','rounded gray stones packed together','rough stones fill the gaps between each other',B,*V('cob',CB,3)); 
-    def mossy(r,i): c=cells(r,[11,14][i],1.3,.95); return grow(r,stones(r,c,STONE,'4C4D50',vary=2),MOSS,.36,c<0)
+    yield from T('cobblestone','cobbles','stone','gray','rounded gray stones packed together','rough stones fill the gaps between each other',B,*V('cob',cobbles,3)); 
+    mossy=lambda r,i:grow(r,cobbles(r,i),MOSS,.36)
     yield from T('mossy cobblestone','cobbles','stone','gray and green','rounded gray stones with green moss in the gaps','moss grows where water sits',B,*V('mcob',mossy,2)); yield from T('smooth stone','smooth block','stone','light gray','an almost even gray with very soft patches','it is baked and polished flat',B,*V('smooth',lambda r,i:lay(patches(r,(3+2*i,3),(8,6)),'94959A 9C9EA1 A3A5A8 AAACAE',(.16,.5,.86)),2))
     for n,c,p,q,w in(('diorite','white','A3A3A6 BBBBBE D1D1D3 E6E6E8',((8,8),(16,16)),'white and gray crystals'),('andesite','gray','77797A 848788 929596 A2A5A5',((8,6),(16,8)),'fine gray speckles'),('tuff','gray green','555951 62675E 70756B 7F847A',((8,5),(16,8)),'gray green ash with small patches'),('calcite','white','CFD1CC DCDEDA E7E9E5 F2F3F0',((16,4),(8,6)),'pale soft layers'),('deepslate','dark gray','3B3B40 47474C 545459 626268',((16,3),(16,6)),'dark layers lying flat'),('blackstone','black','211C25 2B2630 37313C 454049',((8,5),(16,8)),'rough dark patches')):
         f=lambda r,i:lay(mix(r,*q,fine=.25),p,(.2,.55,.87)); yield from T(n,'rock',n,c,w,'it is '+('molten rock that cooled' if n in('diorite','andesite','blackstone') else 'pressed ash' if n=='tuff' else 'rock pressed deep underground'),'natural terrain',*V(n,f,2))

@@ -244,3 +244,40 @@ Medians, model output (same prompts) against Minecraft textures of similar subje
 
 A higher prompt strength was tried first and made bricks worse. `--fast-cpu` trains about 1.35 times faster on processors with
 bfloat16 support. Run `mc3` (11,000 steps, started 19:31 UTC) continues from `mc2`.
+
+### Round 4 results (run `mc3`, 11,000 steps)
+
+"Stone" and "gray stone" still pass 24 of 24. Two fresh blind judges, same 56 prompts, all three models mixed together:
+
+| | Original | Round 3 | Round 4 | Popular mods | Minecraft |
+|---|---|---|---|---|---|
+| Mean rating | 2.97 | 3.41 | **3.56** | 3.50 | 4.38 |
+| Rated 4 or 5 | 28% | 52% | **59%** | 52% | 87% |
+| Rated 1 or 2 | 29% | 18% | **12%** | 13% | 6% |
+
+Side by side with round 3, the judges preferred round 4 for style in 68 of 112 pairs (blocks 45 of 64, items 23 of 48, so no
+gain on items). It was recognisable in 78 of 112, against 68. Minecraft's own texture still wins 26 of 28 pairs.
+
+**Practised names against new ones.** 25 of the 56 prompts were never in the practice set:
+
+| Mean rating | Original | Round 3 | Round 4 |
+|---|---|---|---|
+| 14 everyday blocks (practised) | 3.29 | 3.64 | 3.82 |
+| 17 other practised names | 2.59 | 3.47 | 3.50 |
+| 25 never practised | 3.06 | 3.24 | 3.46 |
+
+On the never-practised names, side by side with round 3, it is a coin flip (26 of 50).
+
+**Fixed:** bricks (both judges gave 5), stone bricks, marble. **Worse than round 3:** iron ore, gravel, "potion bottle filled with green
+liquid" comes out blue. **Memorising:** the error on held-back pictures was lowest at step 3,000 (0.152) and rose to 0.170.
+Six tries at one prompt now differ about half as much as the original model's. Averaging the step-3,000 and final weights did not help.
+
+## Round 5: more variety, better ore, gravel and cobble (2026-12-28)
+
+| Fault | Cause found | Fix |
+|---|---|---|
+| Tries look alike, memorising | every practice picture was always shown exactly as drawn | our own seamless natural blocks (rock, ore, earth, leaves, bark, wool) now start at a random offset on every draw |
+| Iron ore has big slabs | our practice iron ore did | small flat lumps |
+| Gravel and cobblestone look like a maze | our practice art had one flat dark line round every stone | gravel without outlines; cobbles with a lit top left and uneven gaps |
+
+Run `mc4`: 3,000 steps from the end of `mc3`. It is tested on 40 new names that were checked against the practice set beforehand.

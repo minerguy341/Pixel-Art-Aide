@@ -119,15 +119,24 @@ def ore(metal,kind,plan,seed,green=.36,margin=0,steel=.08,rust=.15,quartz=None,s
     if metal=='iron': a[g]=ORE['steel'][np.maximum(t[g],1)]
     return few(a,14)
 A='a'
+def specks(name,n,big,flat=1.6):
+    """small flat lumps kept apart, also across the edges"""
+    r=rng('specks '+name); P=[]
+    for _ in range(600):
+        q=r.random(2)*N
+        if all(np.hypot(*np.minimum(abs(q-p),N-abs(q-p)))>12.5/n**.5 for p in P): P.append(q)
+        if len(P)==n: break
+    return [L(round(y,1),round(x,1),round(big*(.8+.4*r.random()),1),round(big*flat*(.8+.5*r.random()),1),int(r.integers(-30,30))) for y,x in P]
 # metal, name, host, layout, options, visible feature
 PLANS=[
- ('iron','iron ore','stone',[L(2.4,11,1.9,1.9),L(4,14,1.8,1.9),L(5.4,11.6,1.6,1.8),L(8.6,3.4,2,2),L(10.8,1,1.6,1.7),L(11.3,4.4,1.9,1.9),L(12.2,7.4,1.3,1.4),L(14.2,11.4,1.6,1.7),L(13,13.6,1.4,1.5)],{},'rounded pale tan lumps bunched like grapes'),
- ('iron','iron ore','stone_warm',[V([2,3.2,2,3.4,2],(0,3),(4,5),(8,3),(12,6),(16,3)),V([2.2,1.6,2.6,1.8],(4,5),(7,10),(6,13),(8,19)),V(1.3,(7,10),(11,12),(13,11))],{},'pale tan veins that fork'),
- ('iron','iron ore','stone_dark',[L(4,4,2.7,3.3,-20,A),L(8.6,11.8,2.9,2.8,15,A),L(14,5.6,1.9,2.7,30,A),L(15,13.4,1.3,1.6,0,A)],dict(steel=.2),'angular chunks, light brown and steel gray'),
- ('iron','iron ore','stone',[V([3.2,3.6,2.8,3.8,3.2],(4,0),(3.4,4),(5,8),(5.6,12),(4,16)),V([1.6,2.6,3,1.6,1.6],(12,0),(12.6,4),(11.4,8),(11,12),(12,16))],dict(steel=.12,sheen=.3),'wavy pale tan bands with steel gray streaks'),
- ('iron','iron ore in stone','stone',[L(3.5,4,1.6,4,-32),L(9,11.5,2,4.1,-28),L(13.6,3,1.3,2.8,-35),L(2,13,1.1,2.2,-30)],{},'slanted tan lenses'),
- ('iron','iron ore in stone','stone_light',[L(3.6,12,2.6,2.7),L(10,4.6,3,2.5,30),L(14.4,11.4,1.8,2.3),L(3,4.6,1.4,1.6)],dict(rust=.6),'round tan lumps with stained rock around them'),
- ('iron','iron ore in stone','stone_dark',[L(3.6,5,2.4,4.4,-15),L(6.4,10.4,2,2.8,25),V([1.6,1.2,1.6],(6.4,10.4),(10,11),(13,13)),L(13.4,13,1.8,2.8,-10),L(12,4,1.4,2.1,20)],dict(steel=.15),'broad tan patches joined by a thin vein'),
+ ('iron','iron ore','stone',specks('0',7,1.15),dict(steel=0,rust=0),'small flat tan lumps'),
+ ('iron','iron ore','stone',specks('1',6,1.35),dict(steel=0,rust=0),'a few flat tan lumps'),
+ ('iron','iron ore','stone_dark',specks('2',8,1.0),dict(steel=0,rust=0),'many small tan flecks'),
+ ('iron','iron ore','stone_warm',specks('3',6,1.3),dict(steel=0,rust=0),'flat tan lumps'),
+ ('iron','iron ore','stone_light',specks('4',7,1.1),dict(steel=0,rust=0),'small tan lumps'),
+ ('iron','iron ore in stone','stone',specks('5',6,1.3),dict(steel=0,rust=0),'flat tan lumps spread through the stone'),
+ ('iron','iron ore in stone','stone_light',specks('6',8,1.0),dict(steel=0,rust=0),'small tan flecks'),
+ ('iron','iron ore in stone','stone_dark',specks('7',7,1.2),dict(steel=0,rust=0),'small flat tan lumps'),
  ('iron','iron ore in sandstone','sandstone',[L(4,5,1.5,3.6),L(4.6,12.6,1.2,2.2),L(11,11,1.9,3.7),L(12,2.6,1.2,2.2)],dict(rust=.7),'flat tan lenses lying in the sand beds'),
  ('iron','iron ore in granite','granite_light',[L(4.4,10,2.9,3.6,10,A),L(11.6,3.6,2.8,3.4,-20,A),L(13.4,12.4,1.9,2.3,0,A)],dict(rust=0,steel=.12),'tan angular chunks between the grains'),
  ('iron','iron ore in slate','slate',[V([1,2.4,2.2,1],(3,-1),(3,3),(4,7),(4,10)),V([1,2.2,1.8,1],(9,5),(8,9),(9,13),(9,16)),V([1,2,2.2,1],(14,-5),(13,-1),(14,3),(14,6))],{},'tan streaks along the layers'),
@@ -295,8 +304,6 @@ HAND={  # data/blocks_src/ores_<name>.pxg, placed by hand
  'amethyst_block_2':('purple','one broad crystal leaning across smaller ones'),
  'malachite_1':('green','concentric green rings around two eyes'),
  'malachite_block_1':('green','wavy nested bands around flattened eyes'),
- 'iron_ore_1':('tan','large tan masses with steel gray cores'),
- 'iron_ore_in_stone_1':('tan','a slanted tan vein with a side branch'),
  'copper_ore_1':('orange and green','orange metal lumps with green tarnish underneath'),
  'copper_ore_in_stone_1':('orange and green','a wavy orange seam with green edges and two loose lumps'),
  'gold_ore_1':('gold','bright rounded gold nuggets'),
