@@ -1,0 +1,61 @@
+"""Train. RTX 5060: python train.py --sizes 16 --out runs/v1   (re-run the same command to resume)"""
+import argparse,copy,json,math,pathlib,random,time,torch,torch.nn.functional as F
+from model import UNet,sample; from data import load,pad
+from post import finish,grid
+p=argparse.ArgumentParser(); A=p.add_argument
+A('--sizes',type=int,nargs='+',default=[16]);A('--steps',type=int,default=20000);A('--batch',type=int,default=128);A('--lr',type=float,default=2e-4);A('--ch',type=int,default=96);A('--blocks',type=int,default=2);A('--drop',type=float,default=.15);A('--generic',type=float,default=.3,help='share of prompts that leave out the texture name')
+A('--out',default='runs/v1');A('--init',help='start from another run (e.g. 16x16 -> 32x32)');A('--limit',type=int);A('--every',type=int,default=1000);A('--minutes',type=float,default=1e9);A('--no-val',action='store_true')
+a=p.parse_args(); dev='cuda' if torch.cuda.is_available() else 'cpu'; out=pathlib.Path(a.out); out.mkdir(parents=True,exist_ok=True); torch.manual_seed(0); random.seed(0)
+R,X,E=load(sizes=a.sizes,dev=dev,limit=a.limit)
+val=set() if a.no_val else {i for i,r in enumerate(R) if r['group']%20==7 and not r.get('synthetic')}; tr=[i for i in range(len(R)) if i not in val]
+by={s:[i for i in tr if R[i]['size']==s] for s in a.sizes}; W={s:[R[i]['weight'] for i in v] for s,v in by.items()}; sw=[len(by[s])**.5 for s in a.sizes]
+net=UNet(a.ch,blocks=a.blocks,drop=a.drop).to(dev); step=0
+if (out/'last.pt').exists(): ck=torch.load(out/'last.pt',map_location=dev); net.load_state_dict(ck['net'])
+elif a.init: ck=None; net.load_state_dict(torch.load(a.init,map_location=dev)['ema'])
+else: ck=None
+ema=copy.deepcopy(net).eval().requires_grad_(False); opt=torch.optim.AdamW(net.parameters(),lr=a.lr,weight_decay=.01,betas=(.9,.99))
+if ck: ema.load_state_dict(ck['ema']); opt.load_state_dict(ck['opt']); step=ck['step']
+print(f"{sum(q.numel() for q in net.parameters())/1e6:.1f}M params on {dev}; train {len(tr)} val {len(val)}; start step {step}",flush=True)
+def batch(ids,aug=True):
+    xs=[];cs=[]
+    for i in ids:
+        x=X[i]
+        xs.append(x); cs.append(E[random.choice(R[i]['gen'] if random.random()<a.generic else R[i]['cap']) if aug else R[i]['cap'][0]])
+    c,m=pad(cs); return torch.stack(xs).to(dev),c.to(dev),m.to(dev),torch.tensor([R[i]['tile'] for i in ids]).to(dev)
+def loss(n,b,t,drop):
+    x,c,m,tl=b; e=torch.randn_like(x); tt=t[:,None,None,None]
+    with torch.autocast(dev,torch.bfloat16,enabled=dev=='cuda'): v=n((1-tt)*x+tt*e,t,c,m,tl,drop)
+    w=torch.cat([(x[:,3:]>-.9).float().expand(-1,3,-1,-1)*.8+.2,torch.ones_like(x[:,3:])],1)  # hidden colour matters less
+    return (w*(v.float()-(e-x))**2).mean()
+best=ck.get('best',9e9) if ck else 9e9
+def save():
+    """last.pt = resume point; best.pt = lowest val so far (use this one)"""
+    global best; v=vloss(); print(f'  val {v:.4f}'+(' (best)' if v<best or not val else ''),flush=True); b=v<best or not val; best=min(best,v)
+    if b: torch.save(dict(ema=ema.state_dict(),step=step,cfg=net.cfg,val=v),out/'tmp.pt'); (out/'tmp.pt').replace(out/'best.pt')
+    torch.save(dict(net=net.state_dict(),ema=ema.state_dict(),opt=opt.state_dict(),step=step,cfg=net.cfg,best=best),out/'tmp.pt'); (out/'tmp.pt').replace(out/'last.pt')
+def preview():
+    for s in a.sizes:
+        ids=(sorted(i for i in val if R[i]['size']==s) or by[s]); ids=ids[::max(1,len(ids)//24)][:24]; x,c,m,tl=batch(ids,False); y=sample(ema,c,m,s,tl).cpu()
+        grid([f for q in range(0,len(ids),8) for f in [finish(X[i],0) for i in ids[q:q+8]]+[finish(z) for z in y[q:q+8]]],8,out/f'sample_{s}_{step:06d}.png')
+def vloss():
+    if not val: return 0
+    st=torch.random.get_rng_state(); torch.manual_seed(1); tot=[]
+    with torch.no_grad():
+        for s in a.sizes:
+            v=sorted(i for i in val if R[i]['size']==s)
+            for q in range(0,len(v),128): b=batch(v[q:q+128],False); tot.append(loss(ema,b,torch.linspace(.02,.98,len(b[0]),device=dev),None).item())
+    torch.random.set_rng_state(st); return sum(tot)/max(1,len(tot))
+t0=time.time(); run=0.; net.train()
+while step<a.steps and time.time()-t0<a.minutes*60:
+    s=random.choices(a.sizes,sw)[0]; b=batch(random.choices(by[s],W[s],k=max(8,a.batch//(s//16)**2) if s>16 else a.batch)); n=len(b[0])
+    t=torch.sigmoid(torch.randn(n,device=dev)+.2*(s//16-1)); l=loss(net,b,t,torch.rand(n,device=dev)<.12)
+    for g in opt.param_groups: g['lr']=a.lr*min(1,(step+1)/500)*(.1+.9*.5*(1+math.cos(math.pi*min(1,step/a.steps))))
+    opt.zero_grad(); l.backward(); gn=torch.nn.utils.clip_grad_norm_(net.parameters(),1.)
+    if torch.isfinite(gn): opt.step()
+    step+=1; d=min(.9995,(1+step)/(10+step))
+    with torch.no_grad():
+        for p1,p2 in zip(ema.parameters(),net.parameters()): p1.lerp_(p2,1-d)
+    run+=l.item()
+    if step%100==0: print(f'{step} loss {run/100:.4f} {(time.time()-t0)/60:.1f}min',flush=True); run=0.
+    if step%a.every==0: preview(); save()
+preview(); save(); print('done',step)

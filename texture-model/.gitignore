@@ -1,0 +1,7 @@
+# mod textures are downloaded by restore.py, never committed
+data/images/*
+!data/images/synthetic/
+!data/images/synthetic2/
+data/text_*.pt
+runs/
+outputs/

@@ -1,0 +1,37 @@
+"""Dataset loading + frozen CLIP text embeddings (cached on disk so CLIP never takes training memory)."""
+import json,hashlib,numpy as np,torch
+from PIL import Image
+CLIP='openai/clip-vit-large-patch14'
+class Text:
+    def __init__(s,dev):
+        from transformers import CLIPTokenizer,CLIPTextModel
+        s.t=CLIPTokenizer.from_pretrained(CLIP); s.m=CLIPTextModel.from_pretrained(CLIP).eval().to(dev); s.d=dev
+    @torch.no_grad()
+    def __call__(s,L):
+        b=s.t(L,padding=True,truncation=True,max_length=77,return_tensors='pt').to(s.d); return s.m(**b).last_hidden_state,b.attention_mask.bool()
+def generic(r):
+    """captions without the texture's own name, so many different textures share one prompt and the model learns variety"""
+    c=r['category']; k='seamless block' if r['tile'] else r['kind']; m=' '.join(r['materials'][:1]); col=(r['colors'] or [''])[0]; G=[f'minecraft {k} texture']
+    if c: G+=[c]+[f'{col} {c}']*bool(col)+[f'{m} {c}']*bool(m)
+    elif col: G+=[f'{col} {k}']
+    return G
+def load(root='data',sizes=(16,),dev='cpu',limit=None):
+    R=[r for r in map(json.loads,open(f'{root}/dataset.jsonl')) if r['size'] in sizes]
+    if limit: R=[r for i,r in enumerate(R) if i%max(1,len(R)//limit)==0][:limit]
+    X=[]
+    for r in R:
+        a=np.array(Image.open(f"{root}/{r['file']}").convert('RGBA')).astype(np.float32)/127.5-1; a[a[...,3]<-.9,:3]=0; X.append(torch.from_numpy(a).permute(2,0,1))
+    for r in R: r['nc']=len(r['captions']); r['captions']=r['captions']+generic(r)
+    L=[c for r in R for c in r['captions']]; key=hashlib.md5(json.dumps(L).encode()).hexdigest()[:10]; f=f'{root}/text_{key}.pt'
+    try: E=torch.load(f)
+    except FileNotFoundError:
+        enc=Text(dev); E=[]
+        for i in range(0,len(L),64): h,m=enc(L[i:i+64]); E+=[a[b].half().cpu().clone() for a,b in zip(h,m)]
+        torch.save(E,f)
+    n=0
+    for r in R: r['cap']=range(n,n+r['nc']); r['gen']=range(n+r['nc'],n+len(r['captions'])); n+=len(r['captions'])
+    return R,X,E
+def pad(L):
+    n=max(map(len,L)); c=torch.zeros(len(L),n,L[0].shape[1]); m=torch.zeros(len(L),n,dtype=torch.bool)
+    for i,e in enumerate(L): c[i,:len(e)]=e.float(); m[i,:len(e)]=True
+    return c,m
