@@ -15,6 +15,9 @@ def generic(r):
     if c: G+=[c]+[f'{col} {c}']*bool(col)+[f'{m} {c}']*bool(m)
     elif col: G+=[f'{col} {k}']
     return G
+def held(r):
+    """never practised on: test pictures, and one mod group in twenty that measures the error on unseen art"""
+    return bool(r.get('holdout') or r['group']%20==7 and not r.get('synthetic'))
 def load(root='data',sizes=(16,),dev='cpu',limit=None):
     R=[r for r in map(json.loads,open(f'{root}/dataset.jsonl')) if r['size'] in sizes]
     if limit: R=[r for i,r in enumerate(R) if i%max(1,len(R)//limit)==0][:limit]

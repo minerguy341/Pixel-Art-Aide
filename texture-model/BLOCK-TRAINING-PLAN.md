@@ -303,3 +303,20 @@ Run `mc4`: 3,000 steps from the end of `mc3`, tested on 40 names that are not in
   recognisable in 17 of 60 tries. More steps on the same pictures will not fix that. It needs more different shapes to practise on.
 - **Testing:** "not in the practice set by name" is too weak a check. Compare outlines and nearest pictures too: 17 of 160 tries on
   these names were near-copies of a practice picture.
+
+### Better copy check (`copycheck.py`)
+
+The old check averaged the difference over the whole square, so empty background counted as a match and moved or recoloured copies
+slipped through. The new one looks at drawn pixels only and reports outline (pattern, for full blocks) and colour separately.
+On 300 practice pictures copied on purpose, with noise added:
+
+| Caught | Old | New |
+|---|---|---|
+| Same place | 300 | 299 |
+| Moved | 8 | 300 |
+| Recoloured | 28 | 264 |
+
+On 199 held-back mod textures it flags 64 (old: 68). The pairs looked at were all the same drawing in another colour or with a small edit.
+
+Counted again with it, on the 40 names of round 5 (160 tries): original 16, round 4 47, round 5 48 copies or recolours. The
+earlier 17 for round 5 was too low. 47 of the 48 are from our own art.

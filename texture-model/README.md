@@ -49,6 +49,7 @@ Thick fluids (lava, honey, slime, oil...) get the drips from Mojang's lava bucke
 - `blocks_basic.py`: everyday blocks (dirt, sand, bricks, cobblestone, leaves, grass, planks, wool, bookshelf, furnace...).
 - `blocks_modded.py`: metal and gem storage blocks and modded ores (tin, silver, ruby, uranium...).
 - `blocks_stone.py` (granite, marble), `blocks_wood.py` (logs: bark, cut end, stripped), `blocks_layered.py` (sandstone, limestone, travertine, shale), `blocks_dark.py` (basalt, obsidian, slate, gneiss), `blocks_ores.py` (quartz, amethyst, malachite, ores), `data/blocks_src/*.pxg`: original art. `blocks.py` adds it to the dataset and holds some out for validation.
+- `copycheck.py`: is a result a copy of a practice picture? It compares only the drawn pixels and reports outline (or pattern, for a full block) and colour separately, so moved and recoloured copies are caught too. `app.py` shows the practice picture beside each result with the differing pixels in orange. `python copycheck.py my.png [--block]` checks one file.
 - `too_close.py`: checks a texture against game and mod art that you supply yourself. That art is never stored here.
 - `BLOCK-TRAINING-PLAN.md`: how natural blocks are being improved and scored.
 
