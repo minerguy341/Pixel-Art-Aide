@@ -268,6 +268,9 @@ gain on items). It was recognisable in 78 of 112, against 68. Minecraft's own te
 
 On the never-practised names, side by side with round 3, it is a coin flip (26 of 50).
 
+**Correction, found in round 5:** 16 of those 25 names reuse a shape the model did practise in another colour or under a near name
+("yellow tulip" for "red tulip"). They went 3.12 / 3.62 / 3.81. The 9 with a new shape went 2.94 / 2.56 / 2.83, so no gain there.
+
 **Fixed:** bricks (both judges gave 5), stone bricks, marble. **Worse than round 3:** iron ore, gravel, "potion bottle filled with green
 liquid" comes out blue. **Memorising:** the error on held-back pictures was lowest at step 3,000 (0.152) and rose to 0.170.
 Six tries at one prompt now differ about half as much as the original model's. Averaging the step-3,000 and final weights did not help.
@@ -280,4 +283,23 @@ Six tries at one prompt now differ about half as much as the original model's. A
 | Iron ore has big slabs | our practice iron ore did | small flat lumps |
 | Gravel and cobblestone look like a maze | our practice art had one flat dark line round every stone | gravel without outlines; cobbles with a lit top left and uneven gaps |
 
-Run `mc4`: 3,000 steps from the end of `mc3`. It is tested on 40 new names that were checked against the practice set beforehand.
+Run `mc4`: 3,000 steps from the end of `mc3`, tested on 40 names that are not in the practice set.
+
+### Round 5 results
+
+"Stone" and "gray stone" pass 24 of 24. Two fresh blind judges on the 40 names, all models mixed together:
+
+| Mean rating (4 or 5) | Original | Round 4 | Round 5 | Minecraft |
+|---|---|---|---|---|
+| All 40 names | 2.79 (21%) | 3.35 (48%) | 3.41 (48%) | 4.73 (94%) |
+| 10 whose drawing was practised under another name | 2.75 | 4.25 | 4.20 | |
+| **30 really new** | 2.80 (22%) | 3.05 (33%) | 3.15 (33%) | |
+
+- **Round 5 against round 4** is a tie: style 37 of 80 pairs on the new names, 11 of 28 on everyday blocks. All 28 everyday blocks were
+  recognisable, against 25. Both judges preferred the new gravel and iron ore, and both preferred round 4's cobblestone.
+- **Variety** rose a little for blocks (everyday 6.6 to 7.2, new names 7.5 to 8.2; original 10.3 and 13.1) and fell for items (5.9 to 5.0).
+- **The error on held-back pictures** did not improve (0.172 at the end).
+- **What limits it now:** a drawing it has practised comes out near Minecraft quality in any colour (4.2). A really new subject is
+  recognisable in 17 of 60 tries. More steps on the same pictures will not fix that. It needs more different shapes to practise on.
+- **Testing:** "not in the practice set by name" is too weak a check. Compare outlines and nearest pictures too: 17 of 160 tries on
+  these names were near-copies of a practice picture.
