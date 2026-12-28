@@ -137,7 +137,7 @@ checkpoint, step 2,000).
 
 - **Marble did not improve.** It was already named correctly, and the new version won only 3/8 and 4/8 against the old one.
 - **It does not yet fit beside professional textures.** Up to 53% of its pixels have no similar neighbour, against 11-29%
-  in Minecraft bark, cut ends and granite. The generator also always uses 14 colours, where Minecraft mostly uses 6-9.
+  in Minecraft bark, cut ends and granite. The generator also always uses 14 colours, where Minecraft mostly uses 6-10.
 - **Limits.** Small numbers, and both judges are the same kind of AI. They probably know Minecraft's textures by heart,
   which flatters its naming score. The new textures lean on more contrast than Minecraft does, which makes naming easier.
 - Nothing was copied: no output passed the 0.90 near-copy line against training art. Three oak tops tripped the game-art
