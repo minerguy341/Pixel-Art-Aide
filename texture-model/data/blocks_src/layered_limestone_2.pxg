@@ -1,0 +1,26 @@
+# limestone: a toothed pressure seam (stylolite) crosses a pale gray body with shell pieces and pits. Placed by hand, seamless.
+size: 16x16
+[palette]
+p = 8B8881   # pit
+j = AAA69D   # hairline or shadow
+a = C9C6BD   # darker patch
+b = D3D1C9   # body
+c = DDDBD4   # lighter patch
+o = F5F3EE   # shell
+[grid]
+cccbbbbcccccbbcc
+ccbbobbbcccccccc
+cbboojbbbcpccbbb
+bbbjjbbbbccccbab
+abbbbbccbbcccbba
+aabbbcccbjjcbbaa
+aajjbccccjbjbjja
+jjbbjcjjjbbjjbbj
+bbbbjjcbbbbbbbbb
+cbbbbbccbabbpbbb
+ccbpbbbbbaabbbbc
+cccbbbbbaaaboobc
+ccccbbbbbaaojjob
+bcccoobbbbabbbbb
+bbccjoobbbbbccbb
+bbccbjbbpjbbccbc

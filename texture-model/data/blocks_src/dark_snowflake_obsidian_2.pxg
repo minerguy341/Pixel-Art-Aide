@@ -1,0 +1,28 @@
+# snowflake obsidian: gray crystal flakes scattered in black glass, with one curved ridge that catches the light. Placed by hand, seamless.
+size: 16x16
+[palette]
+k = 121318   # black glass
+a = 1B1C24   # glass
+b = 292B36   # glass tilted to the light
+e = 6B7284   # lit ridge
+s = C9D0DE   # glint
+f = 4E4F58   # thin arm of a flake
+g = 7D7E87   # flake
+w = AFB0B6   # middle of a flake
+[grid]
+aabbbbekkaafaaaa
+abbbbekkaafggfaa
+bbbbekkaaagwgaab
+bbfekkaaafggfabb
+bgwgkaaaaafkaabb
+ffgfaaaakaaabbbb
+bkfaaagfaaabbbbe
+ekaaafgaaabbbbsk
+kkaaaaaaabbbgeka
+kaaaaaabbbbgwgka
+aaafaabbbbegggfa
+aafgfbbbbekkfkaa
+agwwgfbbskkaaaaa
+aafggabekkaafaaa
+aaffabekkaafgaab
+aaaabbekaaaafaab

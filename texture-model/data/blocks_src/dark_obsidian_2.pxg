@@ -1,0 +1,27 @@
+# obsidian: blue-black glass with curved ripples spreading from the spot where it was struck. Placed by hand, seamless.
+size: 16x16
+[palette]
+0 = 0A0D16   # shade behind a ripple
+a = 131826   # deep glass
+b = 1D2438   # glass
+c = 2A3450   # glass tilted to the light
+d = 455684   # ripple, faint
+e = 7A90C6   # ripple
+g = DCE6FA   # glint
+[grid]
+aaaaaa00aaaaaaaa
+bddcd00aaaaaaabb
+bbcccde00aaaaabb
+abbccccge0aaaaab
+aabbbbbccd00aaaa
+00add0bbbccd0aaa
+bbbcce00abbce0aa
+aabbbcce0abbcd0a
+aaabbbccg0aabbcd
+d0aaabbcce0aabbc
+cde00aabcce0aabb
+bccd0aaabccd0aaa
+abbcd0aaabbcc0aa
+aabbcc0aaabbcbaa
+aaaabbbaaaabbbaa
+aaaaabbbaaaabbaa

@@ -1,0 +1,27 @@
+# obsidian: smooth purple-black glass. One long curved ridge catches the light, a shorter one bends below it. Placed by hand, seamless.
+size: 16x16
+[palette]
+0 = 0E0B16   # shade under a ridge
+a = 191427   # deep glass
+b = 251E39   # glass
+c = 342B4E   # glass tilted to the light
+d = 54457E   # ridge, faint
+e = 8B76BC   # ridge
+g = DDD3F6   # glint
+[grid]
+abbbbbcccced0aaa
+bbbbccccge0aaaab
+bbccccee0aaaabbb
+bcccce0aaaabbbbb
+ccccd0aaaabbbbbc
+cccd0aaaabbbbbcc
+ccd0aaaabbbbbccc
+cdaaaabbbbddcccc
+cdaaabbbeeaabccc
+daaabbbg0aaabbcc
+0aabbbe0aaabbbcd
+0aabbe0aaabbbcee
+aaabd0aaabbbbcg0
+aabbbaaabbbcce0a
+abbbbbabbbcccd0a
+abbbbbbbbcccd0aa

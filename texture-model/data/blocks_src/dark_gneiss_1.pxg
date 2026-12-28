@@ -1,0 +1,27 @@
+# gneiss: pale and dark mineral bands of uneven thickness, bent into one lopsided fold. Placed by hand, seamless.
+size: 16x16
+[palette]
+0 = 2B2C30   # dark mica
+1 = 3A3B40   # dark band
+2 = 55565B   # dark band, grayer grain
+3 = 86837F   # gray seam between bands
+4 = A5A098   # quartz
+5 = C0BBB2   # feldspar
+6 = D8D3CA   # bright feldspar grain
+[grid]
+5564144155522112
+5651455415535155
+5514511441556655
+1145111145165535
+4531100114511511
+4411001321544145
+0112133211045534
+0012355311001411
+1123454431103110
+1134563543211001
+3345522554321100
+4556211235433133
+5532155125544345
+5421566512556554
+2115365551255635
+1255511545221521

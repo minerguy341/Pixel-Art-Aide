@@ -44,7 +44,7 @@ Thick fluids (lava, honey, slime, oil...) get the drips from Mojang's lava bucke
 - `model.py`, `data.py`, `train.py`, `post.py`: the model. `generate.py`, `app.py`, `bucket.py`: using it.
 - `fetch.py`, `extract.py`, `filter.py`, `caption.py`, `synth.py`, `synth2.py`, `blocks.py` (run in that order): how the data was built. `filter.py` needs similarity scores against Mojang's textures, which are deliberately not included.
 
-- `blocks_stone.py`, `blocks_wood.py`, `data/blocks_src/*.pxg`: original granite, marble and log textures (bark, cut end, stripped). `blocks.py` adds them to the dataset and holds some out for validation.
+- `blocks_stone.py` (granite, marble), `blocks_wood.py` (logs: bark, cut end, stripped), `blocks_layered.py` (sandstone, limestone, travertine, shale), `blocks_dark.py` (basalt, obsidian, slate, gneiss), `blocks_ores.py` (quartz, amethyst, malachite, ores), `data/blocks_src/*.pxg`: original art. `blocks.py` adds it to the dataset and holds some out for validation.
 - `too_close.py`: checks a texture against game and mod art that you supply yourself. That art is never stored here.
 - `BLOCK-TRAINING-PLAN.md`: how natural blocks are being improved and scored.
 

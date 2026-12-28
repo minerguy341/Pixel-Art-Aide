@@ -1,0 +1,26 @@
+# rose quartz: massive, no crystal points; broken into big flat faces with bright white edges. Drawn by hand, seamless.
+size: 16x16
+[palette]
+Q = CB909F   # deepest face
+q = DDA6B2   # shaded face
+r = EBBFC8   # rose face
+s = F5D5DA   # pale face
+t = FBE6E9   # brightest face
+w = FFFFFF   # chipped edge
+[grid]
+rrrrrssssqqqqqrr
+rrrrssssssqqqqrr
+rrrrssssssqqqQrr
+rrrsssssssqqqQtr
+rrrssssssqqqQwtt
+trssssssqqqqQwtt
+ttsssssqqqqQwttt
+twwsssrqqqQQtttt
+qrrwwrrrqQQrtttt
+qqqrrwrrrQrrrwtt
+qqqqqrrrrrrrrrwt
+qqqqQQsttrrrrrrw
+QqqQQsttttrrrrrr
+rQQQsttttssrrrrr
+rrQsttttsssswrrr
+rrrwttttssssrrrr

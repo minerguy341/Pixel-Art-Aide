@@ -1,25 +1,38 @@
-"""Add the structured stone and log textures (blocks_stone.py, blocks_wood.py) to the dataset. Run after synth2.py; safe to re-run.
+"""Add the structured natural blocks (the modules in ART) to the dataset. Run after synth2.py; safe to re-run.
 usage: python blocks.py [--check REFS.npz]    --check drops anything too close to the art in REFS (see too_close.py)
 Replaces synth2's plain noise version of every material drawn here, and holds some out so validation can see natural blocks."""
-import collections,json,pathlib,sys
+import collections,json,pathlib,sys,zlib
 import numpy as np
 from PIL import Image
+ART=['blocks_stone','blocks_wood','blocks_layered','blocks_dark','blocks_ores']  # each has textures()
 HELD={'willow','pink marble','gray granite'}  # whole materials never trained on: does the model carry the idea over?
 SRC='blocks.py'; OUT=pathlib.Path('data/images/synthetic3')
+WOOD={'bark':'{m} bark, side of a {m} tree trunk','core':'{m} log core, cut end with growth rings','stripped':'{m} log with the bark removed, smooth {m} wood','stripped core':'cut end of a stripped {m} log, growth rings'}
+def worn(T):
+    """mossy, cracked, snowy and glowing versions of the new stones, made with synth2's overlays; skips the combinations it keeps back as tests"""
+    from synth2 import OV,HOLD
+    o=[]; base=collections.defaultdict(list)
+    for t in T:
+        if t.get('face') not in WOOD and ' ore' not in t['name'] and 'top face' not in t['name'] and t['name'] in(t['material'],'polished '+t['material'],t['material']+' block'): base[t['name']].append(t)
+    for n,L in base.items():
+        q=np.random.default_rng(zlib.crc32(n.encode())); K=[k for k in OV if not any(k==h and L[0]['material']==m for h,m in HOLD)]
+        for k in q.choice(K,2,replace=False): t=L[int(q.integers(len(L)))]; o.append(dict(t,name=f'{k} {n}',px=np.clip(OV[k][0](t['px'].astype(float),q),0,255).round().astype(np.uint8),part={'mossy':'green moss patches','snowy':'white snow patches'}.get(k,'thin cracks'),why=OV[k][1]))
+    return o
 def rows(T,g0):
     seen=collections.Counter(); gid={}
     for t in T:
-        n=t['name']; v=seen[n]; seen[n]+=1; wood='face' in t; m=t['material']; stone=not wood; part=t['part']; why=t.get('why')
-        cat='log' if wood else 'stone'; pur='tree trunk block' if wood else 'natural terrain and building block'
+        n=t['name']; v=seen[n]; seen[n]+=1; wood=t.get('face') in WOOD; m=t['material']; stone=not wood; part=t['part']; why=t.get('why')
+        ore=' ore' in n; cat='log' if wood else 'ore' if ore else 'stone'; pur='tree trunk block' if wood else f'mined to get {m}' if ore else 'natural terrain and building block'
         C=[n,f'minecraft seamless block texture, {n}',f'{n}, {cat}, {pur}',f'{n}, shown with {part}'+(f', because {why}' if why else '')]
-        if wood: C+=[{'bark':f'{m} bark, side of a {m} tree trunk','core':f'{m} log core, cut end with growth rings','stripped':f'{m} log with the bark removed, smooth {m} wood','stripped core':f'cut end of a stripped {m} log, growth rings'}[t['face']]]
-        else: C+=[f'{t["colour"]} {m} rock' if t.get('colour') else f'{m} rock']
+        if wood: C+=[WOOD[t['face']].format(m=m)]
+        elif ore: C+=[f'rock with {m} in it, {part}']
+        else: C+=[' '.join(filter(None,[t.get('colour'),m,'rock']))+{'side':', seen from the side','top':', seen from above'}.get(t.get('face'),'')]
         yield dict(file=f"images/synthetic3/{n.replace(', ','_').replace(' ','_')}_{v}.png",size=16,kind='block',tile=bool(t['tile']),group=g0+gid.setdefault((n,v),len(gid)),weight=2.5,name=n,category=cat,purpose=pur,materials=[m],recipe=None,parts=[dict(part=part,in_recipe=None,why=why)],colors=[t['colour']] if t.get('colour') else [],lore=[],captions=C,mod='original synthetic art',authors=['project'],license='CC0-1.0',source=SRC,original_path='',vanilla_similarity=None,synthetic=True,holdout=v%6==5 or m in HELD or n in HELD),np.asarray(t['px'],np.uint8)
 if __name__=='__main__':
-    import blocks_stone,blocks_wood
-    T=list(blocks_stone.textures())+list(blocks_wood.textures()); mats={t['material'] for t in T if 'face' not in t}
+    import importlib
+    T=[t for m in ART for t in importlib.import_module(m).textures()]; T+=worn(T); mats={t['material'] for t in T if t.get('face') not in WOOD and ' ore' not in t['name']}; names={t['name'] for t in T}
     old=[json.loads(l) for l in open('data/dataset.jsonl')]; old=[r for r in old if r['source']!=SRC]
-    drop=[r for r in old if r['source']=='synth2.py' and r['category']=='building block' and r['materials'] and r['materials'][0] in mats and not any(k in r['name'] for k in('brick','tile','cobble','chiseled'))]
+    drop=[r for r in old if r['source']=='synth2.py' and (r['category']=='building block' and r['materials'] and r['materials'][0] in mats and not any(k in r['name'] for k in('brick','tile','cobble','chiseled')) or r['category']=='ore' and r['name'] in names)]
     keep=[r for r in old if r not in drop]; R=None; bad=[]
     if '--check' in sys.argv: from too_close import Refs; R=Refs(sys.argv[sys.argv.index('--check')+1])
     OUT.mkdir(parents=True,exist_ok=True); [f.unlink() for f in OUT.glob('*.png')]; new=[]

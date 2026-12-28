@@ -1,0 +1,29 @@
+# coal ore: broken black lumps with flat cleat faces and a blue gray sheen on the upper edges, in pale stone. Drawn by hand, seamless.
+size: 16x16
+[palette]
+E = 83858A   # pale stone, shaded
+F = 919398   # pale stone
+G = 9EA0A4   # pale stone, lighter patch
+H = ACAEB1   # pale stone, lit patch
+0 = 0F1014   # coal, deep shadow
+1 = 191B20   # coal
+2 = 24262D   # coal face
+3 = 3A3F4A   # blue gray sheen
+4 = 667081   # bright sheen
+[grid]
+EFEEFFGGGE00010E
+FEE3343FGGGFFFFF
+EE3342232FGGHGFF
+F343222121EGGFFE
+F232223321EFFFEE
+G122134210EFFEEF
+GE11122100EFF34F
+GFE0011100EF3322
+1FFEEE00EEFG3221
+0EFFGFEEEFGG2110
+EFF34FFGFFGGFE00
+FG3322FGG3433EEE
+GG32210F33422321
+GGE110EE23221322
+FGFE0EEF12213321
+FFFEEFFFE1111210

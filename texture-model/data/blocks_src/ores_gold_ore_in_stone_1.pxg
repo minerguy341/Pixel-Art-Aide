@@ -1,0 +1,29 @@
+# gold ore: a crooked gold vein runs across, thick at the bends, and splits downwards. Drawn by hand, seamless.
+size: 16x16
+[palette]
+A = 55575C   # dark stone, shaded
+B = 616368   # dark stone
+C = 6D6F74   # dark stone, lighter patch
+D = 7A7C80   # dark stone, lit patch
+1 = 8F5D10   # gold, deep shadow
+2 = C48D1C   # gold, shaded
+3 = EDBD30   # gold
+4 = FFE05E   # gold, lit
+5 = FFF9C4   # gold glint
+[grid]
+BBCC431BBBAABBBB
+BCCC32ABAAABBBCC
+CCB45AAABBBBCCCC
+BB4334BBBCCCCCBB
+4332234CCCCBBB45
+33211234DC44B433
+22AAAA2354334322
+AACCCC134422321A
+CCCCBBA2332A2AAB
+CCBBBBBA24ACACCC
+B43BAABB43CCDDC1
+B22AABB442CCD4BA
+BA1BBBC331CB433B
+BCABBC431BBB221B
+CCCCB432ABAAA1AB
+BCCCC32ABAAABABB

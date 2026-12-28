@@ -1,0 +1,26 @@
+# snowflake obsidian: black glass with ragged gray crystal flakes, each grown outwards from its middle. Placed by hand, seamless.
+size: 16x16
+[palette]
+k = 13131A   # black glass
+a = 1D1D27   # glass
+b = 2C2C39   # soft reflection
+f = 55565F   # thin arm of a flake
+g = 85868F   # flake
+w = B9BAC0   # middle of a flake
+[grid]
+kkaaakkkbakgakkk
+kakaakkkkgfgfkka
+kgfaakkkkfgwggka
+fggkkaakgggwgfka
+kgkkaabbakfgfakk
+akkkabbbaakgkkkk
+aakkkabaakkakkka
+kaakkkaaakkkaakk
+gkkakkkaakkaakfg
+wgfkkakkkagfkfgg
+ggkkkaakkfggkkgf
+fkfkkbaakkgkkkkg
+kkkkabbakkkkakkk
+akkkafkgakkaabkk
+aakkkgwgfkkabbak
+kaakfggkkakkaaka

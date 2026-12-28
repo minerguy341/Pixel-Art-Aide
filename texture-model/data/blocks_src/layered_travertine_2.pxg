@@ -1,0 +1,27 @@
+# travertine: tight gray-beige bands in two low waves, with many small holes. Placed by hand, seamless.
+size: 16x16
+[palette]
+h = 5F584D   # hole
+d = 958B7C   # thin dark line
+a = A89E8F   # dark band
+b = B9AFA1   # band
+c = C8C0B3   # band
+e = D7D0C4   # light band
+f = EAE5DC   # bright line
+[grid]
+bbbbbbbaabbbbbbb
+abbbbaaaaaabbbaa
+aaahhbaaaaabbaaa
+eaaaccaaehhhaaae
+eeeaaaaeeecccaee
+cceeeeeecceeeeec
+cccceecccccceecc
+hccccccchhccccch
+ebbbbbbbeebbbbbe
+ddbbbbddddbbbbdd
+ffddddffffddddff
+eeffffeeeeffffee
+eeeeeeehhheeeeee
+cceeeecceeceeecc
+cchhcccbbcccchhc
+bbccccbbbbccccbb

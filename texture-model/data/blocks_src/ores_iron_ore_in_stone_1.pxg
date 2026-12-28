@@ -1,0 +1,30 @@
+# iron ore: a rusty vein runs down-right, swells twice around steel gray cores and sends off a branch. Drawn by hand, seamless.
+size: 16x16
+[palette]
+s = 6D6E72   # stone, shaded
+t = 7B7C80   # stone
+u = 87888B   # stone, lighter patch
+v = 949598   # stone, lit patch
+r = 46281F   # rust, deep shadow
+o = 6E3627   # rust, shaded
+i = 96502F   # rust red-brown
+n = B97C58   # tan rust, lit
+y = DDB593   # tan glint
+e = 7C848F   # steel gray core
+[grid]
+iosuuuvvuuttttun
+niosuuvvvuuttttu
+tonioosuuuuttttu
+ttsniiosuuuuttut
+uttnyiiorsuuuuuu
+uutiieiiorsuuvuu
+uuuoieeioosuvvuu
+vuutooiiiorsuuuu
+vvuutrsniiosuutt
+uvuuttttniiosttt
+uuuuttsniniorstt
+tuuuttnostnyiors
+ttuutiosttiieior
+ttuniosstutoiiio
+osiossttuuutroii
+osttstttuvuuttni

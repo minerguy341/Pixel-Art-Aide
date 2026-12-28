@@ -1,0 +1,26 @@
+# quartz: clear six-sided crystals lean together, each with a lit, a middle and a shaded facet. Drawn by hand, seamless.
+size: 16x16
+[palette]
+W = FFFFFF   # glint
+a = F6F4F1   # lit facet
+b = E7E4E2   # middle facet
+c = D3D0D2   # shaded facet
+e = B9B5BC   # shaded edge
+g = 9F9BA6   # deep gap
+[grid]
+bgabbcegcgeaabeg
+cgabccWgcegabceg
+gbbceWacgeabcege
+gbcWaabcegbbceec
+gcgaabbcegbceWeg
+egWaabcegeceWace
+egaabbcegeeWaabc
+gaabbcegegaabceg
+eaabbceWggaabceg
+abbcceWacaabcegc
+abbccWabcabbcega
+bccegaabebbcegeb
+ccegaabcebccegWc
+eeggaabcecegeWac
+gbgaabcecegeWabe
+gbeabbcegcegaabe

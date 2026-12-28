@@ -1,0 +1,27 @@
+# travertine: bands sag and rise together, with small flat holes strung along them. Placed by hand, seamless.
+size: 16x16
+[palette]
+h = 6B5842   # hole
+d = A48D73   # thin dark line
+a = B9A58A   # dark band
+b = C9B79D   # band
+c = D7C8B1   # band
+e = E4D9C6   # light band
+f = F2EBDE   # bright line
+[grid]
+eeeeeccccceeeeee
+cceeeeeeeeeecccc
+bccccceeeecccbbb
+bbbbhhccccchhbbb
+ddbbcbbbbbbccbdd
+fffddbbbbbbbddff
+cccfffddddddffcc
+ccccccffffffcccc
+cbhhhccccccccbbb
+bbcccbbbccchhbbb
+aabbbbbbbbbccbaa
+aaaabbhhbbbaaaaa
+caaaaaccaaaaaccc
+ecccaaaaaaccceee
+eeehhccccccceehh
+ceeefffffeeeeecc

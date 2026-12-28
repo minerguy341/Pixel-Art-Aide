@@ -1,0 +1,26 @@
+# limestone: a curved shell and a few broken pieces in a pale matte body with small pits. Placed by hand, seamless.
+size: 16x16
+[palette]
+p = 978B74   # pit
+j = B9AD95   # hairline or shadow
+a = D1C7B1   # darker patch
+b = DCD3C0   # body
+c = E5DECD   # lighter patch
+o = F8F4E8   # shell
+[grid]
+bbbcccccbbbbaabb
+bbcccoooccbbaaab
+bccoojjjoccbbabb
+cccjcccbjcccbbbb
+ccccccbbbccccbpj
+bccpccbbbbcccbbb
+bbccccbaabbccccb
+aabccbbaaabcocbb
+aabbbboobabboojb
+babbbbbjjabbjccb
+bbbccbbbbbbccccc
+bccccobbbapbbccc
+cccccoobbbabbbcc
+cpccbjoobaabbbbc
+ccccbbjjbaabobbb
+bccccbbbbbbojbbb

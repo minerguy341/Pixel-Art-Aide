@@ -1,0 +1,25 @@
+# malachite: two flattened eyes in slanting nested bands that split around them and close again. Drawn by hand, seamless.
+size: 16x16
+[palette]
+k = 07301F   # darkest band
+g = 177552   # green band
+m = 2F9F72   # lighter band
+l = 6CCB9C   # pale band
+p = B4EBCB   # palest band
+[grid]
+llppllkkmmkkggpp
+lgllppggkkggpppl
+gkgglllgggpppplg
+kmkkggllppppllkk
+mlmmkkllllllggmm
+kmlpmmggllllkkkk
+gkmmllkkgggggglg
+lgkkmmmmkkllllll
+ppggkkkkggllpppp
+ppppggggllppllll
+llppppllppllgggg
+ggllppppllggkkkk
+kkllllllggkkmmmm
+ggggggggkkmmllkk
+llllkkkkmmppmmgg
+lpllggmmllmmkkll

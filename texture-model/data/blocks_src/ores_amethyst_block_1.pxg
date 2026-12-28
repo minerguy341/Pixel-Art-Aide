@@ -1,0 +1,27 @@
+# amethyst: a crowd of upright six-sided points, pale tips and dark feet, back row half hidden by the front row. Drawn by hand, seamless.
+size: 16x16
+[palette]
+k = 27134F   # deep gap
+d = 45237F   # shaded edge
+v = 6C38B0   # shaded facet
+m = 9559D8   # middle facet
+l = BE8AEE   # lit facet
+p = E5BCF6   # pink lilac tip
+w = FFEBFB   # glint
+[grid]
+dkkvvddkvddkkwdd
+kkwvddkkddkkpwmd
+kpwmdkkkdkkpplmv
+ppwmvkkwkklppmvd
+lpmmvdpwvkllpmvd
+llmmvdplvdlllmvd
+llmvvdlmvdmlmvvd
+mlmvddmmvdwmmvdk
+mmvvdkmvdpwvmvdw
+mmvvdkvvpplvdvpw
+mvvddwvdlpmvdppl
+mvddpwvkllmvdlpm
+mvdpplvdllmvdllm
+vvdlpmvdmlmvdllm
+vddllmvdmmvdkmlm
+vdkmlmvkmvvdkmmv

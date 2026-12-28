@@ -1,0 +1,29 @@
+# coal ore: a wide soft black seam with short cracks and streaks of blue gray sheen, a thinner one below. Drawn by hand, seamless.
+size: 16x16
+[palette]
+s = 6D6E72   # stone, shaded
+t = 7B7C80   # stone
+u = 87888B   # stone, lighter patch
+v = 949598   # stone, lit patch
+0 = 0F1014   # coal, deep shadow
+1 = 191B20   # coal
+2 = 24262D   # coal face
+3 = 3A3F4A   # blue gray sheen
+4 = 667081   # bright sheen
+[grid]
+uuvvvuuuttttuuuu
+uuuvvuutttssttuu
+ttuuuuttss33ttut
+33ttuutt33442333
+2433333342222212
+2222142222122112
+1221122342212111
+1122111122101100
+0011100111000ss0
+ss000ss00ssstttt
+ttssssttsstttuuu
+uutttttttuuuuvvu
+uuuttuu334uvvuuu
+343tu33222112uu3
+2221001110000s32
+10000sssssssst11

@@ -1,0 +1,26 @@
+# malachite: two eyes of nested rings, the bands between them bend and run on through the edges. Drawn by hand, seamless.
+size: 16x16
+[palette]
+k = 07301F   # darkest band
+d = 0D4F36   # dark band
+g = 177552   # green band
+m = 2F9F72   # lighter band
+l = 6CCB9C   # pale band
+p = B4EBCB   # palest band
+[grid]
+lmmlllllddmmmddl
+lmkmmmlllddddlll
+lmkkkkmmmdlllggl
+lmkkggkkmlmlgggl
+glmgllggkkmllgdd
+glmkglllgkkmlgdd
+gllkglpplgkmlllg
+lllmkgpllggkmlll
+lllmkkllllkkmlll
+dlllmkggggkmmddd
+ddllmmkkkkmddmmm
+dlglllmmmmddmppm
+dlggggllllmppkpm
+lgddddglldmpkpmd
+llgddgggldpkkmdd
+lllggggldmmppmdl

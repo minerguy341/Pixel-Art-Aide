@@ -1,0 +1,27 @@
+# red sandstone: beds of uneven thickness; a row of small wind-worn hollows follows one of them. Placed by hand, seamless.
+size: 16x16
+[palette]
+D = 662817   # deep seam
+d = 8A3A20   # seam
+a = A34A28   # dark sand
+b = B65A33   # sand
+c = C86E43   # sand, main tone
+e = D88457   # light sand
+f = E8A67C   # lit ledge
+[grid]
+eeffffeeeeefffee
+eeceeeeeeecceeee
+cceeeecceeeeeecc
+ccccccccccbccccc
+ddccccddDDddcccd
+fbdDDdfffbbbdddb
+bbbfffbbbbbbfffb
+bbbbbbbaabbbbbbb
+aabbbbbbbbbbbaaa
+bbbDDDbbbbbdDbbb
+bdDDDDbbbbbbffbD
+Dbfffbbaabbbbbbf
+DdddddaaaddDDDdd
+cffcccdDdcffcccc
+ccccccfffccccbbc
+dddcccccdDDDdddd

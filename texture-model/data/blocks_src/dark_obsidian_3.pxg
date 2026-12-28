@@ -1,0 +1,27 @@
+# obsidian: black glass where two shell-shaped breaks meet in a sharp corner. Placed by hand, seamless.
+size: 16x16
+[palette]
+0 = 0B0C0F   # shade under an edge
+a = 14151A   # deep glass
+b = 1E2026   # glass
+c = 2B2E36   # glass tilted to the light
+d = 4C505A   # edge, faint
+e = 8E94A1   # edge
+g = E9ECF2   # glint
+[grid]
+aaadbbbbbbbbbbbb
+baaadccccccbbbbb
+bbaaadcccccccbbb
+bbbaaadcccccccbb
+bbbbaaadcccccccb
+bbbbbbbdcccccccc
+cbbbbbbbdeeccccc
+ccbbbbbbd00geccc
+cccbbbbbdaa00ecc
+ccccbbbbeaaaa0dc
+cccccccceaaaaaad
+dccccccg0aaaaaaa
+adccccce0bbaaaaa
+aacccce0bbbbbaaa
+aaacce0bbbbbbbaa
+aaaad0bbbbbbbbba

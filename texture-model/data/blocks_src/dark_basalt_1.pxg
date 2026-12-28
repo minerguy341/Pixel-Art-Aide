@@ -1,0 +1,26 @@
+# basalt side: four upright columns of uneven width. Thin joints, and short cross cracks where each column has snapped. Placed by hand, seamless.
+size: 16x16
+[palette]
+k = 1B1C21   # open joint
+j = 2D2F35   # tight joint
+s = 3C3E45   # shaded face
+m = 4C4F57   # calm face
+l = 5F636C   # face turned to the light
+h = 7E838E   # lit edge
+[grid]
+khllmsklmsklskms
+khllmsklmskkkkms
+khllmsjlmskhlkms
+khllmmjlmsklsjms
+kkkkmsjlmsklsjms
+khhlkkklmsjlskls
+klllmmklmsjlskkk
+klllmskkmsjlsklh
+klllmskhkkklskms
+kllmmskhhlklskms
+jllmmsklmskkkkms
+jllmmsklmsklhkls
+kllmkkklmsklskls
+kkkkhljlmsklsjls
+khhlmsjlmsklsjms
+khllmsklmsklskms

@@ -1,0 +1,30 @@
+# iron ore: three uneven masses of red-brown rust with tan shoulders and steel gray cores, in gray stone. Drawn by hand, seamless.
+size: 16x16
+[palette]
+s = 6D6E72   # stone, shaded
+t = 7B7C80   # stone
+u = 87888B   # stone, lighter patch
+v = 949598   # stone, lit patch
+r = 46281F   # rust, deep shadow
+o = 6E3627   # rust, shaded
+i = 96502F   # rust red-brown
+n = B97C58   # tan rust, lit
+y = DDB593   # tan glint
+e = 7C848F   # steel gray core
+[grid]
+tttuuvvuuttssttu
+ttunniuuuttsttuu
+suniyiioutttuuuv
+tniieiiinouuuvvu
+toiieeioiiorutuu
+tsooiioroooorttu
+vuuroorssrrrsttu
+uuuursssuuttnnuu
+nuttsstuvunniyin
+iottttuuuniieiii
+iorttnntuoiiieio
+orsuniyotuooiior
+rsuniieiorsrooor
+tutoiiiioorssrrs
+ttssroooorrstttt
+tttssrrrrssttsst

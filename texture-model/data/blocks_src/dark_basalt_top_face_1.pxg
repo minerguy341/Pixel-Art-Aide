@@ -1,0 +1,26 @@
+# basalt seen from above: packed column ends with five and six sides, one snapped off lower than the rest. Placed by hand, seamless.
+size: 16x16
+[palette]
+k = 1B1C21   # joint
+d = 33353C   # floor of the sunken column
+s = 40434A   # far edge, in shade
+m = 4F525A   # flat top
+l = 5E626B   # flat top, near the light
+h = 7A7F8A   # lit edge
+[grid]
+mmskhlllmkssklmm
+mmskhlmmmkkkhlmm
+msskllmmskhlkmmm
+kkkmlmmmskhlmkms
+hllkmmmsskllmmkk
+hlllkmkkkmlmmmsk
+lllmmksdskmmmskh
+llmmkdddddkmskhl
+lmmkhkdddddkklkl
+mmkhllkdddmkhllk
+kkhlmmkddmkhllmm
+lkhlmmmkmkkllmmm
+mkllmmmmkskllmms
+kklmmmskhlmkkmsk
+lmkmsskhlmmmskkh
+lmskkkhkllmmskhl

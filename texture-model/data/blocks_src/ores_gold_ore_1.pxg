@@ -1,0 +1,29 @@
+# gold ore: two bright rounded nuggets, a grain between them and a small one, in dark stone. Drawn by hand, seamless.
+size: 16x16
+[palette]
+A = 55575C   # dark stone, shaded
+B = 616368   # dark stone
+C = 6D6F74   # dark stone, lighter patch
+D = 7A7C80   # dark stone, lit patch
+1 = 8F5D10   # gold, deep shadow
+2 = C48D1C   # gold, shaded
+3 = EDBD30   # gold
+4 = FFE05E   # gold, lit
+5 = FFF9C4   # gold glint
+[grid]
+BBCCCBBBBA3ABBCC
+BCCCB344BA32BBCC
+CCCC3544331ABCCC
+CDCB4443322BCCDC
+CCBB3433221ABCCC
+BCBBA23221AABBCC
+BBCCAA111AABBBCC
+CBBBABAAABBCCBBB
+BBBAABBBCCCCB44B
+BBAABBCCCDCB3543
+AABBCCCCCCCB2332
+ABBCCDCCB344A211
+BBCC4CCB4544321A
+BC4532CB34433221
+CCB321AB2333221A
+CCBB1AAABB3211AB

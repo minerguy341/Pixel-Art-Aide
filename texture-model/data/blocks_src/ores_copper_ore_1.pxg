@@ -1,0 +1,33 @@
+# copper ore: three lumps of orange metal, their undersides gone green. Drawn by hand, seamless.
+size: 16x16
+[palette]
+s = 6D6E72   # stone, shaded
+t = 7B7C80   # stone
+u = 87888B   # stone, lighter patch
+v = 949598   # stone, lit patch
+c = 83381C   # copper, deep shadow
+b = B4552A   # copper, shaded
+a = DE7A3E   # copper metal
+h = F6A468   # copper, lit
+w = FFD9AC   # copper glint
+G = 1F5A4A   # tarnish, shadow
+g = 2F7F68   # green tarnish
+j = 4AA588   # green tarnish, lighter
+J = 74C7A8   # green tarnish, lit
+[grid]
+ttssgcsusGGGsstt
+tsstthhauuuvuutt
+stuuhwaabcuuuutt
+tuuhhaaabbcuuttt
+uuuhaaabbjgsuttu
+uutjabbbjjgstuuh
+auujjjJjjgGstuhw
+abtsggjggGsstuha
+bbcsGGGssttuujab
+jggsttsssttuvujj
+gGsttuuuttuuuusg
+ssttuuvuthhasttt
+tttuuvvuhwaabcst
+utuuuvuujaabbbcs
+uuuthausjjabbggs
+tuuujbbsgjjgggGs

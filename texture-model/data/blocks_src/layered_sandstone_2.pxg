@@ -1,0 +1,27 @@
+# sandstone: two cross-bedded layers that slant in opposite directions, with a thin flat layer between them. Placed by hand, seamless.
+size: 16x16
+[palette]
+D = 8E6A42   # deep seam
+d = AE875A   # seam
+a = C09A6B   # dark sand
+b = CFAB7E   # sand
+c = DDBD92   # sand, main tone
+e = E9CFA8   # light sand
+f = F3E0C0   # lit ledge
+[grid]
+bbeccccbbecccccc
+cbbeccccbbeccccc
+ccbbeccccbbecccc
+ccccbbeccccbbecc
+ccccccbbeccccbbe
+bbbecccccbbbeccc
+ddDDDdddccddDDDd
+fffeeeeffffeeeee
+eeeecccceeeeecce
+ddeeedddDDDddeed
+bbbcaabbbbbcaabb
+bbcaabbbbbcaabbb
+caabbbbbcaabbbbb
+abbbbbcaabbbbbca
+bbbcaaabbbbcaaab
+dddDDddbbbdDDDdd

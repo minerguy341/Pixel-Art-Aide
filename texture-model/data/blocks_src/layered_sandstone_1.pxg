@@ -1,0 +1,26 @@
+# sandstone: a cross-bedded layer whose slanting laminae flatten out at its base, over a thin pale bed and a thick calm one. Placed by hand, seamless.
+size: 16x16
+[palette]
+D = 8A683C   # deep seam
+d = A98350   # seam
+b = CDAC76   # sand
+c = DAB987   # sand, main tone
+e = E6CC9D   # light sand
+f = F1DDB6   # lit ledge
+[grid]
+cbecccbecccbeccc
+ccbecccbecccbecc
+cccbecccbecccbec
+ccccbecccbecccbe
+becccbbeccbbeccb
+cbbecccbbeccbbec
+becbbbeccbbbecbb
+dDDDDddccddDDDdd
+eefffeeeeffffeee
+eeecceeeeeeceeee
+dddeeeeddDDdeeed
+ccfddDdfccccffcc
+bbcccfffccbbcccc
+cccbbcccccccbccc
+ccccccbbbccccccb
+ddccdDDDddddccdd

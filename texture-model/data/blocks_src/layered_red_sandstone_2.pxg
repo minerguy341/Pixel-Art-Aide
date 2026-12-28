@@ -1,0 +1,27 @@
+# red sandstone: an old dune, tall sweeping cross-beds resting on two flat layers. Placed by hand, seamless.
+size: 16x16
+[palette]
+D = 6E3118   # deep seam
+d = 94481F   # seam
+a = AE5A2A   # dark sand
+b = BE6832   # sand
+c = CB773E   # sand, main tone
+e = DA8D53   # light sand
+f = EBAE78   # lit ledge
+[grid]
+aecccaecccaecccc
+caecccaecccaeccc
+caecccaeccbaeccc
+ccaecccaecccaecc
+cccaecccaecccaec
+ccccaecccaecccae
+eccccaecccaeccca
+aaecccaaeccaaecc
+ccaaecccaaeccaae
+aeccaaecccaaecca
+caaaecaaaeccaaae
+dddDDDdddccddDDd
+ffeeeefffddeeeff
+eeeeceeeeffeeeee
+eecceeeeeeecccee
+DdddeedddDDddddD

@@ -1,0 +1,27 @@
+# amethyst: one broad crystal leans left across smaller ones that point both ways out of the dark. Drawn by hand, seamless.
+size: 16x16
+[palette]
+k = 27134F   # deep gap
+d = 45237F   # shaded edge
+v = 6C38B0   # shaded facet
+m = 9559D8   # middle facet
+l = BE8AEE   # lit facet
+p = E5BCF6   # pink lilac tip
+w = FFEBFB   # glint
+[grid]
+mvvdkkkvvddkkkkl
+mvdkwkkddkkwkkkm
+vdkpwmkkkkpwvkkv
+dkppwmvkklpwvdkd
+klppwmvdklpmvdkk
+kkplllmvdllmvdkk
+kdplllmvdlmvdwkk
+kddllllmvdmvpwvk
+dvdlllmmvdvlpwvd
+dvdwlllmmvddlpmv
+dkpmllmmvvdkllmv
+vdplmlmmmvddkllm
+vplmvlmmvvdkkllm
+vllmvdmmvvddkklm
+llmvdkmvvvddkklm
+lmmvdkkvvvddkkkm
