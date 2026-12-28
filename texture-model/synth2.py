@@ -31,7 +31,7 @@ def cellwork(rects,R,r,bevel=True):
                 a[(y+i)%N,(x+j)%N]=R[1:][int(np.clip(v,0,.99)*(len(R)-1))]
     return a
 def bricks(R,r):
-    k=r.integers(3); H,W=[(4,8),(4,8),(8,16)][k]; return cellwork([(y,(x+(W//2)*((y//H)%2)),H-1,W-1) for y in range(0,N,H) for x in range(0,N,W)],R,r)
+    H,W=4,8; return cellwork([(y,(x+(W//2)*((y//H)%2)),H-1,W-1) for y in range(0,N,H) for x in range(0,N,W)],R,r)
 def tiles(R,r): k=[4,8,8][r.integers(3)]; return cellwork([(y,x,k-1,k-1) for y in range(0,N,k) for x in range(0,N,k)],R,r)
 def planks(R,r):
     a=np.zeros((N,N,3)); 

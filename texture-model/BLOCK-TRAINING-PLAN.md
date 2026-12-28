@@ -205,3 +205,42 @@ Medians per texture for blocks, lightness on a 0-100 scale:
 3. "Stone" and everyday blocks again at step 3,000; stop if clearly worse.
 4. Same scoring as before, plus things Minecraft does not have. 16 of the new item names are kept out of training for this;
    "cheese wheel" and "slice of blueberry pie" also exist in mods, so those two only test recall.
+
+### Round 3 results (run `mc2`, 9,000 steps)
+
+"Stone" passes 24 of 24 and "gray stone" 24 of 24 (the original model: 19 of 24 for "stone").
+
+Two fresh blind judges rated each texture 1-5 on "would this pass as a Minecraft texture?" without knowing where it came from.
+Same 56 prompts for both models, fixed before the finished model was seen; most are for things Minecraft does not have.
+
+| | Original | New | Popular mods | Minecraft |
+|---|---|---|---|---|
+| Mean rating | 3.02 | **3.31** | 3.54 | 4.56 |
+| Rated 4 or 5 | 31% | **43%** | 58% | 94% |
+| Rated 1 or 2 | 31% | **17%** | 15% | 2% |
+| Recognisable as the prompt | 30/112 | **80/112** | not asked | 28/28 |
+
+Side by side on the same prompt, the judges preferred the new model for style in 83 of 112 pairs and for showing the subject in 85.
+Against Minecraft's own texture it lost all 28 pairs. The judges are AI agents, not players.
+
+Medians, model output (same prompts) against Minecraft textures of similar subjects:
+
+| | Colours | Neighbour contrast | Spread | Bright end | Stray pixels |
+|---|---|---|---|---|---|
+| Blocks: original / new / Minecraft | 14 / 7 / 8 | 8 / 6 / 8 | 11 / 9 / 9 | 68 / 63 / 66 | 39% / 14% / 29% |
+| Items: original / new / Minecraft | 14 / 12 / 10 | 16 / 12 / 13 | 19 / 18 / 19 | 84 / 86 / 86 | 54% / 32% / 40% |
+
+**What got worse:** bricks, stone bricks and pink marble lost to the original, and "golden key" comes out nearly blank.
+**Still not recognisable:** cooked shrimp, cheese wheel, blueberry muffin, sushi roll, dragon egg, gears, ingots, keys.
+
+## Round 4: bricks and stray colours (2026-12-28)
+
+| Fault | Cause found | Fix |
+|---|---|---|
+| Bricks turn into stripes | every brick picture had its own joint layout, and the model averaged them | all brick walls share one grid |
+| One marble in six is dark green, some bricks black | only 0.17% of practice was on the first drawing steps, which set overall colour. Its "bricks" varied in brightness by 16, the practice bricks by 3 | 10% of practice goes there (`--start`) |
+| Dark pictures under plain "marble" | two of its 14 pictures were black and dark gray | only pale ones; other colours keep their own names |
+| Layouts learnt too weakly | 15% dropout is heavy for a model this small | 5% |
+
+A higher prompt strength was tried first and made bricks worse. `--fast-cpu` trains about 1.35 times faster on processors with
+bfloat16 support. Run `mc3` (11,000 steps, started 19:31 UTC) continues from `mc2`.

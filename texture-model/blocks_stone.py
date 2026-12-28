@@ -213,7 +213,8 @@ MS={  # vein plans; winding (1,1) runs down-right, (1,-1) down-left, (0,1) acros
  'hairline':dict(runs=[d((4,1),(1,1),1.8,6,.7),d((12,3),(0,1),1.6,5,.5)],twigs=4,halo=.05,swell=0),
  'soft':dict(runs=[d((4,0),(1,1),2.2,3,.7)],twigs=1,wide=.85,flow=.6,clouds=(.3,.65)),
 }
-m('marble',('carrara','diagonal',20),('ivory','net',11),('carrara','cloudy',12),('ivory','bold',2),('gold','pair',34),('carrara','down',4),('snow','hairline',17),('cream','diagonal',4),('carrara','bold',33),('grigiodark','net',35),('nero','steep',17),('carrara','steep',34),('carrara','soft',5))
+# plain 'marble' is always pale: people who want another colour say so
+m('marble',('carrara','diagonal',20),('ivory','net',11),('carrara','cloudy',12),('ivory','bold',2),('gold','pair',34),('carrara','down',4),('snow','hairline',17),('cream','diagonal',4),('carrara','bold',33),('carrara','steep',34),('carrara','soft',5))
 m('white marble',('carrara','net',27),('gold','diagonal',18),('snow','bold',38),('carrara','across',39),('ivory','shallow',24),('gold','soft',29))
 m('black marble',('nero','net',2),('nerogold','diagonal',8),('nero','across',19),('nerogreen','pair',30),('nero','cloudy',14))
 m('green marble',('verde','cloudy',9),('verdedark','pair',23),('mint','diagonal',17),('verde','net',16))

@@ -4,7 +4,7 @@ from model import UNet,sample; from data import load,pad
 from post import finish,grid
 p=argparse.ArgumentParser(); A=p.add_argument
 A('--sizes',type=int,nargs='+',default=[16]);A('--steps',type=int,default=20000);A('--batch',type=int,default=128);A('--lr',type=float,default=2e-4);A('--ch',type=int,default=96);A('--blocks',type=int,default=2);A('--drop',type=float,default=.15);A('--generic',type=float,default=.3,help='share of prompts that leave out the texture name')
-A('--out',default='runs/v1');A('--init',help='start from another run (e.g. 16x16 -> 32x32)');A('--limit',type=int);A('--every',type=int,default=1000);A('--minutes',type=float,default=1e9);A('--no-val',action='store_true');A('--items',type=float,default=.4,help='share of training draws that are items, so adding blocks does not crowd them out (0 = leave as is)')
+A('--out',default='runs/v1');A('--init',help='start from another run (e.g. 16x16 -> 32x32)');A('--limit',type=int);A('--every',type=int,default=1000);A('--minutes',type=float,default=1e9);A('--start',type=float,default=.1,help='share of practice spent on the first drawing steps, which set the overall colour');A('--fast-cpu',action='store_true',help='bfloat16 on processors that support it (AMX or AVX512-BF16)');A('--no-val',action='store_true');A('--items',type=float,default=.4,help='share of training draws that are items, so adding blocks does not crowd them out (0 = leave as is)')
 a=p.parse_args(); dev='cuda' if torch.cuda.is_available() else 'cpu'; out=pathlib.Path(a.out); out.mkdir(parents=True,exist_ok=True); torch.manual_seed(0); random.seed(0)
 R,X,E=load(sizes=a.sizes,dev=dev,limit=a.limit)
 val=set() if a.no_val else {i for i,r in enumerate(R) if r.get('holdout') or r['group']%20==7 and not r.get('synthetic')}; tr=[i for i in range(len(R)) if i not in val]
@@ -27,7 +27,7 @@ def batch(ids,aug=True):
     c,m=pad(cs); return torch.stack(xs).to(dev),c.to(dev),m.to(dev),torch.tensor([R[i]['tile'] for i in ids]).to(dev)
 def loss(n,b,t,drop):
     x,c,m,tl=b; e=torch.randn_like(x); tt=t[:,None,None,None]
-    with torch.autocast(dev,torch.bfloat16,enabled=dev=='cuda'): v=n((1-tt)*x+tt*e,t,c,m,tl,drop)
+    with torch.autocast(dev,torch.bfloat16,enabled=dev=='cuda' or a.fast_cpu): v=n((1-tt)*x+tt*e,t,c,m,tl,drop)
     w=torch.cat([(x[:,3:]>-.9).float().expand(-1,3,-1,-1)*.8+.2,torch.ones_like(x[:,3:])],1)  # hidden colour matters less
     return (w*(v.float()-(e-x))**2).mean()
 best=ck.get('best',9e9) if ck else 9e9
@@ -51,7 +51,7 @@ def vloss():
 t0=time.time(); run=0.; net.train()
 while step<a.steps and time.time()-t0<a.minutes*60:
     s=random.choices(a.sizes,sw)[0]; b=batch(random.choices(by[s],W[s],k=max(8,a.batch//(s//16)**2) if s>16 else a.batch)); n=len(b[0])
-    t=torch.sigmoid(torch.randn(n,device=dev)+.2*(s//16-1)); l=loss(net,b,t,torch.rand(n,device=dev)<.12)
+    t=torch.sigmoid(torch.randn(n,device=dev)+.2*(s//16-1)); t=torch.where(torch.rand(n,device=dev)<a.start,.9+.1*torch.rand(n,device=dev),t); l=loss(net,b,t,torch.rand(n,device=dev)<.12)
     for g in opt.param_groups: g['lr']=a.lr*min(1,(step+1)/500)*(.1+.9*.5*(1+math.cos(math.pi*min(1,step/a.steps))))
     opt.zero_grad(); l.backward(); gn=torch.nn.utils.clip_grad_norm_(net.parameters(),1.)
     if torch.isfinite(gn): opt.step()
