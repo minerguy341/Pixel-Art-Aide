@@ -2,7 +2,7 @@
 
 Every texture in `images/` comes from one of these projects. Per-file sources are in `dataset.jsonl`.
 
-- **original synthetic art** by project: 891 textures, CC0-1.0, [project](synth.py)
+- **original synthetic art** by project: 1276 textures, CC0-1.0, [project](synth.py)
 - **Regions Unexplored** by Apollo, KirboSoftware, MianReplicate, UHQ-GAMES: 494 textures, MIT, [project](https://modrinth.com/mod/regions-unexplored), version 0.6.3-neoforge-21.1, [source](https://github.com/Apollounknowndev/RegionsUnexplored)
 - **Macaw's Doors** by sketchmacaw: 430 textures, MIT, [project](https://modrinth.com/mod/macaws-doors), version 1.1.5, [source](https://github.com/sketchmacaw/MacawsDoors)
 - **Spartan Weaponry** by ObliviousSpartan: 395 textures, Apache-2.0, [project](https://modrinth.com/mod/spartan-weaponry), version 1.20.1-3.2.1, [source](https://github.com/ObliviousSpartan/SpartanWeaponry)

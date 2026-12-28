@@ -4,11 +4,14 @@ from model import UNet,sample; from data import load,pad
 from post import finish,grid
 p=argparse.ArgumentParser(); A=p.add_argument
 A('--sizes',type=int,nargs='+',default=[16]);A('--steps',type=int,default=20000);A('--batch',type=int,default=128);A('--lr',type=float,default=2e-4);A('--ch',type=int,default=96);A('--blocks',type=int,default=2);A('--drop',type=float,default=.15);A('--generic',type=float,default=.3,help='share of prompts that leave out the texture name')
-A('--out',default='runs/v1');A('--init',help='start from another run (e.g. 16x16 -> 32x32)');A('--limit',type=int);A('--every',type=int,default=1000);A('--minutes',type=float,default=1e9);A('--no-val',action='store_true')
+A('--out',default='runs/v1');A('--init',help='start from another run (e.g. 16x16 -> 32x32)');A('--limit',type=int);A('--every',type=int,default=1000);A('--minutes',type=float,default=1e9);A('--no-val',action='store_true');A('--items',type=float,default=.4,help='share of training draws that are items, so adding blocks does not crowd them out (0 = leave as is)')
 a=p.parse_args(); dev='cuda' if torch.cuda.is_available() else 'cpu'; out=pathlib.Path(a.out); out.mkdir(parents=True,exist_ok=True); torch.manual_seed(0); random.seed(0)
 R,X,E=load(sizes=a.sizes,dev=dev,limit=a.limit)
 val=set() if a.no_val else {i for i,r in enumerate(R) if r.get('holdout') or r['group']%20==7 and not r.get('synthetic')}; tr=[i for i in range(len(R)) if i not in val]
-by={s:[i for i in tr if R[i]['size']==s] for s in a.sizes}; W={s:[R[i]['weight'] for i in v] for s,v in by.items()}; sw=[len(by[s])**.5 for s in a.sizes]
+by={s:[i for i in tr if R[i]['size']==s] for s in a.sizes}; W={s:[R[i]['weight']*R[i].get('fit',1) for i in v] for s,v in by.items()}; sw=[len(by[s])**.5 for s in a.sizes]
+for s,v in by.items():
+    I=[R[i]['kind']=='item' for i in v]; wi=sum(w for w,t in zip(W[s],I) if t); wb=sum(W[s])-wi
+    if a.items and wi and wb: W[s]=[w*(a.items/wi if t else (1-a.items)/wb) for w,t in zip(W[s],I)]
 net=UNet(a.ch,blocks=a.blocks,drop=a.drop).to(dev); step=0
 if (out/'last.pt').exists(): ck=torch.load(out/'last.pt',map_location=dev); net.load_state_dict(ck['net'])
 elif a.init: ck=None; net.load_state_dict(torch.load(a.init,map_location=dev)['ema'])
