@@ -1,0 +1,26 @@
+# Oak bark, drawn by hand. Deep furrows wander up the trunk; two of them meet at row 7 and part again.
+# Light comes from the left of each ridge. The ridge between columns 15 and 1 crosses the edge, so trunks merge.
+size: 16x16
+[palette]
+a = 35281C
+b = 4C3A28
+c = 685036
+d = 836646
+e = 9C7D58
+[grid]
+dcaedcaeddcadcae
+dcaeddaeddcadcae
+dcaddcaedcaedcae
+dcaddcbaecaedcad
+ddbaedcaecaddcad
+dcbaddcadaedcaed
+dcbabbcbaaedcaed
+ccbaeddcabddcadd
+bbcaedcaebadcadc
+edabddcaecadcadb
+edaeddcaedcadbae
+dcaedcabddcaecae
+dcaddcaebbcaecae
+caeddcaeedcaddca
+caedcbaeddcabdca
+caebdcaeddcaedca

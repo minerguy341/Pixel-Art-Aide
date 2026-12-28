@@ -1,0 +1,27 @@
+# Stripped pine, drawn by hand. Bold upright grain that swells around one knot.
+# Wood colours of wood_pine_core_1.
+size: 16x16
+[palette]
+p = F0D6A0
+l = E4C084
+m = D6A868
+r = C08A48
+h = 9A6632
+g = 7A4C26
+[grid]
+plrplprlpplrplpm
+plrplprlpplrpplr
+plrppprlpplrpplr
+plrpplrpplmrpplr
+llrpplrplmlmrplr
+lmrplrmlmmmlrplr
+pmlplrlmrrmlrplr
+prlplrlrhhrlrlpm
+prlplrlrghrlrlpp
+prpplrlmrrmlrlpl
+prpplrmlmmlmrppl
+prlpplrlllmrlppm
+pmrpplrppllrpplr
+plrppprlpplrpplr
+plrlpprlpplrpplm
+plrlppmlpplrlplp

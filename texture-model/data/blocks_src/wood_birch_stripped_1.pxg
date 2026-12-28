@@ -1,0 +1,26 @@
+# Stripped birch, drawn by hand. Pale and smooth, with soft strands that sway once from top to bottom.
+# Wood colours of wood_birch_core_1.
+size: 16x16
+[palette]
+p = EAD7B0
+l = DDC594
+m = CDB07C
+q = F3E5C6
+n = C0A068
+[grid]
+lpplmllpqplmnllm
+lpplmllpqplmnllm
+lpplmmlpqplmnllm
+mlpplmmlpqplnnll
+mlpplmmlpqplmnll
+mlppllmlppplmnll
+lmlppllmlppplmnl
+lmlpqplmlppplmml
+lmlpqplmllpplmml
+lmlpqplmmlppllml
+mlpqplmmlppllmll
+mlpqplmnlppllmll
+mlppplmnlpplmmll
+lppplmnlpplmmllm
+lppllmnlpqlmlllm
+lpplmlmlpqpmmllm

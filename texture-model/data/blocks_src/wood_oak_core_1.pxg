@@ -1,0 +1,32 @@
+# Oak cut end, drawn by hand. A round log: thick bark fills the corners.
+# The heart sits low and left, so the years are wider on the right.
+# A drying crack runs in from the right. The rim uses the colours of wood_oak_bark_1.
+size: 16x16
+[palette]
+A = 35281C
+B = 4C3A28
+C = 685036
+D = 836646
+p = DFC18D
+l = D0AE78
+m = BA945C
+r = A27C48
+h = 805E36
+k = 4E3722
+[grid]
+BACDCCABDCACDCAB
+ABDClppplpppBDBA
+CBAplrrrrrrlpCAD
+DClprllppllrplBC
+ClprllppppllrppD
+AprlplrrrlpplrpC
+BprplrlllrlpprpA
+DprprlmmllrpprlB
+ClrlrlhhmlrlpkkC
+CprlrlhmllrkkrpD
+AprplrlllrppprpA
+BplrplrrrlpprlpB
+DBplrllppllrlpAC
+CABplrrrrrrlpBDA
+ABCDppplppppCABC
+BACCDCABCDDCACBA

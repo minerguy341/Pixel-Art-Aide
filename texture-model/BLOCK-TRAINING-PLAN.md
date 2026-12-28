@@ -1,7 +1,7 @@
 # Plan: better stone, mineral and log blocks for the texture model
 
 Written 2026-12-28 against `Generation-Model-2` (3dde304), where the model lives.
-Nothing below has been started except the baseline check.
+Pilot started 2026-12-28 with Minecraft and open-licensed mods added as comparison sets.
 
 ## What is wrong today
 
@@ -33,6 +33,24 @@ bedding, layers, mineral grains and basalt columns from settings in `stones.json
 
 Faces are scored as sets: a log's core must have a rim that matches its own bark.
 
+## What it is compared against
+
+| Set | Source | Answers | May be trained on? |
+|---|---|---|---|
+| Real materials | ambientCG, Poly Haven scans (CC0) | does it have the right features? | no, too soft at 16x16 |
+| Minecraft 1.21.1 | the official client jar | how recognisable can 16x16 be? does ours fit beside it? | **never** |
+| TerraFirmaCraft (EUPL-1.2) | Modrinth | granite, marble and 10 trees with every face | no |
+| Terrestria, Blockus (LGPL-3.0) | Modrinth | more logs; marble | no |
+| Quark (CC BY-NC-SA 3.0, non-commercial) | Modrinth | marble, logs | no |
+
+- Biomes O' Plenty, Create, Chipped, Rechiseled and Twigs are popular but not openly licensed, so they are left out.
+  Regions Unexplored (MIT) is already training data, so it cannot serve as an outside comparison.
+- **Many mod logs are recoloured Minecraft logs.** 25 of 42 mod log cores match Minecraft's shading pattern (0.8 or
+  higher), as do 11 of 46 other mod log and marble textures. These are removed from scoring.
+- Minecraft has no marble. Its closest block, calcite, is shown for style only.
+- All of these files stay in the scratchpad. `too_close.py` rejects any new training texture that comes too close to
+  any of the 2,947 game and mod block textures.
+
 ## How it gets scored
 
 Real photos judge **structure and colour family**. They are not pixel targets: a scan shrunk to 16x16 turns to mush
@@ -41,12 +59,14 @@ Minecraft convention decides contrast and palette size.
 
 1. **Blind naming (main score).** A fresh judge sees an unlabelled texture and picks its material from a list.
    Score = percent correct per material.
-2. **Closer-to-the-photo.** Old model against new model beside a real photo, order shuffled, labels hidden.
+2. **Side by side.** Old model, new model and professional textures in shuffled pairs with labels hidden. Two questions:
+   which looks more like the real photo, and which fits better among existing game textures?
 3. **Measured traits.** Grain direction, ring strength, cluster size, colour.
 4. **Craft and copying.** `aide analyze` for seams and noise, plus the model's own nearest-training-texture check.
 5. **Your votes.** About 20 quick pairs. If the judges disagree with you often, their scores do not count.
 
-Every judging batch includes hidden controls: real photos, and textures with deliberately wrong labels.
+Every judging batch hides real photos, Minecraft and mod textures among the model's own. Their scores show how high a
+16x16 texture can realistically score, and whether the judges are paying attention.
 
 Pilot of (3) on 38 real scans, 7 materials, where guessing scores about 14%: 47% correct. It works for bark (36/45)
 and travertine (18/20). It fails for marble (3/30), sandstone (3/20) and slate (1/20). Log ends got 5/5, but those
@@ -88,7 +108,7 @@ They cannot do the training itself. That is one long calculation, and several at
 4 cores. Risk: judges and artists are the same kind of AI and may share blind spots, which is why photos, hidden
 controls and your votes are in the scoring.
 
-The pilot uses 5 subagents: 1 scout, 2 artists (stone, wood), 2 judges.
+The pilot uses 4 subagents: 2 artists (stone, wood) and 2 judges. The scouting was small enough to do directly.
 
 ## Rules that still apply
 

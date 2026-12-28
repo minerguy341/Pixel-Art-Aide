@@ -1,5 +1,5 @@
 """Dataset loading + frozen CLIP text embeddings (cached on disk so CLIP never takes training memory)."""
-import json,hashlib,numpy as np,torch
+import json,numpy as np,torch
 from PIL import Image
 CLIP='openai/clip-vit-large-patch14'
 class Text:
@@ -22,12 +22,17 @@ def load(root='data',sizes=(16,),dev='cpu',limit=None):
     for r in R:
         a=np.array(Image.open(f"{root}/{r['file']}").convert('RGBA')).astype(np.float32)/127.5-1; a[a[...,3]<-.9,:3]=0; X.append(torch.from_numpy(a).permute(2,0,1))
     for r in R: r['nc']=len(r['captions']); r['captions']=r['captions']+generic(r)
-    L=[c for r in R for c in r['captions']]; key=hashlib.md5(json.dumps(L).encode()).hexdigest()[:10]; f=f'{root}/text_{key}.pt'
-    try: E=torch.load(f)
-    except FileNotFoundError:
-        enc=Text(dev); E=[]
-        for i in range(0,len(L),64): h,m=enc(L[i:i+64]); E+=[a[b].half().cpu().clone() for a,b in zip(h,m)]
-        torch.save(E,f)
+    L=[c for r in R for c in r['captions']]; f=f'{root}/text_cache.pt'  # one entry per distinct caption, so new textures only cost their new captions
+    try: T=torch.load(f)
+    except FileNotFoundError: T={}
+    new=sorted(set(L)-set(T),key=len)
+    if new:
+        print('encoding',len(new),'new captions',flush=True); enc=Text(dev)
+        for i in range(0,len(new),64):
+            h,m=enc(new[i:i+64]); T.update((c,a[b].half().cpu().clone()) for c,a,b in zip(new[i:i+64],h,m))
+            if i//64%40==39: torch.save(T,f)
+        torch.save(T,f)
+    E=[T[c] for c in L]
     n=0
     for r in R: r['cap']=range(n,n+r['nc']); r['gen']=range(n+r['nc'],n+len(r['captions'])); n+=len(r['captions'])
     return R,X,E

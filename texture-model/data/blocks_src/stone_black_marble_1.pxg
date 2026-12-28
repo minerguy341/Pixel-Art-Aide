@@ -1,0 +1,26 @@
+# black marble: a white lightning vein runs down-left, hairlines split the black into shards. Placed by hand, seamless.
+size: 16x16
+[palette]
+k = 1D1D22   # body
+n = 15151A   # deep body
+l = 27282F   # lighter body
+f = 494C56   # hairline
+m = 8D919C   # vein
+w = E3E4E8   # vein core
+[grid]
+kkkkklkfkkllmkkn
+nkkkkkkflkklwkkn
+nnkkkkkkfklwfknn
+nnnkkkkkkmwfkknn
+nnnnkkklwfkkknnn
+knnnnkmwkmkkknnk
+kknnkwfkkfkkkkkk
+kklmwlkkkkfkkkll
+kmwfkmkkknfkkllk
+wfkkkfkknnnfkllw
+fkkkkkfknnnfkkwl
+kkllkkfknnnnkkmf
+klllkkkfknnnkmfk
+klllkkkfkknkkwkk
+kkllkkfkkkkkmkkk
+kkkkkkfkkkklmkkn

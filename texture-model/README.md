@@ -42,9 +42,13 @@ Thick fluids (lava, honey, slime, oil...) get the drips from Mojang's lava bucke
 - `data/CREDITS.md`, `data/licenses/`: credits. Ship these with anything you publish.
 - `data/rejected.json`: every rejected texture and the reason.
 - `model.py`, `data.py`, `train.py`, `post.py`: the model. `generate.py`, `app.py`, `bucket.py`: using it.
-- `fetch.py`, `extract.py`, `filter.py`, `caption.py`, `synth.py`, `synth2.py` (run in that order): how the data was built. `filter.py` needs similarity scores against Mojang's textures, which are deliberately not included.
+- `fetch.py`, `extract.py`, `filter.py`, `caption.py`, `synth.py`, `synth2.py`, `blocks.py` (run in that order): how the data was built. `filter.py` needs similarity scores against Mojang's textures, which are deliberately not included.
+
+- `blocks_stone.py`, `blocks_wood.py`, `data/blocks_src/*.pxg`: original granite, marble and log textures (bark, cut end, stripped). `blocks.py` adds them to the dataset and holds some out for validation.
+- `too_close.py`: checks a texture against game and mod art that you supply yourself. That art is never stored here.
+- `BLOCK-TRAINING-PLAN.md`: how natural blocks are being improved and scored.
 
 ## Limits
-- About 660 textures are original art drawn by code for this project (CC0), because few openly licensed mods include plain bricks, planks, ores or basic tools.
+- About 890 textures are original art drawn by code for this project (CC0), because few openly licensed mods include plain bricks, planks, ores or basic tools.
 - Lists of licenses come from what mod authors declare. The vanilla filter is a similarity cutoff, not a legal check.
 - Few 32x32 (187) and 64x64 (48) textures exist in the set, so expect those sizes to be weak.

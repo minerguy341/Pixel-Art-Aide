@@ -1,0 +1,29 @@
+# granite: salmon feldspar body, cream feldspar, gray quartz and brown mica crystals wedged together. Placed by hand, seamless.
+size: 16x16
+[palette]
+p = AE7560   # salmon feldspar
+q = A06A56   # salmon feldspar, darker crystal
+r = BA836D   # salmon feldspar, lighter crystal
+c = D9B09B   # cream feldspar
+C = E8CBBA   # cream feldspar, lit tip
+s = A8A19D   # quartz
+S = 8D8783   # quartz, shaded
+d = 5F453D   # brown mica
+D = 412F2C   # dark mica
+[grid]
+pprrqqpSsprrppqq
+pccrrqpssprrrpqq
+qCccrppqppprqqqd
+Dccqppddqqpccrpd
+qqqqprrDqrrcccpp
+qppSsrrrprrrcprr
+rrpssqrppqppqqrr
+srrpqqqpqqdppqrS
+ssrppCccqqDdprps
+SpqqpcccrrpprrqD
+ppqdDpcrrrSspprq
+pqqpdrpprsssqqqp
+Ccqrrrqpppsprdpp
+ccprrpqqDprrpDCc
+cppqppqqdrrrpccp
+pqqDdppppprqpprq

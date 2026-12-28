@@ -1,0 +1,28 @@
+# pink granite: large pink feldspar crystals, white, gray and black grains fill the corners between them. Placed by hand, seamless.
+size: 16x16
+[palette]
+p = D99C92   # pink feldspar
+P = E6B2A7   # pink feldspar, lit
+q = CA887E   # pink feldspar, shaded
+w = F5E3DA   # white feldspar
+s = ABA5A8   # quartz
+S = 8F8A8F   # quartz, shaded
+d = 453A3F   # black mica
+D = 6A5A5E   # worn mica
+[grid]
+PPppdsppPpqdppqq
+PppqDswpppqSsppq
+ppqqwwwqpqqsPPpd
+pqqswwqdqqdPPppD
+qdsSPqqDswwPppqq
+DdpPPpqpswwppqqs
+sPPPppqPppqqqdsS
+SPpppqdPPppqDdww
+qppqqsDPppqqpPww
+dqqwsSpppqqsPPpq
+dDwwwsqqpqdSPppq
+ppwwqqPpDdDpppqq
+PPpqqdPPpssppqqs
+PpppDdPppqswwqdS
+pppqsqppqqPwwPDp
+qpqdSqqqDPPppPpp

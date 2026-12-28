@@ -1,0 +1,26 @@
+# white marble: one gray vein wanders down-right and wraps, a paler strand forks up from it. Placed by hand, seamless.
+size: 16x16
+[palette]
+a = EDEDEF   # calm body
+b = E2E3E7   # soft gray cloud hugging the vein
+c = F7F7F8   # bright body
+g = CBCED5   # faint vein
+m = A6ABB6   # vein
+d = 7E8491   # vein core
+[grid]
+aabmaacccaagbaaa
+aabdaaacccagbaaa
+aaagdaaccagbaaaa
+aaaabdaamgbaaaac
+caaabmbmbaaaaacc
+ccaaabdbaaaaaacc
+cccaaabddgaaaaac
+ccaaaaabbmbaaaaa
+caaaaaaabbmmbaaa
+aaaaaaaabgbbdmba
+aaaccaaaagbaabdb
+mbaccaaagbaaaabd
+bdbaacaagaaaaaab
+bmbaaaaccaaabgaa
+abmbaaacccaagbaa
+aagbaaacccabgbaa

@@ -1,0 +1,27 @@
+# Pine bark, drawn by hand. Tall scaly plates, with deep upright cracks and thin sideways ones.
+# A few flakes have come off and show the orange layer underneath.
+size: 16x16
+[palette]
+a = 40302A
+b = 634A3D
+c = 856450
+d = A07E63
+e = B8977A
+f = C78F60
+[grid]
+ddcaddcbaeddcaed
+ddcaddcbaefdcaed
+ddcaedcbaefdcaee
+dccaeddcadfcbadd
+dcbaeddcadccbadd
+ccbaaedfdabbaaed
+bbaabedfdcaedcab
+eddcaddfdcaedcae
+dddcaeddcbaedcae
+dfdcaeddccaddcad
+dfdcadcbbaecbadd
+ddcbaccbaeecaadd
+ddcbabbaeddcbadc
+dccaeedcaeddcacc
+ccbaeddcaeddcabb
+bbaaeddcaeddcaee

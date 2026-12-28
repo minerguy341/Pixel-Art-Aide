@@ -7,7 +7,7 @@ A('--sizes',type=int,nargs='+',default=[16]);A('--steps',type=int,default=20000)
 A('--out',default='runs/v1');A('--init',help='start from another run (e.g. 16x16 -> 32x32)');A('--limit',type=int);A('--every',type=int,default=1000);A('--minutes',type=float,default=1e9);A('--no-val',action='store_true')
 a=p.parse_args(); dev='cuda' if torch.cuda.is_available() else 'cpu'; out=pathlib.Path(a.out); out.mkdir(parents=True,exist_ok=True); torch.manual_seed(0); random.seed(0)
 R,X,E=load(sizes=a.sizes,dev=dev,limit=a.limit)
-val=set() if a.no_val else {i for i,r in enumerate(R) if r['group']%20==7 and not r.get('synthetic')}; tr=[i for i in range(len(R)) if i not in val]
+val=set() if a.no_val else {i for i,r in enumerate(R) if r.get('holdout') or r['group']%20==7 and not r.get('synthetic')}; tr=[i for i in range(len(R)) if i not in val]
 by={s:[i for i in tr if R[i]['size']==s] for s in a.sizes}; W={s:[R[i]['weight'] for i in v] for s,v in by.items()}; sw=[len(by[s])**.5 for s in a.sizes]
 net=UNet(a.ch,blocks=a.blocks,drop=a.drop).to(dev); step=0
 if (out/'last.pt').exists(): ck=torch.load(out/'last.pt',map_location=dev); net.load_state_dict(ck['net'])

@@ -1,0 +1,27 @@
+# white granite: white feldspar with gray quartz and small black mica flakes. Placed by hand, seamless.
+size: 16x16
+[palette]
+w = E4E4E1   # white feldspar
+W = F2F2EF   # white feldspar, lit
+v = D6D6D4   # white feldspar, shaded
+s = B5B8BC   # quartz
+S = 9A9EA4   # quartz, shaded
+d = 34363C   # black mica
+D = 5D6169   # worn mica
+[grid]
+WWwvvsswWWwdwvvw
+WwwvDswwWwvDdvww
+wwvvddwvvwvvwwWW
+svvWWwwvsSvwwWWw
+SswWwwdvssWWwwwv
+vwwwvDdvvwWWwvvs
+wWWvvwwWwwwvvdsS
+WWwvsSwwwvvwDdwv
+dwvvssvvdDwwwwWw
+DdvwwwWvvdwvsvWW
+vvwWWwWwvvvsSvww
+wssWwwwvDwWWswvD
+vSswvvdvwWWwwvvd
+wwwvvwDwwwvvDwWw
+WwdwWWwvssvwddww
+WvDDWwwvSswwwvvw

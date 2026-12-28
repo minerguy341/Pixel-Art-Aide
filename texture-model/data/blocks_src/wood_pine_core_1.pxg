@@ -1,0 +1,31 @@
+# Pine cut end, drawn by hand. A round log: bark fills the corners. Bold orange rings, heart high and left,
+# one faint thin year on the wide side, and a drying crack to the upper right. Rim colours from wood_pine_bark_1.
+size: 16x16
+[palette]
+A = 40302A
+B = 634A3D
+C = 856450
+D = A07E63
+p = F0D6A0
+l = E4C084
+m = D6A868
+r = C08A48
+h = 9A6632
+k = 6A4426
+[grid]
+BACDBACCABDCABCB
+ACBBlppppplpBCAB
+CBApplpppppkpABD
+DBpplrrrrrkplpBC
+ApplrlpplkrppmpA
+BlprpprrpplrpmlB
+CpprlrhhrplrpmpC
+DplrprhmrlprlmpD
+CpprlprrppprpmpA
+ApprpplpplprpmlB
+BplprppppprppmpC
+ClppprrrrrlpmppD
+DBpmplppplpmlpBA
+BCApmmmmmmmplABC
+ABCBpplpppppBACB
+CABDCBAACDBACBAB

@@ -1,0 +1,26 @@
+# green marble: pale strands meet in forks and cut the dark green into angular pieces. Placed by hand, seamless.
+size: 16x16
+[palette]
+e = 1F4235   # deep green body
+g = 2A5243   # body
+h = 37634F   # lighter body
+f = 5F8E76   # faint vein
+m = 98C0A6   # vein
+w = DCEEDD   # vein core
+[grid]
+gggefgghhmfgggee
+ggeeefghgwggggef
+geeeegghgmggggef
+geeeeeggwfggggfe
+geeeeeggwgggeefg
+gggeeeemgwmgefgg
+hggggegfeegmgmgg
+hhgggemgeeegwmgh
+hhgggefgeeeeggmf
+fmggfmgggeeeeggg
+ggwmggmghgeeeegg
+gemgggfghhgeeeeg
+eegfgggmghhgeeee
+eeefggggmhhgggee
+geegfgggfhhgggee
+gggefgghgmhhggee
