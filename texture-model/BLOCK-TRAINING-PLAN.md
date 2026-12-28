@@ -165,3 +165,7 @@ Test: 24 tries of the prompt "stone"; a pass is gray (channel spread under 25) a
 - **Not fixed:** the bare word "stone" still drifts too pale in 7 of 24. "Gray stone" passes 24/24, so the picture is
   learned and only the word is still wrong. Lower guidance does not help (10-12 of 24).
 - **Lesson for the scoring:** every round must also test everyday blocks that were not redrawn.
+
+**Next, started 2026-12-28 15:01 UTC:** retrain from the original `preview/varied.pt`, which never learned the mistake, with the
+corrected labels (6,000 steps). Stripped logs were also captioned "smooth oak wood" and pulled "oak planks" towards
+vertical boards, so that wording is gone. "Iron block" has no training texture of its own, so it will stay weak.

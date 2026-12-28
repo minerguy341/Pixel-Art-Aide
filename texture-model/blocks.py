@@ -9,7 +9,7 @@ HELD={'willow','pink marble','gray granite'}  # whole materials never trained on
 # weights: marble counts extra because its thin pale veins were the one thing the first run did not learn,
 # plain stone because it is the commonest block of all and only has 8 textures against 340 of other rock
 SRC='blocks.py'; OUT=pathlib.Path('data/images/synthetic3')
-WOOD={'bark':'{m} bark, side of a {m} tree trunk','core':'{m} log core, cut end with growth rings','stripped':'{m} log with the bark removed, smooth {m} wood','stripped core':'cut end of a stripped {m} log, growth rings'}
+WOOD={'bark':'{m} bark, side of a {m} tree trunk','core':'{m} log core, cut end with growth rings','stripped':'{m} log with the bark removed, bare trunk with straight grain','stripped core':'cut end of a stripped {m} log, growth rings'}
 # data.py also trains on "material + category", so each face needs its own category: with plain 'log' for all four, cut ends were taught as "oak log"
 # for the same reason natural rock is 'rock', not 'stone', or the word "stone" comes to mean marble and amethyst too
 CAT={'bark':'log','core':'log end','stripped':'stripped log','stripped core':'stripped log end'}
