@@ -142,3 +142,26 @@ checkpoint, step 2,000).
   which flatters its naming score. The new textures lean on more contrast than Minecraft does, which makes naming easier.
 - Nothing was copied: no output passed the 0.90 near-copy line against training art. Three oak tops tripped the game-art
   check only because a pale circle on a dark square resembles a sea lantern; on rings alone the best match was 0.40.
+
+## Round 2: more minerals, and the word "stone" broke (2026-12-28)
+
+Not scored by blind judges yet. The gate set before judging was that "stone" must do at least as well as it did
+originally, and it does not.
+
+Test: 24 tries of the prompt "stone"; a pass is gray (channel spread under 25) and mid brightness (70-175).
+
+| Model | Passes |
+|---|---|
+| Original (`preview/varied.pt`) | 19/24 |
+| Pilot (granite, marble, logs) | 9/24 |
+| Full run, all minerals | 6/24 |
+| Labels fixed, 2,500 steps | 7/24 |
+| Plain stone weighted up, 1,500 more steps | 13/24 |
+
+- **The pilot already had this fault.** Its results above did not test "stone", so they missed it.
+- **Cause:** `data.py` also trains on "material + category". `blocks.py` used the category "stone" for all new rock, and
+  "log" for all four log faces, so "stone" was taught as marble and amethyst, and "oak log" as cut ends.
+- **Fixed since:** each face has its own category and rock is "rock". "Oak log" gives bark again in 8 of 8 tries.
+- **Not fixed:** the bare word "stone" still drifts too pale in 7 of 24. "Gray stone" passes 24/24, so the picture is
+  learned and only the word is still wrong. Lower guidance does not help (10-12 of 24).
+- **Lesson for the scoring:** every round must also test everyday blocks that were not redrawn.
