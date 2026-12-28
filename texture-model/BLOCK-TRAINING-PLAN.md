@@ -169,3 +169,35 @@ Test: 24 tries of the prompt "stone"; a pass is gray (channel spread under 25) a
 **Next, started 2026-12-28 15:01 UTC:** retrain from the original `preview/varied.pt`, which never learned the mistake, with the
 corrected labels (6,000 steps). Stripped logs were also captioned "smooth oak wood" and pulled "oak planks" towards
 vertical boards, so that wording is gone. "Iron block" has no training texture of its own, so it will stay weak.
+
+*Stopped at step 1,100: the training art itself was too harsh for Minecraft, see round 3. "Iron block" now has training textures.*
+
+## Round 3: everything should look like Minecraft (2026-12-28)
+
+**Goal:** textures fit Minecraft's style even when the block or item is not from Minecraft. Blind judges had already pointed
+at this: they preferred professional game textures for style fit in 18 of 20 pairs, while preferring ours for realism.
+
+Medians per texture for blocks, lightness on a 0-100 scale:
+
+| | Minecraft | Our art before | Model output before | Our art now |
+|---|---|---|---|---|
+| Contrast between neighbours | 6 | 9 | 10 | 6 |
+| Light-dark spread | 8 | 12 | 13 | 8 |
+| Bright end | 63 | 76 | 77 | 62 |
+| Colours | 9 | 7 | always 14 | not re-measured |
+
+- **Training art:** `mcstyle.py` calms our own art to Minecraft's numbers for that kind of block, and draws the harshest mod
+  textures less often. It stores overall numbers only, no Minecraft pixels.
+- **Finishing:** `post.py` now uses only as many colours as needed (up to 12) and leaves about as many stray pixels as
+  Minecraft does. On old model output: colours 14 to 10, stray pixels 34% to 16% (Minecraft 21%). The contrast has to come from training.
+- **New subjects:** storage blocks and ores for metals and gems Minecraft does not have, and 335 item icons (books, maps,
+  potions, food, plants, magic things).
+- **Still thin:** ingots, gears, plates, jewellery and armour. An artist started on them but was stopped by a safety check, and
+  nothing from it is used.
+
+**Order**
+1. Run `mc1` (9,000 steps, started 15:23 UTC): calibrated art and new blocks, without the new item icons.
+2. "Stone" check at step 1,500; stop if clearly wrong.
+3. Second run continuing from `mc1`, with the item icons.
+4. Same scoring as before, plus things Minecraft does not have. 16 of the new item names are kept out of training for this;
+   "cheese wheel" and "slice of blueberry pie" also exist in mods, so those two only test recall.

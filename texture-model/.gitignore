@@ -3,6 +3,7 @@ data/images/*
 !data/images/synthetic/
 !data/images/synthetic2/
 !data/images/synthetic3/
+!data/images/synthetic4/
 data/text_*.pt
 runs/
 outputs/
