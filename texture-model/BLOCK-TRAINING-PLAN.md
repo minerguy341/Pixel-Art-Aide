@@ -400,8 +400,38 @@ so the averages say nothing about how good a round is. Each picture had one judg
   a difference in one (coral stone, round 5 better: 3 against 5) and scored the other four the same. No pair came out reversed.
 - **Edges:** the owner's note on the round 4 coral stone is measurable. Its top row has a contrast of 7 against 20 in the rows inside, so it
   shows as a stripe when tiled. The round 5 one has 16 there.
-- **Limits:** 20 textures, one rater, one judge score each. Three items with high scores is very few.
+- **Limits:** 20 textures, one rater, one judge score each. Three items with high scores is very few; test 2 has more.
 
 **How to use the judges from now on:** to throw out failures (1 or 2) and as a guide for blocks. Do not count an item as good on their word
 alone; the owner decides those. Treat round averages closer than about half a point as a tie. Next time, show the judges some textures with the
 owner's scores first, and ask about plain edges, rough handles, missing details and drawings that are too plain.
+
+### Blind test 2: items only, 29 December 2026
+
+20 items the owner had not rated before, one per name, 16 from round 4 and 4 from round 5. Twelve had a judge score of 4 or 5.
+
+| | Same score | Within 1 point | Judges' average | Owner's average |
+|---|---|---|---|---|
+| This test, 20 items | 6 (4.4 by chance) | 15 (11 by chance) | 3.55 | 2.95 |
+| Items in both tests, 29 | 8 (5 by chance) | 20 (14 by chance) | 3.31 | 2.48 |
+
+| The judge gave (items, both tests) | The owner gave |
+|---|---|
+| 1 or 2 | 1 every time, 9 of 9 |
+| 3 | 1, 1, 1, 4, 5 |
+| 4 | 2, 2, 3, 3, 4, 4, 4, 4, 4, 5 |
+| 5 | 2, 2, 3, 4, 5 |
+
+- **Low scores are reliable.** Counting blocks too, 10 of the 11 textures a judge gave 1 or 2 got a 1 from the owner.
+- **High scores for items are right about half the time:** 8 of 15 got 4 or 5 from the owner. That is better than the 0 of 3 in test 1 suggested, and
+  still not enough to pass an item on the judges' word.
+- **Tools and weapons are the weak spot.** Of five that the judges rated 4 or 5 (two swords, pickaxe, staff, hammer), the owner accepted only the
+  hammer. For other items it was 7 of 10. This split was made after seeing the scores, so it is a lead and not a proof.
+- **The handles are why.** The owner's notes on the pickaxe and both swords all name the handle. Compared side by side, Minecraft's wooden handle is made only
+  of dark, strong browns, with no separate outline. Our practice swords and pickaxes have a pale tan handle inside a near-black outline: on the
+  practice steel pickaxe it is a third brighter and less than half as colourful. Minecraft also makes a sword's guard and end knob from the
+  blade's material; ours are gold or tan. The model copied what we gave it. The hammer, which got a 4, has the thin dark brown handle.
+- **Subjects come across.** Without seeing names, the owner named the shrimp, crystal, pear, spool, map, jam and cheese.
+- **Limits:** 20 items, one rater, one judge score each, picked to have many high judge scores.
+
+**Next:** redraw the handles, guards and end knobs of our practice tools in Minecraft's way, then train and test tools again with the owner.

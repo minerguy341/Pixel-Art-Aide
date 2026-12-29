@@ -7,3 +7,6 @@ Blind test 1 had only three items that the judges scored high. This one has more
 can be trusted. Names the owner had already rated were left out. Each picture was scored by one judge.
 
 `key.b64` is the answer key, encoded only so that nobody reads it by accident before the scores are in. To read it: `base64 -d key.b64`.
+
+Scored on 29 December 2026. `scores.jsonl` has the owner's score, the judge's score and the notes. The findings are in
+`../../BLOCK-TRAINING-PLAN.md`, under "Blind test 2".
