@@ -4,6 +4,9 @@ data/images/*
 !data/images/synthetic2/
 !data/images/synthetic3/
 !data/images/synthetic4/
+!data/images/synthetic5/
 data/text_*.pt
+feedback/text_*.pt
+.window/
 runs/
 outputs/

@@ -10,4 +10,4 @@ o=['# Training texture credits','','Every texture in `images/` comes from one of
 for k,n in c.most_common():
     r=next(x for x in R if x['mod']==k); m=M.get(k,{}); o.append(f"- **{k}** by {', '.join(r['authors']) or holder(m)}: {n} textures, {r['license']}, [project]({r['source']})"+(f", version {m['version']}, [source]({m['source']})" if m.get('source') else ''))
 o+=['','No license text was found in the mod file or repository for these (the license is only declared on the project page), so check them before publishing: '+', '.join(miss)] if miss else []
-open('data/CREDITS.md','w').write('\n'.join(o)+'\n'); print(len(c),'sources')
+open('data/CREDITS.md','w',encoding='utf-8').write('\n'.join(o)+'\n'); print(len(c),'sources')

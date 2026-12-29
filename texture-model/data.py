@@ -1,5 +1,5 @@
 """Dataset loading + frozen CLIP text embeddings (cached on disk so CLIP never takes training memory)."""
-import json,numpy as np,torch
+import json,numpy as np,torch,materials
 from PIL import Image
 CLIP='openai/clip-vit-large-patch14'
 class Text:
@@ -18,13 +18,13 @@ def generic(r):
 def held(r):
     """never practised on: test pictures, and one mod group in twenty that measures the error on unseen art"""
     return bool(r.get('holdout') or r['group']%20==7 and not r.get('synthetic'))
-def load(root='data',sizes=(16,),dev='cpu',limit=None):
-    R=[r for r in map(json.loads,open(f'{root}/dataset.jsonl')) if r['size'] in sizes]
+def load(root='data',sizes=(16,),dev='cpu',limit=None,rows=None):
+    R=rows if rows is not None else [r for r in map(json.loads,open(f'{root}/dataset.jsonl')) if r['size'] in sizes]
     if limit: R=[r for i,r in enumerate(R) if i%max(1,len(R)//limit)==0][:limit]
     X=[]
     for r in R:
         a=np.array(Image.open(f"{root}/{r['file']}").convert('RGBA')).astype(np.float32)/127.5-1; a[a[...,3]<-.9,:3]=0; X.append(torch.from_numpy(a).permute(2,0,1))
-    for r in R: r['nc']=len(r['captions']); r['captions']=r['captions']+generic(r)
+    for r in R: d=materials.describe(r); c=r['captions']+d[:len(d)//2]; r['nc']=len(c); r['captions']=c+generic(r)+d[len(d)//2:]  # with the name first, then without it
     L=[c for r in R for c in r['captions']]; f=f'{root}/text_cache.pt'  # one entry per distinct caption, so new textures only cost their new captions
     try: T=torch.load(f)
     except FileNotFoundError: T={}

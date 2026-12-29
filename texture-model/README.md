@@ -33,20 +33,39 @@ python generate.py "mossy obsidian bricks" --type block --count 8
 python generate.py "cracked obsidian" --type block --pack my_pack --replace block/stone
 ```
 
+## Open it as a window (Windows)
+Run `..\.venv\Scripts\pythonw.exe window.py`, or make a shortcut to that with this folder as "Start in". It uses Edge (or Chrome) for the window, starts with your newest trained model, and quits when you close it. If it fails to start, see `.window/log.txt`.
+
+## Score results and steer the model
+Every result on the web page has 1-5 scores for shape and colour, a "What it shows" box and a notes box. They save as you go, into `feedback/`.
+- "What it shows": details the picture has that you did not ask for, e.g. prompt `lighter`, shows `lid closed`. In training this becomes part of the description, so the model can learn to do it on request.
+- Notes: your own remarks. Kept, but not used in training.
+- Textures scored 4 or 5 for both shape and colour can be trained on (not near-copies, or buckets, potions and other Mojang items). Lower scores are only kept as a record.
+
+Once you have a few dozen good ones:
+```
+python train.py --sizes 16 --init runs/v1/best.pt --feedback feedback --out runs/v1-tuned --steps 2000 --lr 5e-5
+```
+Use a new `--out` name each time: with an old one, training resumes that run instead.
+
 ## Training textures
 The mod textures are not in this repository. `python restore.py` downloads them from the original mods (exact versions, checked by hash) into `data/images/`, which git ignores. Only this project's own CC0 art is committed. You do not need this step to use the preview model.
 
-## Buckets
-"bucket of X" (or "X bucket") uses Mojang's own bucket, and the model only makes the fluid. The bucket is read from your installed Minecraft (Java 1.13 or newer) each time and is not included here or trained on. If it is not found, set `MINECRAFT_JAR` to a file like `.minecraft/versions/1.20.1/1.20.1.jar`.
+## Choose the colours
+In the window, set Colours to "Only my colours" (nothing else is used) or "Mine + generated" (yours, plus more from the model up to the limit). "Pick from screen" takes a colour from anywhere on the screen. On the command line: `--colors ff8800 331100 --only-colors`. For Mojang's items this only applies to the fluid.
+
+## Buckets, potions and tipped arrows
+"bucket of X" (or "X bucket") uses Mojang's own bucket, and the model only makes the fluid. The same goes for potions ("blue potion", "splash potion of healing", "lingering poison potion"), "bottle of X", and tipped arrows ("arrow of poison"). Known effects get the game's usual colour unless you name one. The item is read from your installed Minecraft (Java 1.13 or newer) each time and is not included here or trained on. If it is not found, set `MINECRAFT_JAR` to a file like `.minecraft/versions/1.20.1/1.20.1.jar`.
 Thick fluids (lava, honey, slime, oil...) get the drips from Mojang's lava bucket; others get the water bucket's shape. The finished images contain Mojang's pixels, so check Mojang's usage rules before publishing them.
 
 ## Files
 - `data/dataset.jsonl`: one line per texture: name, purpose, materials, recipe, visible parts and why they are there, colours, captions, author, license.
 - `data/CREDITS.md`, `data/licenses/`: credits. Ship these with anything you publish.
 - `data/rejected.json`: every rejected texture and the reason.
-- `model.py`, `data.py`, `train.py`, `post.py`: the model. `generate.py`, `app.py`, `bucket.py`: using it.
-- `fetch.py`, `extract.py`, `filter.py`, `caption.py`, `synth.py`, `synth2.py`, `blocks.py`, `items.py`, `mcstyle.py` (run in that order): how the data was built. `filter.py` needs similarity scores against Mojang's textures, which are deliberately not included.
-
+- `materials.py`: what each material is and how it looks; adds that to the descriptions during training.
+- `model.py`, `data.py`, `train.py`, `post.py`: the model. `generate.py`, `app.py`, `page.html`, `window.py`, `bucket.py`: using it. `feedback.py`: your scores.
+- `fetch.py`, `extract.py`, `filter.py`, `caption.py`, `synth.py`, `synth2.py`, `synth3.py`, `blocks.py`, `items.py`, `mcstyle.py` (run in that order): how the data was built. `filter.py` needs similarity scores against Mojang's textures, which are deliberately not included.
+- `synth3.py`: glass, leather, cloth, metal and crystal blocks in many colours, so the model can tell a material by its pattern.
 - `mcstyle.py`: calms our own art to the contrast Minecraft uses for that kind of block or item, and makes harsher mod textures train less often. It only holds overall numbers, no Minecraft pixels.
 - `items_misc.py`, `items.py`: 335 hand-placed item icons (books, maps, potions, food, plants, magic things) and the step that adds them. 16 are kept out of training as tests.
 - `blocks_basic.py`: everyday blocks (dirt, sand, bricks, cobblestone, leaves, grass, planks, wool, bookshelf, furnace...).
@@ -57,6 +76,6 @@ Thick fluids (lava, honey, slime, oil...) get the drips from Mojang's lava bucke
 - `BLOCK-TRAINING-PLAN.md`: how natural blocks are being improved and scored.
 
 ## Limits
-- About 890 textures are original art drawn by code for this project (CC0), because few openly licensed mods include plain bricks, planks, ores or basic tools.
+- About 1,950 textures are original art drawn by code for this project (CC0), because few openly licensed mods include plain bricks, planks, ores or basic tools.
 - Lists of licenses come from what mod authors declare. The vanilla filter is a similarity cutoff, not a legal check.
 - Few 32x32 (187) and 64x64 (48) textures exist in the set, so expect those sizes to be weak.

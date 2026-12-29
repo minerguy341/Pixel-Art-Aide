@@ -5,13 +5,22 @@ from post import finish,grid
 p=argparse.ArgumentParser(); A=p.add_argument
 A('--sizes',type=int,nargs='+',default=[16]);A('--steps',type=int,default=20000);A('--batch',type=int,default=128);A('--lr',type=float,default=2e-4);A('--ch',type=int,default=96);A('--blocks',type=int,default=2);A('--drop',type=float,default=.15);A('--generic',type=float,default=.3,help='share of prompts that leave out the texture name')
 A('--out',default='runs/v1');A('--init',help='start from another run (e.g. 16x16 -> 32x32)');A('--limit',type=int);A('--every',type=int,default=1000);A('--minutes',type=float,default=1e9);A('--start',type=float,default=.1,help='share of practice spent on the first drawing steps, which set the overall colour');A('--fast-cpu',action='store_true',help='bfloat16 on processors that support it (AMX or AVX512-BF16)');A('--no-val',action='store_true');A('--items',type=float,default=.4,help='share of training draws that are items, so adding blocks does not crowd them out (0 = leave as is)')
+A('--feedback',help='folder of your scored textures (feedback); those scored 4-5 join the training set');A('--feedback-share',type=float,default=.1,help='largest share of each batch taken from them')
 a=p.parse_args(); dev='cuda' if torch.cuda.is_available() else 'cpu'; out=pathlib.Path(a.out); out.mkdir(parents=True,exist_ok=True); torch.manual_seed(0); random.seed(0)
 R,X,E=load(sizes=a.sizes,dev=dev,limit=a.limit)
+if a.feedback:
+    import feedback; Q=feedback.rows(a.feedback,a.sizes)
+    if not Q: raise SystemExit('no usable textures scored 4 or 5 at these sizes yet')
+    Q,X2,E2=load(a.feedback,a.sizes,dev,rows=Q)
+    for r in Q: r['cap']=range(r['cap'].start+len(E),r['cap'].stop+len(E)); r['gen']=range(r['gen'].start+len(E),r['gen'].stop+len(E))
+    print(f'{len(Q)} scored textures added',flush=True); R+=Q; X+=X2; E+=E2
 val=set() if a.no_val else {i for i,r in enumerate(R) if held(r)}; tr=[i for i in range(len(R)) if i not in val]
 by={s:[i for i in tr if R[i]['size']==s] for s in a.sizes}; W={s:[R[i]['weight']*R[i].get('fit',1) for i in v] for s,v in by.items()}; sw=[len(by[s])**.5 for s in a.sizes]
 for s,v in by.items():
-    I=[R[i]['kind']=='item' for i in v]; wi=sum(w for w,t in zip(W[s],I) if t); wb=sum(W[s])-wi
-    if a.items and wi and wb: W[s]=[w*(a.items/wi if t else (1-a.items)/wb) for w,t in zip(W[s],I)]
+    F=[r.get('feedback',False) for r in map(R.__getitem__,v)]; I=[R[i]['kind']=='item' for i in v]; wi=sum(w for w,t,f in zip(W[s],I,F) if t and not f); wb=sum(w for w,f in zip(W[s],F) if not f)-wi
+    if a.items and wi and wb: W[s]=[w if f else w*(a.items/wi if t else (1-a.items)/wb) for w,t,f in zip(W[s],I,F)]
+    q=[w for w,f in zip(W[s],F) if f]; w=[w for w,f in zip(W[s],F) if not f]
+    if q: k=min(a.feedback_share/(1-a.feedback_share)*sum(w)/sum(q),10*sum(w)/len(w)/max(q)); W[s]=[x*k if f else x for x,f in zip(W[s],F)]  # aim for the chosen share, but never show one texture more than 10x as often as an average one, or it gets memorised
 net=UNet(a.ch,blocks=a.blocks,drop=a.drop).to(dev); step=0
 if (out/'last.pt').exists(): ck=torch.load(out/'last.pt',map_location=dev); net.load_state_dict(ck['net'])
 elif a.init: ck=None; net.load_state_dict(torch.load(a.init,map_location=dev)['ema'])
