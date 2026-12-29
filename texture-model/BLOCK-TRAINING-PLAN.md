@@ -339,7 +339,8 @@ a copy). Of the 199 held-back mod textures, 27 are copies, 35 siblings and 2 rec
 
 ### Round 5: the project owner's own rating (human), 29 December 2026
 
-Seven of the 20 new item names were rated acceptable. The other 13 were not mentioned, which is not the same as rejected. No blocks were rated.
+Seven of the 20 new item names were rated acceptable and two were rejected, with reasons. The other 11 were not mentioned, which is not the
+same as rejected. No blocks were rated.
 Each judge scored one try per name, a different one for each judge, and saw two more tries for "recognisable".
 
 | Name | Owner | Judges, 1-5 | Judges: recognisable? |
@@ -351,14 +352,20 @@ Each judge scored one try per name, a different one for each judge, and saw two 
 | Paper lantern | acceptable | 4, 4 | yes, yes |
 | Glass of orange juice | acceptable | 4, 4 | yes, yes |
 | Slice of watermelon cake | acceptable | 4, 4 | yes, yes |
-| *Bag of flour* | not mentioned | 5, 5 | yes, yes |
-| *Magic scroll with a red seal* | not mentioned | 4, 4 | yes, yes |
+| **Bag of flour** | **rejected: too simple** | 5, 5 | yes, yes |
+| **Magic scroll with a red seal** | **rejected: not sealed as prompted** | 4, 4 | yes, yes |
 | The other 11 | not mentioned | average 2.4, none above 3 | no, except one judge for red mushroom soup |
 
-- **Agree:** all seven got 4 or 5 from both judges, average 4.4.
-- **Disagree:** the pickle jar. Both judges liked the drawing but said it does not show pickles. They are stricter about the subject.
-- **Not known:** bag of flour and magic scroll. If they are not acceptable, the judges are too generous there.
-- **What it means:** 4 or 5 from both judges is a fair sign that an item is good enough. It does not yet show that low scores are right, that
-  scores for blocks are right, or that small gaps such as 3.35 against 3.41 mean anything.
-- **Limits:** seven names, and not blind. The results page showed the names, and its caption already said that mushroom, cherries, candle and
+- **Agree:** all seven accepted names got 4 or 5 from both judges, average 4.4.
+- **Disagree:** three names. The judges were too generous twice: they gave the bag of flour top marks and passed the scroll although it has no
+  seal. They were stricter once: the pickle jar, which they said does not show pickles.
+- **What it means:** of the nine names both judges rated 4 or 5, the owner accepted seven. So a high score is a fair first filter and not
+  proof. The judges miss two things: details the prompt asks for, and drawings that are too plain. Low scores, blocks and small gaps such as
+  3.35 against 3.41 are still unchecked.
+- **Why these two failed.** The scroll follows the practised "royal scroll with red rods". Wax seals were only ever practised on letters, and the
+  model did not carry one over. Flour was never practised, so it drew our plain seed bag, nearly all in one colour: its colour spread is 5,
+  against 15 to 26 for the seven accepted items.
+- **Next judging round:** ask two more questions for every picture. Which details named in the prompt are missing? Is it too plain for a
+  finished Minecraft texture?
+- **Limits:** nine names, and not blind. The results page showed the names, and its caption already said that mushroom, cherries, candle and
   jar work. The "your votes" check in the measuring section (about 20 quick pairs) is still to do.
