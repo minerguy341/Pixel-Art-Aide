@@ -434,4 +434,12 @@ owner's scores first, and ask about plain edges, rough handles, missing details 
 - **Subjects come across.** Without seeing names, the owner named the shrimp, crystal, pear, spool, map, jam and cheese.
 - **Limits:** 20 items, one rater, one judge score each, picked to have many high judge scores.
 
-**Next:** redraw the handles, guards and end knobs of our practice tools in Minecraft's way, then train and test tools again with the owner.
+**Handles redrawn, 29 December 2026** (practice art only; no training yet, so the model still draws the old ones)
+
+- All 59 practice swords, pickaxes, axes and shovels in `synth2.py`: a handle three pixels wide in dark, strong browns with no separate outline. The
+  guard and end knob of a sword are now made of the blade's material. The axe handle is a straight diagonal; it used to bend.
+- There was a second cause: `mcstyle.py` pulls all colours of a picture towards their average, which washed the brown out. Handles are now painted after it.
+- One staff called "wooden" was pale tan and is brown now. The other staffs and wands, and the tools from mods, already had fitting handles.
+- Checked against 2,500 Minecraft and mod items: no tool is too close (highest 0.76, limit 0.80). Five of the old swords were over the limit.
+
+**Next:** train on these, then test tools again with the owner.

@@ -271,7 +271,7 @@ add('staff','casting magic','wood','the long shaft holds the magic stone away fr
 .2541
 .241
 .11
-''',[('wooden staff with a blue orb','blue','wood sapphire'),('wooden staff with a red orb','red','darkwood ruby'),('wooden staff with a green orb','green','palewood emerald')]),
+''',[('wooden staff with a blue orb','blue','wood sapphire'),('wooden staff with a red orb','red','darkwood ruby'),('wooden staff with a green orb','green','wood emerald')]),
 ('long shaft curled at the top around a floating gem','''
 .........2222
 .......22554431
