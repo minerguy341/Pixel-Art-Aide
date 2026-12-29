@@ -228,7 +228,7 @@ GEMS={k:MAT[k] for k in('ruby','sapphire','emerald','amethyst','jade','quartz','
 METAL={k:MAT[k] for k in('copper','iron','gold','stone','obsidian','bone','emerald','amethyst','sapphire','jade')}|{'steel':(140,148,162),'bronze':(186,132,62),'silver':(214,222,232),'cobalt':(44,90,190),'diamond':(110,224,220)}
 SOUP={'tomato':(206,56,36),'pumpkin':(230,140,40),'pea':(112,160,60),'beetroot':(156,34,66),'potato':(226,204,140),'onion':(200,150,90),'fish':(224,196,176),'carrot':(236,134,44)}
 FISH={'salmon':(204,92,76),'trout':(130,150,120),'tuna':(70,100,150),'golden':(240,184,50),'piranha':(150,50,60),'cave':(150,130,190),'cod':(178,152,116)}
-TOOLS=('pickaxe','sword','axe','shovel')
+TOOLS=('pickaxe','sword','axe','shovel'); WTOOL=.9   # 59 pictures only: at the .3 of the other rows here each would be practised a few dozen times
 # wooden handles, darkest to lightest. Minecraft's way: strong dark browns, three pixels wide, shaded by the wood itself with no other outline
 HANDLE=[((44,31,15),(77,55,25),(108,79,36),(141,105,48)),((38,26,14),(68,45,22),(98,66,31),(128,88,42)),((47,35,19),(82,62,31),(114,88,42),(146,115,56))]
 def tool(t,c,r,name):
@@ -253,7 +253,7 @@ def main():
         if a.shape[2]==3: a=np.dstack([a,np.full((N,N),255,np.uint8)])
         fn=name.replace(', ','_').replace(' ','_')+f'_{var}.png'; k='seamless block' if tile else kind
         C=[name,f'minecraft {k} texture, {name}',f'{name}, {cat}, {pur}']+cap+([f'{name}, shown with {part}'+(f', because {why}' if why else '')] if part else [])
-        new.append((dict(file='images/synthetic2/'+fn,size=16,kind=kind,tile=tile,group=g0+gid.setdefault(key,len(gid)),weight=.3,name=name,category=cat,purpose=pur,materials=mats,recipe=None,parts=[dict(part=part,in_recipe=None,why=why)] if part else [],colors=[],lore=[],captions=C,mod='original synthetic art',authors=['project'],license='CC0-1.0',source='synth2.py',original_path='',vanilla_similarity=None,synthetic=True,**({'styled':True} if cat in TOOLS else {})),a))
+        new.append((dict(file='images/synthetic2/'+fn,size=16,kind=kind,tile=tile,group=g0+gid.setdefault(key,len(gid)),weight=WTOOL if cat in TOOLS else .3,name=name,category=cat,purpose=pur,materials=mats,recipe=None,parts=[dict(part=part,in_recipe=None,why=why)] if part else [],colors=[],lore=[],captions=C,mod='original synthetic art',authors=['project'],license='CC0-1.0',source='synth2.py',original_path='',vanilla_similarity=None,synthetic=True,**({'styled':True} if cat in TOOLS else {})),a))
     R=lambda s:np.random.default_rng(zlib.crc32(s.encode()))
     pat=[p for p in F]
     for m,c in MAT.items():
@@ -302,6 +302,6 @@ def redraw():
     """only the tools, in place: every other row and picture stays as it is"""
     L=[json.loads(l) for l in open('data/dataset.jsonl')]; n=0
     for r in L:
-        if r.get('source')=='synth2.py' and r['category'] in TOOLS: a=tool(r['category'],METAL[r['materials'][0]],np.random.default_rng(zlib.crc32(r['name'].encode())),r['name']); Image.fromarray(a).save('data/'+r['file']); r['styled']=True; r['fit']=fit(a,'item',r['name']); n+=1
+        if r.get('source')=='synth2.py' and r['category'] in TOOLS: a=tool(r['category'],METAL[r['materials'][0]],np.random.default_rng(zlib.crc32(r['name'].encode())),r['name']); Image.fromarray(a).save('data/'+r['file']); r['styled']=True; r['weight']=WTOOL; r['fit']=fit(a,'item',r['name']); n+=1
     open('data/dataset.jsonl','w').write(''.join(json.dumps(r)+'\n' for r in L)); print('redrew',n,'tools')
 if __name__=='__main__': redraw() if '--tools' in sys.argv else main()

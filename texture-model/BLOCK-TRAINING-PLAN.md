@@ -442,4 +442,12 @@ owner's scores first, and ask about plain edges, rough handles, missing details 
 - One staff called "wooden" was pale tan and is brown now. The other staffs and wands, and the tools from mods, already had fitting handles.
 - Checked against 2,500 Minecraft and mod items: no tool is too close (highest 0.76, limit 0.80). Five of the old swords were over the limit.
 
-**Next:** train on these, then test tools again with the owner.
+## Round 6: new tool handles (29 December 2026)
+
+Run `mc5`: 4,500 steps from the end of `mc4`, same settings. Only the practice tools changed, so a difference in the test can be put down to
+them. They count three times as much as before (weight 0.9, was 0.3): otherwise each new tool would be practised about 24 times, against
+about 180 times for each old one in the earlier rounds. The owner's scored textures (`--feedback`) are not used in this run, for the same reason.
+
+**Test, fixed before the run is seen:** the same tool prompts and seeds for round 5 and round 6. Measure handle brightness and
+colourfulness against Minecraft's, check that "stone" and the everyday blocks have not become worse, and run the copy check. Then a blind
+test with the owner, tools and weapons only.
