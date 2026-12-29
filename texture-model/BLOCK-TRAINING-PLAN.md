@@ -336,3 +336,29 @@ word of the two names, so it can be wrong for unusual names.
 
 The made-on-purpose copies give the same results as before: 299 of 300 in place, 300 moved, 264 recoloured noticed (253 as a new colour, 11 as
 a copy). Of the 199 held-back mod textures, 27 are copies, 35 siblings and 2 recolours of another thing.
+
+### Round 5: the project owner's own rating (human), 29 December 2026
+
+Seven of the 20 new item names were rated acceptable. The other 13 were not mentioned, which is not the same as rejected. No blocks were rated.
+Each judge scored one try per name, a different one for each judge, and saw two more tries for "recognisable".
+
+| Name | Owner | Judges, 1-5 | Judges: recognisable? |
+|---|---|---|---|
+| Purple mushroom | acceptable | 5, 5 | yes, yes |
+| Blue candle | acceptable | 5, 5 | yes, yes |
+| Bunch of cherries | acceptable | 4, 5 | yes, yes |
+| **Jar of pickles** | acceptable | 5, 4 | **no, no** |
+| Paper lantern | acceptable | 4, 4 | yes, yes |
+| Glass of orange juice | acceptable | 4, 4 | yes, yes |
+| Slice of watermelon cake | acceptable | 4, 4 | yes, yes |
+| *Bag of flour* | not mentioned | 5, 5 | yes, yes |
+| *Magic scroll with a red seal* | not mentioned | 4, 4 | yes, yes |
+| The other 11 | not mentioned | average 2.4, none above 3 | no, except one judge for red mushroom soup |
+
+- **Agree:** all seven got 4 or 5 from both judges, average 4.4.
+- **Disagree:** the pickle jar. Both judges liked the drawing but said it does not show pickles. They are stricter about the subject.
+- **Not known:** bag of flour and magic scroll. If they are not acceptable, the judges are too generous there.
+- **What it means:** 4 or 5 from both judges is a fair sign that an item is good enough. It does not yet show that low scores are right, that
+  scores for blocks are right, or that small gaps such as 3.35 against 3.41 mean anything.
+- **Limits:** seven names, and not blind. The results page showed the names, and its caption already said that mushroom, cherries, candle and
+  jar work. The "your votes" check in the measuring section (about 20 quick pairs) is still to do.
