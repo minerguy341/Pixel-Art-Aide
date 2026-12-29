@@ -20,8 +20,8 @@ class H(BaseHTTPRequestHandler):
             with LOCK: L=G(str(q['prompt'])[:400],size,'block' if q['type']=='block' else 'item',max(1,min(32,int(q['count']))),int(q['seed']),float(q['cfg']),30,max(2,min(64,int(q['palette']))) if q.get('palette') else 'auto')
             o=[]
             for im in L:
-                r=G.closest(im,q['type']=='block'); t=dict(png=url(im),item='bucket' in im.info)
-                if r: w=words(r); p=Image.fromarray(r['picture'].astype('uint8')); t.update(copy=bool(r['verdict']),title=w[0],words=w[1][0].upper()+w[1][1:],near=f"{r['row']['name']} ({r['row']['mod']})",pics=[url(im),url(p),url(marked(im,r))])
+                r=G.closest(im,q['type']=='block',q['prompt']); t=dict(png=url(im),item='bucket' in im.info)
+                if r: w=words(r); p=Image.fromarray(r['picture'].astype('uint8')); t.update(copy=r['verdict'] in('copy','recolour'),title=w[0],words=w[1][0].upper()+w[1][1:],near=f"{r['row']['name']} ({r['row']['mod']})",pics=[url(im),url(p),url(marked(im,r))])
                 else: t.update(copy=False,title='Not from training',near="Mojang's bucket + generated fluid, from your game file")
                 o.append(t)
             s.send(200,'application/json',json.dumps(o).encode())

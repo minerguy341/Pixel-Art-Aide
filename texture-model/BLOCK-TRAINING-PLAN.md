@@ -320,3 +320,19 @@ On 199 held-back mod textures it flags 64 (old: 68). The pairs looked at were al
 
 Counted again with it, on the 40 names of round 5 (160 tries): original 16, round 4 47, round 5 48 copies or recolours. The
 earlier 17 for round 5 was too low. 47 of the 48 are from our own art.
+
+**Colour families are not copies.** One shape in many colours is normal: Minecraft does it for glass, wool and carpets. So the check now has
+three answers for the same drawing: *copy* (same colours), *same shape in a new colour* (same kind of thing, no warning) and *same drawing as
+another thing, recoloured* (warning). "New colour" means the average colour moved by at least 9 on the CIE Lab scale, or by 20 in the part that
+changed. Minecraft's own closest siblings measured (gray and black terracotta) are 9.5 apart. In 12 Minecraft families it tells 820 of 822
+pairs apart; the two it does not are nearly the same colour (white and light gray dye, spruce and jungle boat). "Same kind" compares the main
+word of the two names, so it can be wrong for unusual names.
+
+| 160 tries on the 40 names | Copies | Same shape, new colour | Neither |
+|---|---|---|---|
+| Original | 9 | 7 | 144 |
+| Round 4 | 25 | 22 | 113 |
+| Round 5 | 26 | 22 | 112 |
+
+The made-on-purpose copies give the same results as before: 299 of 300 in place, 300 moved, 264 recoloured noticed (253 as a new colour, 11 as
+a copy). Of the 199 held-back mod textures, 27 are copies, 35 siblings and 2 recolours of another thing.
