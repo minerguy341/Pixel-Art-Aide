@@ -451,3 +451,28 @@ about 180 times for each old one in the earlier rounds. The owner's scored textu
 **Test, fixed before the run is seen:** the same tool prompts and seeds for round 5 and round 6. Measure handle brightness and
 colourfulness against Minecraft's, check that "stone" and the everyday blocks have not become worse, and run the copy check. Then a blind
 test with the owner, tools and weapons only.
+
+### Round 6 results (29 December 2026)
+
+24 tool prompts, 4 tries each, same seeds. Handle = the lower left corner of pickaxes, axes and shovels, all measured by the same rule.
+
+| Handle | Round 5 | Round 6 | Minecraft |
+|---|---|---|---|
+| Brightness, practised names | 83 | 62 | 58 |
+| Brightness, new materials | 81 | 66 | 58 |
+| Colourfulness, practised names | .63 | .69 | .72 |
+| Colourfulness, new materials | .53 | .61 | .72 |
+| Brown pixels, new materials | 51% | 90% | 100% |
+
+- **Pickaxes, axes and shovels: fixed.** The dark outline round the handle is gone and the handle is brown, also for materials that were never practised.
+- **Swords: partly.** Guard and pommel now match the blade, but the grip is still not reliably brown (38% brown pixels, round 5: 30%). A ruby
+  sword is red all over, even when the prompt asks for a dark wooden handle.
+- **Everyday blocks: no change seen.** "stone" and "gray stone" pass 24 of 24 in both rounds, and 24 everyday and modded blocks look the same.
+- **Copies:** 0 of 96 too close to the 2,500 Minecraft and mod items (round 5: 1). Compared with the practice pictures each round learned
+  from, 35 of 96 repeat one of our own tool drawings (round 5: 37). All are ours, from `synth2.py`. A tin shovel is nearly the silver one.
+- **Ingots: worse.** Silver, iron, tin, steel, copper and mithril ingots now come out as a plate with a hole. In round 5 most were
+  lumps of metal, and only gold ingots did this every time. It was already there after 1,500 of the 4,500 steps.
+  Likely cause: the practice set has only one plain ingot (netherite scrap), but 31 gold casting moulds from Tinkers' Construct, one named "ingot gold cast",
+  and many named after the part they make ("hammer head", "pick head", "tool handle") with no word about a mould. Next round: leave them out.
+
+Until the ingots are fixed, round 5 stays the model in the app.
