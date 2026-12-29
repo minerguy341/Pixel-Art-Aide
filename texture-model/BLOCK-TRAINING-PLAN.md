@@ -360,7 +360,7 @@ Each judge scored one try per name, a different one for each judge, and saw two 
 - **Disagree:** three names. The judges were too generous twice: they gave the bag of flour top marks and passed the scroll although it has no
   seal. They were stricter once: the pickle jar, which they said does not show pickles.
 - **What it means:** of the nine names both judges rated 4 or 5, the owner accepted seven. So a high score is a fair first filter and not
-  proof. The judges miss two things: details the prompt asks for, and drawings that are too plain. Low scores, blocks and small gaps such as
+  proof. (Blind test 1 below does not support this for items.) The judges miss two things: details the prompt asks for, and drawings that are too plain. Low scores, blocks and small gaps such as
   3.35 against 3.41 are still unchecked.
 - **Why these two failed.** The scroll follows the practised "royal scroll with red rods". Wax seals were only ever practised on letters, and the
   model did not carry one over. Flour was never practised, so it drew our plain seed bag, nearly all in one colour: its colour spread is 5,
@@ -368,6 +368,40 @@ Each judge scored one try per name, a different one for each judge, and saw two 
 - **Next judging round:** ask two more questions for every picture. Which details named in the prompt are missing? Is it too plain for a
   finished Minecraft texture?
 - **Limits:** nine names, and not blind. The results page showed the names, and its caption already said that mushroom, cherries, candle and
-  jar work. The "your votes" check in the measuring section (about 20 quick pairs) is still to do.
+  jar work. The blind test that followed is below.
 
 **Added to the app's preview files:** `preview/round5.pt` (`mc4`, 3,000 steps, half precision, 12 MB), at the owner's request.
+
+### Blind test 1: the owner against the AI judges, 29 December 2026
+
+20 textures from rounds 4 and 5, names and scores hidden, same question as the judges had. They were picked to cover the judges' whole range,
+so the averages say nothing about how good a round is. Each picture had one judge's score.
+
+| | Same score | Within 1 point | Judges' average | Owner's average |
+|---|---|---|---|---|
+| All 20 | 7 (3.5 by chance) | 14 (10 by chance) | 3.15 | 2.55 |
+| 11 blocks | 5 | 9 | 3.45 | 3.45 |
+| 9 items | 2 | 5 | 2.78 | 1.44 |
+
+| The judge gave | The owner gave |
+|---|---|
+| 1 | 1, 1 |
+| 2 | 1, 1, 1, 1, 4 |
+| 3 | 1, 1, 3, 3, 4 |
+| 4 | 2, 3, 4, 5 |
+| 5 | 2, 3, 5, 5 |
+
+- **Low scores hold up:** 6 of the 7 textures a judge gave 1 or 2 got a 1 from the owner. The exception is iron ore (judge 2, owner 4).
+- **High scores hold for blocks, not for items.** Of 5 blocks with 4 or 5, the owner gave 4 or 5 to four. Of 3 items with 4 or 5, none: red
+  tulip 5 against 2, mithril pickaxe 5 against 3 ("handle too rough"), blue spell book 4 against 2. The judges put items in about the right
+  order, but score them more than a point too high.
+- **A 3 means nothing much:** the owner's scores for those ran from 1 to 4.
+- **Gaps of one point between rounds do not hold up.** Five names were shown from both rounds, one point apart for the same judge. The owner saw
+  a difference in one (coral stone, round 5 better: 3 against 5) and scored the other four the same. No pair came out reversed.
+- **Edges:** the owner's note on the round 4 coral stone is measurable. Its top row has a contrast of 7 against 20 in the rows inside, so it
+  shows as a stripe when tiled. The round 5 one has 16 there.
+- **Limits:** 20 textures, one rater, one judge score each. Three items with high scores is very few.
+
+**How to use the judges from now on:** to throw out failures (1 or 2) and as a guide for blocks. Do not count an item as good on their word
+alone; the owner decides those. Treat round averages closer than about half a point as a tie. Next time, show the judges some textures with the
+owner's scores first, and ask about plain edges, rough handles, missing details and drawings that are too plain.

@@ -1,0 +1,20 @@
+{"number": 1, "name": "coral stone", "kind": "block", "round": 4, "owner": 3, "judge": 3, "judge_id": "N2", "note": "Edges too plain, leaves a clear grid of the edges when put side by side."}
+{"number": 2, "name": "golden key", "kind": "item", "round": 4, "owner": 1, "judge": 1, "judge_id": "M1", "note": ""}
+{"number": 3, "name": "moonstone ore", "kind": "block", "round": 4, "owner": 4, "judge": 4, "judge_id": "N2", "note": ""}
+{"number": 4, "name": "teal planks", "kind": "block", "round": 5, "owner": 3, "judge": 3, "judge_id": "N1", "note": ""}
+{"number": 5, "name": "dragon egg", "kind": "item", "round": 4, "owner": 1, "judge": 2, "judge_id": "M1", "note": ""}
+{"number": 6, "name": "walnut in its shell", "kind": "item", "round": 4, "owner": 1, "judge": 2, "judge_id": "N1", "note": ""}
+{"number": 7, "name": "red tulip", "kind": "item", "round": 4, "owner": 2, "judge": 5, "judge_id": "M1", "note": ""}
+{"number": 8, "name": "volcanic rock", "kind": "block", "round": 4, "owner": 1, "judge": 2, "judge_id": "N1", "note": ""}
+{"number": 9, "name": "iron ore", "kind": "block", "round": 4, "owner": 4, "judge": 2, "judge_id": "M2", "note": ""}
+{"number": 10, "name": "mithril pickaxe", "kind": "item", "round": 4, "owner": 3, "judge": 5, "judge_id": "M1", "note": "Handle too rough"}
+{"number": 11, "name": "chocolate bar", "kind": "item", "round": 5, "owner": 1, "judge": 2, "judge_id": "N2", "note": ""}
+{"number": 12, "name": "bricks", "kind": "block", "round": 4, "owner": 5, "judge": 5, "judge_id": "M2", "note": ""}
+{"number": 13, "name": "walnut in its shell", "kind": "item", "round": 5, "owner": 1, "judge": 3, "judge_id": "N1", "note": ""}
+{"number": 14, "name": "peacock feather", "kind": "item", "round": 4, "owner": 1, "judge": 1, "judge_id": "N1", "note": ""}
+{"number": 15, "name": "coral stone", "kind": "block", "round": 5, "owner": 5, "judge": 4, "judge_id": "N2", "note": ""}
+{"number": 16, "name": "volcanic rock", "kind": "block", "round": 5, "owner": 1, "judge": 3, "judge_id": "N1", "note": ""}
+{"number": 17, "name": "moonstone ore", "kind": "block", "round": 5, "owner": 4, "judge": 3, "judge_id": "N2", "note": ""}
+{"number": 18, "name": "turquoise bricks", "kind": "block", "round": 5, "owner": 5, "judge": 5, "judge_id": "N2", "note": ""}
+{"number": 19, "name": "blue spell book with a red gem", "kind": "item", "round": 4, "owner": 2, "judge": 4, "judge_id": "M2", "note": ""}
+{"number": 20, "name": "teal planks", "kind": "block", "round": 4, "owner": 3, "judge": 4, "judge_id": "N1", "note": ""}

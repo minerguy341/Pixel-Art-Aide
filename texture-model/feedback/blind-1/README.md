@@ -8,3 +8,6 @@ before the scores are in. To read it: `base64 -d key.b64`.
 
 - Each picture was scored by one judge, because the two judges were shown different tries.
 - Names the owner had already rated were left out.
+
+Scored on 29 December 2026. `scores.jsonl` has the owner's score, the judge's score and the notes. The findings are in
+`../../BLOCK-TRAINING-PLAN.md`, under "Blind test 1".
