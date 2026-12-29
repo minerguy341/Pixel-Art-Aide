@@ -5,8 +5,19 @@ from post import finish,grid
 p=argparse.ArgumentParser(); A=p.add_argument
 A('--sizes',type=int,nargs='+',default=[16]);A('--steps',type=int,default=20000);A('--batch',type=int,default=128);A('--lr',type=float,default=2e-4);A('--ch',type=int,default=96);A('--blocks',type=int,default=2);A('--drop',type=float,default=.15);A('--generic',type=float,default=.3,help='share of prompts that leave out the texture name')
 A('--out',default='runs/v1');A('--init',help='start from another run (e.g. 16x16 -> 32x32)');A('--limit',type=int);A('--every',type=int,default=1000);A('--minutes',type=float,default=1e9);A('--no-val',action='store_true')
+A('--feedback',help='folder of your scored textures (feedback); those scored 4-5 join the training set');A('--feedback-share',type=float,default=.1,help='largest share of each batch taken from them')
 a=p.parse_args(); dev='cuda' if torch.cuda.is_available() else 'cpu'; out=pathlib.Path(a.out); out.mkdir(parents=True,exist_ok=True); torch.manual_seed(0); random.seed(0)
 R,X,E=load(sizes=a.sizes,dev=dev,limit=a.limit)
+if a.feedback:
+    import feedback; Q=feedback.rows(a.feedback,a.sizes)
+    if not Q: raise SystemExit('no usable textures scored 4 or 5 at these sizes yet')
+    Q,X2,E2=load(a.feedback,a.sizes,dev,rows=Q)
+    for r in Q: r['cap']=range(r['cap'].start+len(E),r['cap'].stop+len(E)); r['gen']=range(r['gen'].start+len(E),r['gen'].stop+len(E))
+    for s in a.sizes:  # aim for the chosen share, but never show one texture more than 10x as often as an average one, or it gets memorised
+        q=[r for r in Q if r['size']==s]; w=[r['weight'] for r in R if r['size']==s]
+        if q: k=min(a.feedback_share/(1-a.feedback_share)*sum(w)/sum(r['weight'] for r in q),10*sum(w)/len(w)/max(r['weight'] for r in q))
+        for r in q: r['weight']*=k
+    print(f'{len(Q)} scored textures added',flush=True); R+=Q; X+=X2; E+=E2
 val=set() if a.no_val else {i for i,r in enumerate(R) if r['group']%20==7 and not r.get('synthetic')}; tr=[i for i in range(len(R)) if i not in val]
 by={s:[i for i in tr if R[i]['size']==s] for s in a.sizes}; W={s:[R[i]['weight'] for i in v] for s,v in by.items()}; sw=[len(by[s])**.5 for s in a.sizes]
 net=UNet(a.ch,blocks=a.blocks,drop=a.drop).to(dev); step=0

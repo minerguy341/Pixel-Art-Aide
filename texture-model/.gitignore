@@ -2,6 +2,9 @@
 data/images/*
 !data/images/synthetic/
 !data/images/synthetic2/
+!data/images/synthetic3/
 data/text_*.pt
+feedback/text_*.pt
+.window/
 runs/
 outputs/

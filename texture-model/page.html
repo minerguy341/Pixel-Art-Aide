@@ -1,0 +1,85 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Texture Generator</title><link rel=icon href=/icon.png>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#23262b;--card:#2f333a;--line:#4a505a;--dim:#b9bec6;--go:#4f8a3c}
+body{font:15px system-ui;margin:0;background:var(--bg);color:#eee}
+header{position:sticky;top:0;z-index:1;background:var(--bg);border-bottom:1px solid var(--line);padding:14px 20px}
+main{padding:16px 20px}
+input,select,button,textarea{font:inherit;padding:9px 11px;border-radius:7px;border:1px solid var(--line);background:var(--card);color:#eee}
+button{cursor:pointer}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:2px solid #9fd08a;outline-offset:1px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#prompt{flex:1 1 320px;font-size:17px}
+#go{background:var(--go);border-color:var(--go);font-weight:600;padding:10px 20px}
+.kind{display:flex}.kind label{cursor:pointer}.kind input{position:absolute;opacity:0}
+.kind span{display:block;padding:9px 16px;border:1px solid var(--line);background:var(--card)}
+.kind label:first-child span{border-radius:7px 0 0 7px}.kind label:last-child span{border-radius:0 7px 7px 0;border-left:0}
+.kind input:checked+span{background:#4a6a90}.kind input:focus-visible+span{outline:2px solid #9fd08a}
+details{margin-top:10px;color:var(--dim)}summary{cursor:pointer;width:max-content}
+details .row{margin-top:10px;align-items:end}details label{display:grid;gap:4px;font-size:13px}details input{width:110px}
+#pal{margin-top:10px}#pal[data-mode=auto] .mine{display:none}.mine{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#sw{display:flex;gap:4px;flex-wrap:wrap}#sw button{width:30px;height:30px;padding:0;border:2px solid #777}#hex{width:190px}#pal select,#pal button,#pal input{font-size:14px;padding:7px 10px}#pal input[type=color]{width:38px;height:36px;padding:3px}
+#status{margin:12px 0 0;min-height:1.4em}.bad{color:#ffb86b}
+#ideas button{padding:5px 11px;border-radius:14px;font-size:13px}
+#out{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.c{background:var(--card);border-radius:9px;padding:10px;font-size:13px}
+.t{width:100%;aspect-ratio:1;border-radius:4px;image-rendering:pixelated;background-color:#5a5a6e;background-repeat:no-repeat;background-size:100%}
+.t.b{background-repeat:repeat;background-size:33.334%}
+.c a{color:#9fd08a}.near{margin:6px 0;color:var(--dim)}.near.warn{color:#ffb86b}
+.r{display:flex;gap:4px;margin:6px 0}.r b{width:48px;font-weight:400;color:var(--dim);align-self:center}.r button{flex:1;padding:6px 0;background:#444a54}.r button[aria-pressed=true]{background:var(--go)}
+.c input,.c textarea{width:100%;font-size:13px;padding:7px;margin-top:5px;background:var(--bg)}.c textarea{resize:vertical}.st{min-height:1.4em;color:var(--dim)}
+</style>
+<header><form id=form>
+<div class=row><input id=prompt title="Say what it is, plus materials, colours and condition. Buckets, potions, bottles and tipped arrows use Mojang's own item, and only the liquid is generated." aria-label="Describe the texture" placeholder="Describe a texture, e.g. mossy obsidian bricks" maxlength=400 autofocus autocomplete=off>
+<div class=kind role=radiogroup aria-label="Kind of texture"><label title="A single object on a see-through background, like a sword or a potion."><input type=radio name=type value=item checked><span>Item</span></label><label title="A full square that repeats without visible seams, shown here as 3x3 copies."><input type=radio name=type value=block><span>Block</span></label></div>
+<button id=go disabled title="Make a new set. You get different results each time unless you fill in a seed.">Make textures</button></div>
+<div id=pal class=row data-mode=auto><label title="Who chooses the colours. &quot;Only my colours&quot; uses nothing else. &quot;Mine + generated&quot; includes yours and lets the model add more, up to the limit under More options.">Colours <select id=mode><option value=auto>Model picks</option><option value=only>Only my colours</option><option value=add>Mine + generated</option></select></label>
+<div class=mine><div id=sw></div><button type=button id=drop title="Click this, then click any colour anywhere on your screen, even outside this window. Press Esc to cancel.">Pick from screen</button><input type=color id=wheel value="#4f8a3c" title="Choose a colour from a colour wheel." aria-label="Colour wheel"><input id=hex placeholder="#ff8800 #331100" autocomplete=off title="Type or paste one or more colour codes, then press Enter." aria-label="Colour codes"><button type=button id=copy title="Copy your colour codes, so you can paste them back in later.">Copy</button><button type=button id=clear title="Remove all your colours.">Clear</button></div></div>
+<details><summary>More options</summary><div class=row>
+<label title="Which trained model to use. &quot;More variety&quot; copies its training textures less. &quot;Cleaner&quot; looks sharper but repeats itself more.">Model<select id=model></select></label><label title="Width and height in pixels. Sizes this model was not trained on are switched off.">Size<select id=size></select></label>
+<label title="How many textures to make at once, from 1 to 32. More takes longer.">How many<input id=count type=number value=8 min=1 max=32></label>
+<label title="An upper limit, not a fixed amount. Each texture is reduced to this many colours or fewer. Lower looks simpler and flatter.">Colours, at most<input id=palette type=number value=14 min=2 max=64></label>
+<label title="How strictly to follow your prompt. Low is looser and more varied. High is more literal, but can look harsh. 3 is a good start.">Follow prompt (1-12)<input id=cfg type=number value=3 min=1 max=12 step=.5></label>
+<label title="Leave empty for new results each time. Enter a number to get the same set again with the same prompt, model and options.">Seed<input id=seed type=number min=0 max=2000000000 placeholder="random"></label></div></details>
+</form><p id=status role=status>Starting…</p></header>
+<main><div id=ideas class=row></div><p id=tally></p><div id=out></div></main>
+<script>
+const $=i=>document.getElementById(i),el=(t,p)=>Object.assign(document.createElement(t),p);
+let mine=[],models=[],busy=false,ready=false;
+const say=(t,bad)=>{$('status').textContent=t;$('status').className=bad?'bad':''};
+const lock=()=>{$('go').disabled=$('model').disabled=busy||!ready};
+const tally=c=>$('tally').textContent=c.scored?`${c.scored} scored so far, ${c.good} ready to train on (shape and colour both 4 or 5, not a near-copy or one of Mojang's items)`:'Score shape and colour from 1 to 5 to help steer the model. Textures with 4 or 5 for both can be used for training.';
+const post=async(u,b)=>{let r;try{r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)})}catch{throw Error('The generator has stopped. Close this window and open it again.')}if(!r.ok)throw Error(await r.text());return r.json()};
+function sizes(){const m=models.find(m=>m.file==$('model').value),keep=$('size').value;$('size').replaceChildren(...[16,32,64].map(s=>{const ok=!m||m.sizes.includes(s);return el('option',{value:s,textContent:`${s}x${s}`+(ok?'':' (not trained yet)'),disabled:!ok})}));if(m&&m.sizes.includes(+keep))$('size').value=keep}
+function swatches(){$('sw').replaceChildren(...mine.map(c=>{const b=el('button',{type:'button',title:c+': click to remove',ariaLabel:'Remove '+c,onclick(){mine=mine.filter(x=>x!=c);swatches()}});b.style.background=c;return b}))}
+function add(t){const L=(t.match(/#?\b[0-9a-f]{6}\b/gi)||[]).map(c=>'#'+c.replace('#','').toLowerCase());if(L.length){mine=[...new Set([...mine,...L])].slice(0,64);swatches()}return L.length}
+$('mode').onchange=()=>$('pal').dataset.mode=$('mode').value;
+$('drop').onclick=async()=>{try{add((await new EyeDropper().open()).sRGBHex)}catch(e){if(e.name!='AbortError')say('Could not open the screen picker: '+e.message,1)}};
+if(!window.EyeDropper)$('drop').hidden=true;
+$('wheel').onchange=()=>add($('wheel').value);
+$('hex').onkeydown=e=>{if(e.key!='Enter')return;e.preventDefault();if(add($('hex').value))$('hex').value='';else say('Colour codes look like #ff8800.',1)};
+$('copy').onclick=async()=>{await navigator.clipboard.writeText(mine.join(' '));say('Colour codes copied.')};$('clear').onclick=()=>{mine=[];swatches()};
+async function start(){for(;;){let s;try{s=await(await fetch('/status')).json()}catch{say('The generator has stopped. Close this window and open it again.',1);return}
+if(!models.length){models=s.models;$('model').replaceChildren(...models.map(m=>el('option',{value:m.file,textContent:m.label})));tally(s.counts)}
+if(s.model&&$('model').value!=s.model)$('model').value=s.model;sizes();
+if(s.error){say(s.error,1);ready=true;lock();return}
+if(s.ready){ready=true;lock();say('Ready. Describe something and press Enter.');return}
+say('Loading the model, about 10 to 20 seconds…');await new Promise(r=>setTimeout(r,500))}}
+$('model').onchange=async()=>{busy=true;lock();sizes();say('Switching model…');try{const s=await post('/model',{file:$('model').value});s.error?say(s.error,1):say('Ready.')}catch(e){say(e.message,1)}busy=false;lock()};
+$('form').onsubmit=async e=>{e.preventDefault();if(busy||!ready)return;const p=$('prompt').value.trim();if(!p){say('Type what you want first.',1);$('prompt').focus();return}
+if($('hex').value.trim()&&add($('hex').value))$('hex').value='';
+const mode=$('mode').value;if(mode!='auto'&&mine.length<(mode=='only'?2:1)){say(mode=='only'?'Add at least 2 colours first.':'Add a colour first.',1);return}
+const q={prompt:p,type:document.querySelector('[name=type]:checked').value,size:$('size').value,colors:mode=='auto'?[]:mine,only:mode=='only',count:$('count').value||8,palette:$('palette').value||14,cfg:$('cfg').value||3,seed:$('seed').value===''?Math.floor(Math.random()*1e9):+$('seed').value};
+busy=true;lock();say('Making textures…');try{const L=await post('/gen',q);$('out').replaceChildren(...L.map((x,i)=>card(x,{...q,seed:q.seed+i})));say(`${L.length} textures for "${p}" (seed ${q.seed}).`+($('seed').value===''?' Press Make textures again for different ones.':''))}catch(x){say(x.message,1)}busy=false;lock()};
+function card(x,q){const d=el('div',{className:'c'}),t=el('div',{className:'t'+(q.type=='block'&&!x.item?' b':'')}),copy=x.sim>.9;t.style.backgroundImage=`url(${x.png})`;t.setAttribute('role','img');t.setAttribute('aria-label',q.prompt);
+d.append(t,el('div',{className:'near'+(copy?' warn':''),textContent:(copy?'Probably a copy of: ':'Closest training texture: ')+x.near,title:copy?'Very close to a texture it was trained on, so it is left out of training.':'The most similar texture it was trained on, so you can check how original this is.'}),el('a',{href:x.png,download:`${q.prompt.replace(/\W+/g,'_')}_${q.seed}.png`,textContent:'Save image',title:'Save this texture to your Downloads folder at its real size.'}),rate(x,q));return d}
+function rate(x,q){const w=el('div'),old=x.rated||{},got={shape:old.shape||0,color:old.color||0},both=()=>got.shape&&got.color;
+const shows=el('input',{placeholder:'What it shows, e.g. lid closed',value:old.shows||'',maxLength:300,title:'Details you can see but did not ask for, such as lid closed. If shape and colour are both 4 or 5, training uses this so you can ask for that detail later.'}),com=el('textarea',{placeholder:'Your notes (not used in training)',value:old.comment||'',rows:2,maxLength:1000,title:'Anything you want to remember, such as too noisy. Saved for you, not used in training.'}),st=el('div',{className:'st',textContent:old.id?'Saved':''});
+shows.setAttribute('aria-label','What it shows');com.setAttribute('aria-label','Your notes');st.setAttribute('role','status');let chain=Promise.resolve();
+const save=()=>{if(!got.shape&&!got.color){st.textContent='Pick a score to save';return}const b={...q,model:x.model,png:x.png,sim:x.sim,near:x.near,bucket:x.item,...got,shows:shows.value,comment:com.value};st.textContent='Saving…';chain=chain.then(async()=>{try{tally(await post('/rate',b));st.textContent=both()?'Saved':'Saved. Score both to use it for training.'}catch(e){st.textContent='Not saved: '+e.message}})};
+const line=(k,label,help)=>{const row=el('div',{className:'r',title:help}),mark=()=>[...row.querySelectorAll('button')].forEach((b,i)=>b.setAttribute('aria-pressed',i+1==got[k]));row.setAttribute('role','group');row.setAttribute('aria-label',label);
+row.append(el('b',{textContent:label}),...['Bad','Weak','Okay','Good','Great'].map((n,i)=>el('button',{type:'button',textContent:i+1,title:`${label}: ${n}`,ariaLabel:`${label} ${i+1}, ${n}`,onclick(){got[k]=i+1;mark();save()}})));mark();return row};
+shows.onchange=com.onchange=save;w.append(line('shape','Shape','Is it the right thing, with a clear outline and details?'),line('color','Colour','Do the colours and shading fit what you asked for?'),shows,com,st);return w}
+$('ideas').append('Try:',...[['mossy obsidian bricks','block'],['copper ore in slate','block'],['lighter','item'],['blue potion','item'],['glowing purple crystal','block']].map(([p,t])=>el('button',{type:'button',textContent:p,onclick(){$('prompt').value=p;document.querySelector(`[value=${t}]`).checked=true;$('form').requestSubmit()}})));
+new EventSource('/alive');start();
+</script>
