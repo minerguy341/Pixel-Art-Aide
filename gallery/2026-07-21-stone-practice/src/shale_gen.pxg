@@ -1,23 +1,24 @@
 size: 16x16
 [palette]
-a = 3C3733
-b = 302B28
-c = 282320
-d = 524B46
+a = 4A433C
+b = 3A342E
+c = 6A6358
+d = 2A2622
+e = 5A534A
 [grid]
-aabaaabbaaaaaaaa
-aaaaababaaaaaaaa
-ccaaaabccccdcaaa
-aaaaccaaaddadaac
-aaaaaaaabbaabadd
-aaaaaaccbcacbbac
-ccaccaaabbaaacad
-baaaabaabbaaaaaa
-daaaaacaaaaaaccc
-dacaaaaaaaccaaba
-aaaaaaaaaabaaaba
-aaacaaaacaaccccc
-cccaaaddababbaaa
-aaaaadaabaaabbaa
-aaaaaaaaaaabaccc
-ccadcabccaabbbaa
+aaabbaaaaaaaaaac
+aaaaaaaaaaaaccad
+aaababaccaaaddda
+aaabddddddddcacd
+aaaaabaaaaaaddda
+aaaccaccccaaaaaa
+ccadddddddddaaaa
+dddaaaeacaaaaaaa
+aaaaaaaadcacaaaa
+aaaaaaaaadddaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+ccccaaaaaaaaaaaa
+ddddaaaaaaaaaaaa
+ccacaaaacaccaaaa
+ddddaaeaddddaaaa

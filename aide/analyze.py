@@ -180,9 +180,17 @@ def _hue_dist(a: float, b: float) -> float:
 
 
 def report(m: dict, expect_tiling: bool = False) -> str:
-    lines = [f"size {m['size']}, {m['color_count']} colors"]
+    cc = m["color_count"]
+    lines = [f"size {m['size']}, {cc} colors"]
+    if cc > 12:
+        lines.append(
+            f"PALETTE BLOATED ({cc} colors) — vanilla blocks stay ~4–10 discrete colors; "
+            "continuous lerps/gradients read as photo-noise, not pixel art. Quantize."
+        )
+    elif cc > 8:
+        lines.append(f"palette is busy ({cc} colors) — fine for ores/leaves; stone/planks usually ≤7")
     pal = ", ".join(f"{p['hex']} ({p['share']}%, L{p['luminance']})" for p in m["palette"][:16])
-    lines.append(f"palette: {pal}" + (" …" if m["color_count"] > 16 else ""))
+    lines.append(f"palette: {pal}" + (" …" if cc > 16 else ""))
 
     a = m["alpha"]
     if a["partial"]:

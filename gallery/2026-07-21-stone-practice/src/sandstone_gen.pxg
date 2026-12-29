@@ -1,23 +1,23 @@
 size: 16x16
 [palette]
-a = CDBB92
-b = BBA97E
-c = B29B70
-d = D8C9A2
+a = C8B28A
+b = A48C64
+c = D6C69C
+d = B49E72
 [grid]
-aaaabbaabbaaaaaa
-aaaabbbabbaaaaaa
 aaaaaaaaaaaaaaaa
-accccccccccccccc
-babaaaaaddddaaaa
-baaaaaaadddaaaaa
-aabbaaaaadaaddaa
-aabbadaaaaaaddaa
-ccbccdccccacccca
-aabbdddaaaaaaaaa
-aabbaadabbaaaaaa
-aaababddbbaaaaaa
-aaabbabbaaaaddda
-cacccccaaccccccc
-aaaabbbbbbaadaaa
-aaabbababbaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+abbaaaaaababbbba
+aaabbbbbbaaaaaab
+acadcccaaaaaaaaa
+acdadaaaaaaaaaaa
+dadadacaaaaaaaaa
+bbabbabbbaaabbba
+adaaaaaacbaaaaad
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+baabbbbaaaaabbba
+aaaaaaaaabbbaaab
+aaaaaaaaaaaaaaaa

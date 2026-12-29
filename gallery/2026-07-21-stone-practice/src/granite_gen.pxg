@@ -1,25 +1,25 @@
 size: 16x16
 [palette]
-a = B0886E
-b = C8BFB4
-c = 5A4438
-d = C4A183
-e = C0917E
-f = 9C745C
+a = AA866C
+b = BE9A80
+c = C8C0B4
+d = C09480
+e = 96725A
+f = 5C463A
 [grid]
-aaaabacdaedadeaa
-aaddaaedffeddaca
-ffbacdddbaaffffb
-ffaaddbdaaacffff
-aafedeaaaaeaaaaa
-aabddcdaaaecadde
-eabadaaabaaaddac
-aaabdacdabaaddcd
-aacedbddfabaaaff
-affabcdcbcaaaffc
-dddaaaaddadbfaaa
-faaaaaaadddbffae
-baeaacaaadaafbae
-eaaeaaaaaacaaadd
-afaabaeaaaaabeea
-baaaaaaabaaaaeac
+aaaaabbaaaacbaaa
+aaaaaabadaaaeeaa
+aaaaaaaadaaaeeaa
+aaaaaabdddaaaaaa
+aaabebbeddaadbda
+aabeeaeeaaadddba
+aaaeaaaaaaddbbda
+aaaaaaaaaeaaaaaa
+aaaabaaabeeaaaaa
+aaaabfaaaeaeaaaa
+aaaaaaaaafbeeaaa
+aaaaaaaacfafffaa
+aaaaaaaaccaefeaa
+aaaaaaaaaaacfaaa
+aaaaaaaaaaccaaaa
+aaaababaacccccaa

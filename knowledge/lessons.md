@@ -1110,3 +1110,23 @@ structured features"]; 5 is a studio-workflow note.
   comparing our stones to vanilla surfaced this as the single biggest style gap.
   (stonegen: `_cluster_val(x,y,seed,cell)`; cluster 3=marble/basalt, 2=slate/shale/sandstone,
   mineral_cluster 2=granite.)
+
+## 2026-07-25 — never continuous-lerp on 16× block textures
+- Rule: block pixels must use a **discrete palette** (typically 4–7 colors, usually under 10).
+  Continuous `lerp()` between vein/feature tones explodes the unique-color count (marble hit 42)
+  and reads as photo-noise, not Minecraft pixel art. Feature tones are named steps only
+  (e.g. soft / mid / core) — never per-pixel interpolated RGB.
+  (stonegen `apply_anchor_veins`; analyzer flags >12 colors as bloated.)
+
+## 2026-07-25 — mineral_cluster:0 is forbidden
+- Rule: mineral grains, flecks, and speckles must be **2–4px potato clusters**, never per-pixel
+  hash sparkle. `mineral_cluster:0` / `cluster:0` reintroduces the TV-static anti-pattern even
+  when the base fill is clustered. Engine hard-floors mineral clustering at ≥2.
+  (stonegen `apply_minerals`.)
+
+## 2026-07-25 — lock craft decisions in NOTES before pixels
+- Rule: translate the user's prompt into concrete craft choices **before** authoring — subject,
+  style card, size, block vs item, **structure axis** (veins / laminae / bedding / columns /
+  mottling), ramp hexes, cluster size, orientation variety (`d4` / `hflip` / …). Write them in
+  `NOTES.md`. Echoing the prompt as a mood ("make it Minecraft-y") without locking these produces
+  noisy, structure-less fills. Quiet body + one strong structure is the marble lesson that works.

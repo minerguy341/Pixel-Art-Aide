@@ -50,6 +50,40 @@ def tiled(img: Image.Image, nx: int = 3, ny: int = 3) -> Image.Image:
     return out
 
 
+def wall(
+    img: Image.Image,
+    side: int = 5,
+    scale: int = 4,
+    rotate: bool = False,
+    ops: list | None = None,
+) -> Image.Image:
+    """Bulk-place preview: side×side tiles, optional deterministic rotations/flips.
+
+    Use this before claiming a block is ready for walls — a calm 3×3 can still
+    grid at distance. `ops` is a list of PIL transpose ops (None = identity);
+    when rotate=True and ops is None, uses 4-way rotation.
+    """
+    from PIL import Image as _Image
+
+    if ops is None and rotate:
+        ops = [None, _Image.ROTATE_90, _Image.ROTATE_180, _Image.ROTATE_270]
+    elif ops is None:
+        ops = [None]
+    n = img.width
+    canvas = Image.new("RGBA", (n * side, n * side), (0, 0, 0, 0))
+    for by in range(side):
+        for bx in range(side):
+            t = img
+            if len(ops) > 1:
+                # deterministic hash so walls are stable across reruns
+                h = ((bx * 73856093) ^ (by * 19349663)) & 0xFFFFFFFF
+                op = ops[h % len(ops)]
+                if op is not None:
+                    t = img.transpose(op)
+            canvas.paste(t, (bx * n, by * n))
+    return upscale(canvas, scale)
+
+
 def palette_strip(img: Image.Image, swatch: int = 14) -> Image.Image:
     """Unique opaque-ish colors sorted dark->light as a swatch row."""
     from aide.analyze import luminance

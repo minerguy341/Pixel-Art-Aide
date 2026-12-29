@@ -79,3 +79,8 @@ defect (granite's directional grain) was fixed; the rest is preference.
 ## Not verified
 In-game read at real scale/lighting/tiling across a wall — flat upscaled previews only. Every reviewer
 flagged this as the real remaining unknown. Jacob's eye.
+
+## 2026-07-25 quality pass (follow-up)
+See `../2026-07-21-stone-practice/QUALITY-PASS.md`. Engine now stamps potato blobs, grows mineral
+grains (never `mineral_cluster:0`), and keeps vein tones discrete (marble 42→6 colors). Added
+`aide wall` for bulk-place checks. Still not an in-game proof.

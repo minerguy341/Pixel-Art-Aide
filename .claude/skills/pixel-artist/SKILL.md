@@ -28,6 +28,20 @@ unless asked); block (tiles? → author for wrap, analyze with `--tile`) vs item
 (cutout silhouette, binary alpha) vs general sprite; the ramp(s) — pick or
 derive palettes from the style card *first* (hue-shifted, 3–5 steps at 16x).
 
+**Translate the user's words into craft decisions** (don't echo the prompt as
+a vague mood — lock specifics):
+
+| User says… | You decide… |
+|---|---|
+| "Minecraft / vanilla / fits next to stone" | `vanilla-minecraft` card; low chroma; potato clusters; ≤7 colors; wall + iso verify |
+| "like granite / shale / sandstone" | material shorthand in `shading.md` + a structure axis (veins / laminae / bedding / columns) |
+| "magic / arcane / thaumic" | `thaumaturgy` card; keep host-rock grammar, add ONE accent chromophore |
+| "cleaner / less noisy / more professional" | kill per-pixel noise; grow 2–5px clusters; widen value steps slightly; discrete palette |
+| a material name only | research formation shorthand (lessons S1–S5), then name the structure in NOTES before pixels |
+
+For **natural blocks**, NOTES must name before any pixels: (1) structure axis,
+(2) ramp hexes, (3) cluster size 2–3, (4) orientation variety (`d4` / `hflip` / …).
+
 ## 2. Author
 
 - 16x/32x: write the full `.pxg` grid by hand into `src/`. Plan structure in
@@ -41,8 +55,21 @@ derive palettes from the style card *first* (hue-shifted, 3–5 steps at 16x).
   shaded starter (heed its UV-overlap warnings); import it to .pxg, refine,
   then `python3 -m aide model <model.json> --single out.png -o preview.png`
   (or `--tex key=path`, `--tint idx=hex`) to see it on the real shape.
+- **Procedural stone families**: prefer `stonegen` + `stones.json` (potato
+  structure, discrete vein tones, `mineral_cluster` ≥ 2). Never ship
+  continuous color lerps or `cluster:0` / `mineral_cluster:0` fills.
 - Produce **2–4 deliberately different candidates** (composition or ramp
   variations), not one.
+
+### Minecraft block craft checklist (fail any → revise before presenting)
+
+- [ ] Discrete palette ≈ 4–7 colors (analyzer flags >12 as bloated)
+- [ ] Detail = potato / run clusters (2–5px), never per-pixel TV static
+- [ ] No pure `#000` / `#FFF`; albedo roughly in the 25–80% L band
+- [ ] Structure readable at 1x (vein / bedding / grain / mineral), not just noise
+- [ ] `--tile` 3×3 calm; no single loud landmark
+- [ ] `aide block` iso preview (engine face multipliers) eyeballed
+- [ ] Prefer a 5×5 wall strip (`stonegen --rotwall` or tiled preview) before claiming bulk-place readiness
 
 ## 3. Self-critique loop (per candidate, before the user sees anything)
 

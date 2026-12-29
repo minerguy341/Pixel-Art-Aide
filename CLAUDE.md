@@ -21,7 +21,7 @@ textures and picking from contact sheets.
 
 - Setup: `pip install -r requirements.txt` (just Pillow)
 - Verify toolkit: `python3 tests/smoke.py` — this is the definition of "the toolkit works"
-- CLI: `python3 -m aide {render,preview,analyze,compare,swatch,import,bleed,block,model,autotex}` (run from repo root; `--help` for flags)
+- CLI: `python3 -m aide {render,preview,analyze,compare,swatch,import,bleed,block,wall,model,autotex}` (run from repo root; `--help` for flags)
 - Model pipeline: `python3 -m aide model <model.json> -o out.png` reads any Minecraft
   model's shape and renders it (auto-textures if no `--tex/--single/--texdir`
   given); `python3 -m aide autotex <model.json> -o tex.png` writes a starter

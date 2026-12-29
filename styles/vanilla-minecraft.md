@@ -10,8 +10,10 @@ blocks. Modeled on modern vanilla (post–Texture-Update, 1.14+ "Jappa" idiom).
 - **No outlines on blocks.** Items get a dark *border-shade* (a darkened
   edge of the material's own ramp, not pure black) on their silhouette.
 - Detail via clusters, not noise: vanilla stone has ~5 colors and large,
-  soft potato-shaped clusters. Emulate that density, not old-school 8-bit
-  dithering.
+soft potato-shaped clusters. Emulate that density, not old-school 8-bit
+dithering. **Procedural fills must stamp/grow potatoes** (or sample on a
+2–3px cell grid) — never per-pixel hash noise. Continuous color lerps are
+banned on blocks (they explode the palette past ~10 colors).
 
 ## Palette rules
 

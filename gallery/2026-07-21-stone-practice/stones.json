@@ -1,51 +1,152 @@
 {
   "marble": {
-    "desc": "pale calcite, capped highlights (no pure white) + visible grey veins",
-    "ramp": ["D8D6CE", "E4E2DC", "ECEAE4"],
-    "structure": "speckle", "busy_lo": 0.14, "busy_hi": 0.12, "seed": 41, "orient": "d4", "cluster": 3,
+    "desc": "pale calcite + clear discrete grey veins (body stays quiet so veins read)",
+    "ramp": [
+      "C4C0B4",
+      "D6D2C6",
+      "E2DED2"
+    ],
+    "structure": "potato",
+    "potato_dark": 3,
+    "potato_light": 2,
+    "potato_radius": 1.55,
+    "seed": 41,
+    "orient": "d4",
+    "shade_blobs": false,
     "anchor_veins": {
-      "crossings": [4, 11],
-      "soft": "DEDCD4", "core": "AAA89E",
-      "amp": 2.8, "dot": 0.78, "dark_bias": 2.2,
-      "pairs": [["T0", "R1"], ["R0", "B1"], ["B0", "L1"], ["L0", "T1"]]
+      "crossings": [
+        4,
+        11
+      ],
+      "soft": "C8C4B8",
+      "mid": "A8A498",
+      "core": "888478",
+      "amp": 2.6,
+      "dot": 0.82,
+      "pairs": [
+        [
+          "T0",
+          "R1"
+        ],
+        [
+          "R0",
+          "B1"
+        ],
+        [
+          "B0",
+          "L1"
+        ],
+        [
+          "L0",
+          "T1"
+        ]
+      ]
     }
   },
   "slate": {
-    "desc": "neutral dark grey foliation, no blue cast (vanilla-tuned)",
-    "ramp": ["403E3D", "4E4C4A", "5E5B58"],
-    "structure": "foliation", "busy_lo": 0.20, "busy_hi": 0.12, "seed": 61, "orient": "axis", "cluster": 2,
-    "flecks": [
-      {"x": 3, "y": 2, "color": "646260"}, {"x": 6, "y": 9, "color": "646260"},
-      {"x": 13, "y": 12, "color": "646260"}
+    "desc": "cool grey slate \u2014 quiet mottled body + deepslate-style strata",
+    "ramp": [
+      "3C3C44",
+      "4E4E56",
+      "606068"
     ],
-    "cleavage": {"rows": [5, 11], "color": "353330", "density": 0.4}
-  },
-  "shale": {
-    "desc": "warm dark mudstone, fine tight laminae (distinct from slate)",
-    "ramp": ["302B28", "3C3733", "524B46"],
-    "structure": "speckle", "busy_lo": 0.16, "busy_hi": 0.16, "seed": 91, "orient": "hflip", "cluster": 2,
-    "laminae": {"rows": [2, 5, 8, 11, 14], "color": "282320", "density": 0.5, "wavy": true}
-  },
-  "granite": {
-    "desc": "warm pink-brown granite, random (non-directional) igneous speckle",
-    "ramp": ["9C745C", "B0886E", "C4A183"],
-    "structure": "speckle", "busy_lo": 0.24, "busy_hi": 0.22, "seed": 101,
-    "cluster": 2, "mineral_cluster": 0,
-    "minerals": [
-      {"color": "5A4438", "p": 0.09}, {"color": "C0917E", "p": 0.09},
-      {"color": "C8BFB4", "p": 0.07}
+    "structure": "potato",
+    "potato_dark": 5,
+    "potato_light": 4,
+    "potato_radius": 1.25,
+    "seed": 61,
+    "orient": "axis",
+    "shade_blobs": false,
+    "strata": {
+      "rows": [
+        2,
+        5,
+        8,
+        11,
+        14
+      ],
+      "dark": "2E2E36",
+      "light": "72727A",
+      "thickness": 1,
+      "density": 0.7,
+      "run": 3,
+      "wavy": true
+    },
+    "flecks": [
+      {
+        "x": 4,
+        "y": 3,
+        "color": "7A7A82"
+      },
+      {
+        "x": 11,
+        "y": 9,
+        "color": "7A7A82"
+      },
+      {
+        "x": 7,
+        "y": 13,
+        "color": "7A7A82"
+      }
     ]
   },
-  "basalt": {
-    "desc": "medium-dark grey basalt, vertical column striations + faint purple undertone",
-    "ramp": ["383734", "47453F", "5A574E"],
-    "structure": "speckle", "busy_lo": 0.30, "busy_hi": 0.24, "seed": 111, "cluster": 2, "orient": "hflip",
-    "columns": {"cols": [2, 5, 8, 11, 14], "color": "2C2A26", "density": 0.6, "wavy": true}
+  "shale": {
+    "desc": "warm mudstone \u2014 quiet body + fine frequent laminae",
+    "ramp": [
+      "3A342E",
+      "4A433C",
+      "5A534A"
+    ],
+    "structure": "potato",
+    "potato_dark": 4,
+    "potato_light": 3,
+    "potato_radius": 1.15,
+    "seed": 91,
+    "orient": "hflip",
+    "shade_blobs": false,
+    "strata": {
+      "rows": [
+        1,
+        3,
+        6,
+        8,
+        10,
+        13,
+        15
+      ],
+      "dark": "2A2622",
+      "light": "6A6358",
+      "thickness": 1,
+      "density": 0.58,
+      "run": 4,
+      "wavy": true
+    }
   },
-  "sandstone": {
-    "desc": "warm tan grains + strong horizontal bedding like vanilla sandstone",
-    "ramp": ["BBA97E", "CDBB92", "D8C9A2"],
-    "structure": "speckle", "busy_lo": 0.12, "busy_hi": 0.09, "seed": 121, "orient": "hflip", "cluster": 2,
-    "bedding": {"rows": [3, 8, 13], "color": "B29B70", "density": 0.82}
+  "basalt": {
+    "desc": "medium-dark grey basalt, soft body + vertical column joints",
+    "ramp": [
+      "3C3A36",
+      "4C4943",
+      "605C54"
+    ],
+    "structure": "potato",
+    "potato_dark": 4,
+    "potato_light": 3,
+    "potato_radius": 1.7,
+    "seed": 111,
+    "orient": "hflip",
+    "shade_blobs": false,
+    "columns": {
+      "cols": [
+        2,
+        5,
+        8,
+        11,
+        14
+      ],
+      "color": "2E2C28",
+      "density": 0.5,
+      "wavy": true
+    }
   }
 }

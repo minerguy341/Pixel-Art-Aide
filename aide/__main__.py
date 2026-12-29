@@ -53,6 +53,13 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--scale", type=int, default=8)
     p.add_argument("-o", "--out", required=True)
 
+    p = sub.add_parser("wall", help="NxN bulk-place wall preview (catches grid-repeat)")
+    p.add_argument("src", help=".pxg or .png")
+    p.add_argument("-o", "--out", required=True)
+    p.add_argument("--side", type=int, default=5, help="tiles per side (default 5)")
+    p.add_argument("--scale", type=int, default=4)
+    p.add_argument("--rotate", action="store_true", help="random 4-way rotation per tile")
+
     p = sub.add_parser("model", help="render a Minecraft model (any shape); auto-textures if no texture given")
     p.add_argument("model", help="path to a model .json")
     p.add_argument("--single", help="apply one texture (.pxg/.png) to every face")
@@ -77,7 +84,7 @@ def main(argv: list[str] | None = None) -> int:
     from aide import compare as cmp
     from aide import styles as st
     from aide.grid import from_image, load_pxg, load_texture, save_texture, to_image, to_text
-    from aide.render import preview_sheet
+    from aide.render import preview_sheet, wall
     from PIL import Image
 
     if args.cmd == "render":
@@ -130,6 +137,11 @@ def main(argv: list[str] | None = None) -> int:
         top = load_texture(args.top) if args.top else side
         right = load_texture(args.right) if args.right else side
         iso_block(top, side, right, scale=args.scale).save(args.out)
+        print(args.out)
+
+    elif args.cmd == "wall":
+        wall(load_texture(args.src), side=args.side, scale=args.scale,
+             rotate=args.rotate).save(args.out)
         print(args.out)
 
     elif args.cmd == "autotex":
