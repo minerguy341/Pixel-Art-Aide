@@ -369,3 +369,5 @@ Each judge scored one try per name, a different one for each judge, and saw two 
   finished Minecraft texture?
 - **Limits:** nine names, and not blind. The results page showed the names, and its caption already said that mushroom, cherries, candle and
   jar work. The "your votes" check in the measuring section (about 20 quick pairs) is still to do.
+
+**Added to the app's preview files:** `preview/round5.pt` (`mc4`, 3,000 steps, half precision, 12 MB), at the owner's request.

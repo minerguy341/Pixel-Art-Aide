@@ -2,8 +2,11 @@
 Text prompt in, true 16x16 / 32x32 / 64x64 pixel art out.
 
 ## Try the small preview model first (no training, works without a GPU)
-After the two `pip` lines below: `python app.py preview/sharp.pt` or `python app.py preview/varied.pt`, then open http://localhost:7860.
-It is about a fifth of the size of the full model, 16x16 only, and was trained for under two hours on a CPU.
+After the two `pip` lines below: `python app.py preview/round5.pt`, then open http://localhost:7860.
+It is about a fifth of the size of the full model, 16x16 only, and was trained on a CPU. Three versions, same size, each with a sample sheet in `preview/`:
+- `round5.pt`: the newest and the closest to Minecraft's style. Best for everyday blocks and for things it has practised. It repeats practised drawings often, so watch the copy warning. Really new subjects are often not recognisable. Its sample sheet leaves out "iron shield with a red stripe", because all 8 tries copied a shield from the Spartan Shields mod.
+- `varied.pt`: older, less like Minecraft, but its tries differ more from each other.
+- `sharp.pt`: the older model trained for longer: sharper, more near-copies.
 
 ## Run it on your PC (RTX 5060)
 ```
