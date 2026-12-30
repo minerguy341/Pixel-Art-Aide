@@ -1,5 +1,5 @@
 """Original (CC0) procedural art for ideas the permissive mods lack: plain building blocks, ores and basic tools.
-usage: synth2.py [--check VANILLA.pkl]   run after synth.py; safe to re-run. --tools redraws only the tools, in place. --check drops anything too close to Mojang's art."""
+usage: synth2.py [--check VANILLA.pkl]   run after synth.py; safe to re-run. --tools redraws only the tools and ingots, in place. --check drops anything too close to Mojang's art."""
 import json,pathlib,pickle,sys,colorsys,zlib,collections
 import numpy as np
 from PIL import Image
@@ -139,6 +139,23 @@ oggO............
 ..241...........
 ...11...........
 ................""",'shovel','digs dirt and sand','a wooden stick handle'),
+'ingot':("""
+................
+................
+.........ooo....
+......ooommmO...
+...ooommmmmmmO..
+..ommmmddmmmmhO.
+.ohmmmddmmhhhdgO
+.odhhmmmhhdddggO
+.odddhhhddgggggO
+.ogdddhddgggggO.
+.oggddldggggOO..
+..OggdlgggOO....
+...OgggOOO......
+....OOO.........
+................
+................""",'ingot','refined metal used for crafting','a stamp pressed into the top, because a refinery marks its metal'),
 'gem':("""
 ................
 ................
@@ -228,7 +245,8 @@ GEMS={k:MAT[k] for k in('ruby','sapphire','emerald','amethyst','jade','quartz','
 METAL={k:MAT[k] for k in('copper','iron','gold','stone','obsidian','bone','emerald','amethyst','sapphire','jade')}|{'steel':(140,148,162),'bronze':(186,132,62),'silver':(214,222,232),'cobalt':(44,90,190),'diamond':(110,224,220)}
 SOUP={'tomato':(206,56,36),'pumpkin':(230,140,40),'pea':(112,160,60),'beetroot':(156,34,66),'potato':(226,204,140),'onion':(200,150,90),'fish':(224,196,176),'carrot':(236,134,44)}
 FISH={'salmon':(204,92,76),'trout':(130,150,120),'tuna':(70,100,150),'golden':(240,184,50),'piranha':(150,50,60),'cave':(150,130,190),'cod':(178,152,116)}
-TOOLS=('pickaxe','sword','axe','shovel'); WTOOL=.9   # 59 pictures only: at the .3 of the other rows here each would be practised a few dozen times
+INGOT={'iron':(204,204,206),'gold':(246,206,70),'copper':(200,110,82),'steel':(140,148,162),'silver':(214,222,232),'bronze':(186,132,62),'brass':(200,164,74),'tin':(172,186,190),'lead':(92,96,128),'cobalt':(52,98,190),'nickel':(178,170,136),'platinum':(182,206,208),'mithril':(112,184,196),'titanium':(142,146,162)}
+TOOLS=('pickaxe','sword','axe','shovel'); PAINTED=TOOLS+('ingot',); WTOOL=.9   # some 70 pictures only: at the .3 of the other rows here each would be practised a few dozen times
 # wooden handles, darkest to lightest. Minecraft's way: strong dark browns, three pixels wide, shaded by the wood itself with no other outline
 HANDLE=[((44,31,15),(77,55,25),(108,79,36),(141,105,48)),((38,26,14),(68,45,22),(98,66,31),(128,88,42)),((47,35,19),(82,62,31),(114,88,42),(146,115,56))]
 def tones(c):
@@ -250,14 +268,18 @@ def sprite(t,c,r,wood=(134,96,54)):
         for x,ch in enumerate(l):
             if ch!='.': a[y,x]=(*P[ch],255)
     return a
+def row(name,kind,tile,cat,pur,mats,part,why,group,cap,var=0):
+    """one line of the dataset"""
+    fn=name.replace(', ','_').replace(' ','_')+f'_{var}.png'; k='seamless block' if tile else kind
+    C=[name,f'minecraft {k} texture, {name}',f'{name}, {cat}, {pur}']+cap+([f'{name}, shown with {part}'+(f', because {why}' if why else '')] if part else [])
+    return dict(file='images/synthetic2/'+fn,size=16,kind=kind,tile=tile,group=group,weight=WTOOL if cat in PAINTED else .3,name=name,category=cat,purpose=pur,materials=mats,recipe=None,parts=[dict(part=part,in_recipe=None,why=why)] if part else [],colors=[],lore=[],captions=C,mod='original synthetic art',authors=['project'],license='CC0-1.0',source='synth2.py',original_path='',vanilla_similarity=None,synthetic=True,**({'styled':True} if cat in PAINTED else {}))
+HELD=(('pickaxe','copper'),('sword','ruby'),('ingot','tin'),('ingot','mithril'),('potion','green'))   # never drawn: used to test names the model has not practised
 def main():
     rows=[json.loads(l) for l in open('data/dataset.jsonl') if '"source": "synth2.py"' not in l]; g0=max(r['group'] for r in rows)+1; gid={}; new=[]; out=pathlib.Path('data/images/synthetic2'); out.mkdir(parents=True,exist_ok=True); [f.unlink() for f in out.glob('*.png')]
     def add(name,a,kind,tile,cat,pur,mats,part,why,key,cap,var=0):
         a=np.clip(a,0,255).round().astype(np.uint8); 
         if a.shape[2]==3: a=np.dstack([a,np.full((N,N),255,np.uint8)])
-        fn=name.replace(', ','_').replace(' ','_')+f'_{var}.png'; k='seamless block' if tile else kind
-        C=[name,f'minecraft {k} texture, {name}',f'{name}, {cat}, {pur}']+cap+([f'{name}, shown with {part}'+(f', because {why}' if why else '')] if part else [])
-        new.append((dict(file='images/synthetic2/'+fn,size=16,kind=kind,tile=tile,group=g0+gid.setdefault(key,len(gid)),weight=WTOOL if cat in TOOLS else .3,name=name,category=cat,purpose=pur,materials=mats,recipe=None,parts=[dict(part=part,in_recipe=None,why=why)] if part else [],colors=[],lore=[],captions=C,mod='original synthetic art',authors=['project'],license='CC0-1.0',source='synth2.py',original_path='',vanilla_similarity=None,synthetic=True,**({'styled':True} if cat in TOOLS else {})),a))
+        new.append((row(name,kind,tile,cat,pur,mats,part,why,g0+gid.setdefault(key,len(gid)),cap,var),a))
     R=lambda s:np.random.default_rng(zlib.crc32(s.encode()))
     pat=[p for p in F]
     for m,c in MAT.items():
@@ -286,12 +308,12 @@ def main():
             nm=f'{n} {p}'; R1=ramp(c,6,.42); a=f(R1,R(nm))
             if p=='glazed tiles': z=chiseled(np.vstack([ramp((236,232,220),6,.2)]),R(nm+'x')); a=np.where((a.sum(-1)>np.median(a.sum(-1)))[...,None],z,a)
             add(nm,a,'block',True,'building block','coloured decorative block',[],None,None,(p,nm),[f'{n} coloured {p}'])
-    for t,D in(('pickaxe',METAL),('sword',METAL),('axe',METAL),('shovel',METAL),('gem',GEMS),('crystal',GEMS|{k:COL[k] for k in('pink','green','white')}),('potion',COL),('fish',FISH),('soup',SOUP)):
+    for t,D in(('pickaxe',METAL),('sword',METAL),('axe',METAL),('shovel',METAL),('ingot',INGOT),('gem',GEMS),('crystal',GEMS|{k:COL[k] for k in('pink','green','white')}),('potion',COL),('fish',FISH),('soup',SOUP)):
         _,cat,pur,part=T[t]; pa,_,why=part.partition(', because ')
         for m,c in D.items():
-            if (t,m) in(('pickaxe','copper'),('sword','ruby'),('potion','green')): continue
+            if (t,m) in HELD: continue
             nm={'potion':f'{m} potion','gem':f'{m} gem','fish':f'raw {m} fish' if m not in('salmon','trout','tuna','cod','piranha') else f'raw {m}','soup':f'bowl of {m} soup'}.get(t,f'{m} {t}'); w=[(134,96,54),(92,62,36),(170,130,84)][R(nm).integers(3)]
-            add(nm,tool(t,c,R(nm)) if t in TOOLS else sprite(t,c,R(nm),w),'item',False,cat,pur,[m] if t not in('potion','soup','fish') else [],pa,why or None,t,[f'{m} coloured liquid in a potion bottle, {cat}' if t=='potion' else f'{nm}, made of {m}' ])
+            add(nm,tool(t,c,R(nm)) if t in PAINTED else sprite(t,c,R(nm),w),'item',False,cat,pur,[m] if t not in('potion','soup','fish') else [],pa,why or None,t,[f'{m} coloured liquid in a potion bottle, {cat}' if t=='potion' else f'{nm}, made of {m}' ])
     if '--check' in sys.argv:
         V=np.stack([x[1] for x in pickle.load(open(sys.argv[sys.argv.index('--check')+1],'rb'))]).astype(float); vn=[x[0] for x in pickle.load(open(sys.argv[sys.argv.index('--check')+1],'rb'))]; mv=(V[...,3]>40).reshape(len(V),-1).astype(float); lv=(V[...,:3]@[.299,.587,.114]).reshape(len(V),-1)*mv; keep=[];drop=collections.Counter()
         for r,a in new:
@@ -304,9 +326,10 @@ def main():
     for r,a in new: Image.fromarray(a).save('data/'+r['file']); rows.append(r)
     open('data/dataset.jsonl','w').write('\n'.join(map(json.dumps,rows))); print('added',len(new),'total',len(rows)); return new
 def redraw():
-    """only the tools, in place: every other row and picture stays as it is"""
-    L=[json.loads(l) for l in open('data/dataset.jsonl')]; n=0
+    """only the tools and ingots, in place, adding any that are missing: every other row and picture stays as it is"""
+    L=[json.loads(l) for l in open('data/dataset.jsonl')]; n=0; have={r['name'] for r in L if r['source']=='synth2.py'}; g=max(r['group'] for r in L)+1; _,cat,pur,part=T['ingot']; pa,_,why=part.partition(', because ')
+    L+=[row(f'{m} ingot','item',False,cat,pur,[m],pa,why,g,[f'{m} ingot, made of {m}']) for m in INGOT if ('ingot',m) not in HELD and f'{m} ingot' not in have]
     for r in L:
-        if r.get('source')=='synth2.py' and r['category'] in TOOLS: a=tool(r['category'],METAL[r['materials'][0]],np.random.default_rng(zlib.crc32(r['name'].encode()))); Image.fromarray(a).save('data/'+r['file']); r['styled']=True; r['weight']=WTOOL; r['fit']=fit(a,'item',r['name']); n+=1
-    open('data/dataset.jsonl','w').write(''.join(json.dumps(r)+'\n' for r in L)); print('redrew',n,'tools')
+        if r.get('source')=='synth2.py' and r['category'] in PAINTED: a=tool(r['category'],(INGOT if r['category']=='ingot' else METAL)[r['materials'][0]],np.random.default_rng(zlib.crc32(r['name'].encode()))); Image.fromarray(a).save('data/'+r['file']); r['styled']=True; r['weight']=WTOOL; r['fit']=fit(a,'item',r['name']); n+=1
+    open('data/dataset.jsonl','w').write(''.join(json.dumps(r)+'\n' for r in L)); print('drew',n,'tools and ingots')
 if __name__=='__main__': redraw() if '--tools' in sys.argv else main()

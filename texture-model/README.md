@@ -66,7 +66,7 @@ Thick fluids (lava, honey, slime, oil...) get the drips from Mojang's lava bucke
 - `model.py`, `data.py`, `train.py`, `post.py`: the model. `generate.py`, `app.py`, `page.html`, `window.py`, `bucket.py`: using it. `feedback.py`: your scores.
 - `fetch.py`, `extract.py`, `filter.py`, `caption.py`, `synth.py`, `synth2.py`, `synth3.py`, `blocks.py`, `items.py`, `mcstyle.py` (run in that order): how the data was built. `filter.py` needs similarity scores against Mojang's textures, which are deliberately not included.
 - `synth3.py`: glass, leather, cloth, metal and crystal blocks in many colours, so the model can tell a material by its pattern.
-- `mcstyle.py`: calms our own art to the contrast Minecraft uses for that kind of block or item, and makes harsher mod textures train less often. It only holds overall numbers, no Minecraft pixels. Our pickaxes, axes, shovels and swords skip that step: `synth2.py` paints them in Minecraft's own contrast already (`synth2.py --tools` redraws only the tools).
+- `mcstyle.py`: calms our own art to the contrast Minecraft uses for that kind of block or item, and makes harsher mod textures train less often. It only holds overall numbers, no Minecraft pixels. Our pickaxes, axes, shovels, swords and ingots skip that step: `synth2.py` paints them in Minecraft's own contrast already (`synth2.py --tools` redraws only those).
 - `items_misc.py`, `items.py`: 335 hand-placed item icons (books, maps, potions, food, plants, magic things) and the step that adds them. 16 are kept out of training as tests.
 - `blocks_basic.py`: everyday blocks (dirt, sand, bricks, cobblestone, leaves, grass, planks, wool, bookshelf, furnace...).
 - `blocks_modded.py`: metal and gem storage blocks and modded ores (tin, silver, ruby, uranium...).

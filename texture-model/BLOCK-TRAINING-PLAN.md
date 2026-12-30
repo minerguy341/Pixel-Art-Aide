@@ -494,7 +494,7 @@ The owner scored ten tools from round 5 and the same ten from round 6: `feedback
 - **Now the heads:** pickaxe head too rough, lopsided and wonky; shovel head too round; axe "more TerraFirmaCraft than vanilla"; gem on the
   staff too large; hammer head wrong. Sword blades are fine ("good blade", "blade shading looks good").
 
-## Round 7: tool heads on vanilla's outlines, no casting moulds (30 December 2026)
+## Round 7: tool heads on vanilla's outlines, our own ingots (30 December 2026)
 
 **What changed in the practice set**
 - **Pickaxe, axe, shovel, sword:** redrawn in `synth2.py` on vanilla's outlines. The owner's rule: "Tools are fine to copy Vanilla's shapes, most mods
@@ -504,9 +504,11 @@ The owner scored ten tools from round 5 and the same ten from round 6: `feedback
   darker than the blade. Before, our heads were washed out and had one rim tone.
 - **Staffs with an orb:** the orb is 5 pixels wide instead of 7.
 - **31 casting moulds from Tinkers' Construct left out** (`filter.py`).
-- **Not changed:** hammers and ingots. We have no drawing of our own for either.
+- **12 ingots of our own** (`synth2.py`): a bar seen at an angle, as Minecraft and mods draw it, but in our own shape with a stamp on top. None is too close
+  to the 2,500 reference items (highest shading match .70, limit .80). Tin and mithril ingots are not drawn, so they show whether it works for new names.
+- **Not changed:** hammers. We have no drawing of our own for them.
 
 **Run `mc6`:** 4,500 steps from the end of `mc4` (round 5, because round 6 had learned the moulds more strongly), same settings as round 6.
 
 **Test, fixed before the run is seen:** the same 24 tool prompts and seeds; handle and sword grip against Minecraft's; 12 metal prompts, 6 tries each,
-counting the plates with a hole; "stone" and everyday blocks; copy check. Then a blind test with the owner.
+counting the plates with a hole, with a close look at the tin and mithril ingots; "stone" and everyday blocks; copy check. Then a blind test with the owner.
