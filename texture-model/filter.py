@@ -8,6 +8,7 @@ SPRITE=re.compile(r'(door|cross|crop|thin_block|ladder|rail|torch|lantern|vine|t
 def why(r):
     a=r['px'][...,3]>40; cov=a.mean(); base=r['rel'].split('/')[-1]
     if r['mod']=='eating-animation': return 'vanilla food edits'
+    if r['mod']=='tinkers-construct' and r['rel'].startswith('item/cast/'): return 'casting mould'   # a gold plate with a hole, named after the part it makes: taught the model that an ingot is a plate with a hole
     if r['copy']>=COPY: return 'copies vanilla pixels'
     if r['sim']>=SIM: return 'recolour/near match of vanilla'
     if BRAND.search(r['rel']+' '+(r['title'] or '')): return 'brand name'

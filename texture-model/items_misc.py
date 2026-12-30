@@ -255,15 +255,15 @@ add('letter','sending a message','paper','a folded envelope keeps the message pr
 ''',[('open letter','white','cream white'),('letter in a blue envelope','blue','blue white'),('letter in a pink envelope','pink','pink white')]))
 add('staff','casting magic','wood','the long shaft holds the magic stone away from the hand',
 ('long wooden shaft with a round orb held by claws at the top','''
-..........aaa
-........3aeedb
-.......3aeffdca
-......34aefeddba
-......44aeeddcba
-......443bdccba4
-.......443abba42
-.......24433344
-......254222221
+.........2..aaa
+........24.afeda
+........24.aeeda
+........254addca
+.........254aba4
+.........25544.2
+........2541222
+.......2541
+......2541
 .....2541
 ....2541
 ...2541

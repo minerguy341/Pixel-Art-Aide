@@ -8,3 +8,5 @@ What it should answer: are round 6's tools better than round 5's, and is the han
 Not in the test, because neither round can draw the shape yet: sickle, hoe, spear, rake, scimitar and double-bladed axe.
 
 `key.b64` is the answer key, encoded only so that nobody reads it by accident before the scores are in. To read it: `base64 -d key.b64`.
+
+Scored on 30 December 2026. `scores.jsonl` has the owner's scores and notes. The findings are in `../../BLOCK-TRAINING-PLAN.md`, under "Blind test 3".

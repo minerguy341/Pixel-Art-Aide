@@ -476,3 +476,37 @@ test with the owner, tools and weapons only.
   and many named after the part they make ("hammer head", "pick head", "tool handle") with no word about a mould. Next round: leave them out.
 
 Until the ingots are fixed, round 5 stays the model in the app.
+
+## Blind test 3: tools and weapons (30 December 2026)
+
+The owner scored ten tools from round 5 and the same ten from round 6: `feedback/blind-3/`.
+
+| | Round 5 | Round 6 |
+|---|---|---|
+| Average score | 2.4 | 2.6 |
+| Pictures scored 4 or 5 | 0 of 10 | 0 of 10 |
+| Handle called wrong | 6 of 10 | 3 of 10 |
+| Head called wrong, tools other than swords | 7 of 7 | 7 of 7 |
+
+- **No real gain overall.** Eight of the ten tools got the same score in both rounds; tin shovel and ruby sword gained one point.
+- **The handle fix did its job, but it was not the only fault.** On tools other than swords, handle complaints fell from 4 of 7 to 1 of 7
+  (the copper pickaxe). Two of round 6's three swords still have a bad grip, and the hilt of the third is called wrong.
+- **Now the heads:** pickaxe head too rough, lopsided and wonky; shovel head too round; axe "more TerraFirmaCraft than vanilla"; gem on the
+  staff too large; hammer head wrong. Sword blades are fine ("good blade", "blade shading looks good").
+
+## Round 7: tool heads on vanilla's outlines, no casting moulds (30 December 2026)
+
+**What changed in the practice set**
+- **Pickaxe, axe, shovel, sword:** redrawn in `synth2.py` on vanilla's outlines. The owner's rule: "Tools are fine to copy Vanilla's shapes, most mods
+  do because it makes the item more identifiable." Shades and colours are ours: at most 4% of a tool's pixels are identical to one of the 2,500
+  Minecraft and mod items (limit 30%). `too_close.py --shape-ok` and `synth2.py --check` now judge tools by identical pixels only.
+- **Shading:** three head tones close together, then two dark rims (lighter above and left, darker below and right), and guard and end knob
+  darker than the blade. Before, our heads were washed out and had one rim tone.
+- **Staffs with an orb:** the orb is 5 pixels wide instead of 7.
+- **31 casting moulds from Tinkers' Construct left out** (`filter.py`).
+- **Not changed:** hammers and ingots. We have no drawing of our own for either.
+
+**Run `mc6`:** 4,500 steps from the end of `mc4` (round 5, because round 6 had learned the moulds more strongly), same settings as round 6.
+
+**Test, fixed before the run is seen:** the same 24 tool prompts and seeds; handle and sword grip against Minecraft's; 12 metal prompts, 6 tries each,
+counting the plates with a hole; "stone" and everyday blocks; copy check. Then a blind test with the owner.
