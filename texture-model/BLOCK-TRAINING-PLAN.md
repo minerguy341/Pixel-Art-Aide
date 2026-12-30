@@ -512,3 +512,33 @@ The owner scored ten tools from round 5 and the same ten from round 6: `feedback
 
 **Test, fixed before the run is seen:** the same 24 tool prompts and seeds; handle and sword grip against Minecraft's; 12 metal prompts, 6 tries each,
 counting the plates with a hole, with a close look at the tin and mithril ingots; "stone" and everyday blocks; copy check. Then a blind test with the owner.
+
+### Round 7 results (30 December 2026)
+
+Training: 4,500 steps in 76 minutes. Validation loss .1646 at step 3,000 and .1690 at the end. The last step is the one tested, as planned.
+
+| | Round 5 | Round 6 | Round 7 |
+|---|---|---|---|
+| Plate with a hole, 12 metal prompts x 6 | 15 of 72 | 48 of 72 | 0 of 72 |
+| Handle brightness, practised names (Minecraft 58) | 83 | 62 | 61 |
+| Handle brightness, new materials (Minecraft 58) | 81 | 66 | 66 |
+| Brown handle pixels, new materials (Minecraft 100%) | 51% | 90% | 88% |
+| Brown pixels in the sword grip (Minecraft 100%) | 30% | 38% | 21% |
+| "stone" and "gray stone" pass | 48 of 48 | 48 of 48 | 48 of 48 |
+| Tools too close to the 2,500 Minecraft and mod items | 1 of 96 | 0 of 96 | 0 of 96 |
+| Tools that repeat one of our own drawings | 37 of 96 | 35 of 96 | 46 of 96 |
+
+- **Tool heads: changed as intended.** Pickaxe, axe, shovel and sword now have vanilla's outline, also in materials that were never practised.
+  Tools are judged by identical pixels (at most 4%, limit 30%); by the old rule, which also counts shape, 49 of 96 would be too close.
+- **Ingots: fixed for metals.** Silver, iron, gold, copper, steel, tin and mithril: 42 of 42 are a bar. None of 66 ingot tries is too close to a
+  Minecraft or mod item (highest shading match .72, limit .80).
+- **New ingot names: partly.** Mithril and zinc work and were never drawn. Tin works but looks almost like our steel ingot. "Adamantine ingot" is
+  a shapeless lump, "ruby ingot" looks more like a gem. "Silver bar" is still mostly a scrap, and "silver ring" a blue lump: only the word
+  "ingot" was learned.
+- **Gold nugget: fixed too**, a small lump instead of a plate with a hole.
+- **Less variety.** The tries of one prompt look nearly the same, and ingots repeat our 12 drawings almost pixel for pixel. All of them are ours.
+- **Sword grip: worse.** Less brown than before, and a ruby sword is still red all over, even when the prompt asks for a dark wooden handle.
+- **Everyday blocks and items: no change seen** in 24 blocks and 18 items other than tools, staff and ingots.
+- **Still not right in any round:** hammer, hoe, sickle, spear, rake, gear, key, muffin, telescope, robot arm.
+
+Whether round 7 replaces round 5 in the app depends on blind test 4 (`feedback/blind-4/`).
