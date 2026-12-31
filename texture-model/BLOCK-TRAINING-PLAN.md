@@ -569,4 +569,23 @@ ingot. The 31 moulds are now in `data/retired.jsonl`, which `copycheck.py` and `
 
 **In the app:** `preview/round7.pt` (`mc6`, 4,500 steps, half precision, 12 MB) is now the first choice. Round 5 stays in the list.
 
-**Next round, not started:** brown grips on swords in every colour; ingots closer to the shape players know; hammers.
+**Next:** round 8, below.
+
+## Round 8: one stick handle, more colours, hammers (31 December 2026)
+
+**What changed in the practice set**
+- **One handle for every tool:** Minecraft's stick, same shape and the same four browns. The owner's rule: "Unless a handle is using a different material
+  than sticks, its fine to use the same shape handle, and same color." Before, we had three sets of browns, and the sword grip sat one pixel too high.
+- **13 more tool materials**, 28 in all, above all reds and pinks (garnet, redstone, spinel, carnelian, rose quartz). Not one of the 15 old ones was red,
+  the likely reason that a ruby sword comes out with a red grip.
+- **Hammers:** 27 drawings of our own, a block-shaped head on the same stick. "Steel hammer" is left out, to test a new name.
+- **Captions name the handle** ("garnet sword with a wooden handle").
+- 138 tools instead of 59. None is too close to the 2,500 reference items: at most 7% identical pixels, limit 30%. The four stick browns no longer
+  count in that check (`too_close.py --shape-ok`, `synth2.py --check`), because the owner allows them.
+- **Not changed:** ingots. All three got "Odd shape" in blind test 4. The owner's rule about vanilla's shapes is about tools, so ingots wait for an answer.
+
+**Run `mc7`:** 3,000 steps from the end of round 7, same settings. Shorter than round 7, because more practice also makes the tries of one prompt more alike.
+
+**Test, fixed before the run is seen:** the same 24 tool prompts and seeds as rounds 5 to 7; handle and sword grip against Minecraft's; "steel hammer" by eye,
+4 tries; 12 metal prompts, 6 tries each; "stone" and everyday blocks; copy check. Round 8 replaces round 7 in the app only if the sword grips are
+browner, nothing else in this list got worse, and the owner prefers it in a blind test.

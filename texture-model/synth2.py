@@ -89,22 +89,22 @@ T={'pickaxe':("""
 ..11............
 ................""",'pickaxe','mines stone and ores','a wooden stick handle'),
 'sword':("""
-.............oo.
+.............ooo
 ............ohlO
 ...........ohlmO
 ..........ohlmO.
 .........ohlmO..
 ........ohlmO...
-...oo..ohlmO....
-..oggOohlmO.....
-...OgdhlmO......
-....OdmmO.......
-....24dgO.......
-...231OggO......
-.o241..OgO......
-odgO....O.......
-oggO............
-.OO.............""",'sword','melee weapon for fighting','a crossguard and pommel'),
+..oo...ohlmO....
+..ogo.ohlmO.....
+...ogOhlmO......
+...OggdmO.......
+....OggO........
+...23OggO.......
+..241.OggO......
+oo31....OO......
+ogO.............
+OOO.............""",'sword','melee weapon for fighting','a crossguard and pommel'),
 'axe':("""
 ................
 .........oo.....
@@ -139,6 +139,23 @@ oggO............
 ..241...........
 ...11...........
 ................""",'shovel','digs dirt and sand','a wooden stick handle'),
+'hammer':("""
+................
+........oO......
+.......ohhO.....
+......olhhhO....
+.....odlllhhO...
+.....OddmmlhhO..
+......OddmmlhhO.
+.......OddmmlhO.
+.......2OddmmO..
+......231OddO...
+.....241..OO....
+....231.........
+...241..........
+..231...........
+..11............
+................""",'hammer','shapes metal and breaks rock','a wooden stick handle'),
 'ingot':("""
 ................
 ................
@@ -243,19 +260,25 @@ oggO............
 ................""",'food','warm meal that restores hunger','a wooden bowl, because soup needs a container')}
 GEMS={k:MAT[k] for k in('ruby','sapphire','emerald','amethyst','jade','quartz','obsidian')}|{'topaz':(236,160,40),'diamond':(110,224,220)}
 METAL={k:MAT[k] for k in('copper','iron','gold','stone','obsidian','bone','emerald','amethyst','sapphire','jade')}|{'steel':(140,148,162),'bronze':(186,132,62),'silver':(214,222,232),'cobalt':(44,90,190),'diamond':(110,224,220)}
+# only for tools: more colours, above all reds and pinks, so that a red sword does not come to mean a red grip
+METAL2=METAL|{'garnet':(150,32,44),'redstone':(204,36,24),'spinel':(222,62,96),'carnelian':(214,92,50),'rose quartz':(236,160,178),'amber':(232,150,36),'peridot':(150,196,64),'turquoise':(64,190,178),'onyx':(54,50,60),'pearl':(232,226,216),'lead':(92,96,128),'brass':(200,164,74),'platinum':(182,206,208)}
 SOUP={'tomato':(206,56,36),'pumpkin':(230,140,40),'pea':(112,160,60),'beetroot':(156,34,66),'potato':(226,204,140),'onion':(200,150,90),'fish':(224,196,176),'carrot':(236,134,44)}
 FISH={'salmon':(204,92,76),'trout':(130,150,120),'tuna':(70,100,150),'golden':(240,184,50),'piranha':(150,50,60),'cave':(150,130,190),'cod':(178,152,116)}
 INGOT={'iron':(204,204,206),'gold':(246,206,70),'copper':(200,110,82),'steel':(140,148,162),'silver':(214,222,232),'bronze':(186,132,62),'brass':(200,164,74),'tin':(172,186,190),'lead':(92,96,128),'cobalt':(52,98,190),'nickel':(178,170,136),'platinum':(182,206,208),'mithril':(112,184,196),'titanium':(142,146,162)}
-TOOLS=('pickaxe','sword','axe','shovel'); PAINTED=TOOLS+('ingot',); WTOOL=.9   # some 70 pictures only: at the .3 of the other rows here each would be practised a few dozen times
-# wooden handles, darkest to lightest. Minecraft's way: strong dark browns, three pixels wide, shaded by the wood itself with no other outline
-HANDLE=[((44,31,15),(77,55,25),(108,79,36),(141,105,48)),((38,26,14),(68,45,22),(98,66,31),(128,88,42)),((47,35,19),(82,62,31),(114,88,42),(146,115,56))]
+TOOLS=('pickaxe','sword','axe','shovel','hammer'); PAINTED=TOOLS+('ingot',); WTOOL=.9   # some 70 pictures only: at the .3 of the other rows here each would be practised a few dozen times
+# the stick handle, darkest to lightest: the four browns of Minecraft's stick, the same on every tool (owner's rule: "Unless a handle is using a different
+# material than sticks, its fine to use the same shape handle, and same color"). The copy checks do not count these four colours
+HANDLE=((40,30,11),(73,54,21),(104,78,30),(137,103,39))
 def tones(c):
     """the way Minecraft shades a tool: one colour strength throughout, three head tones close together, then a jump to two dark rims (o above and left, O below and right). g is for guard and end knob"""
     h,l,s=colorsys.rgb_to_hls(*[v/255 for v in c]); l=max(l,.2); f=lambda L: np.array([255*v for v in colorsys.hls_to_rgb(h,min(1,max(0,L)),s)])
     return dict(o=f(max(.13,l*.34)),O=f(max(.075,l*.19)),g=f(l*.55),d=f(l*.74),m=f(l),l=f(l+(1-l)*.3),h=f(l+(1-l)*.72))
-def tool(t,c,r):
-    """head, guard and end knob in the tool's own material, handle in wood. The outlines follow vanilla's on purpose, so a tool is recognised at once (owner's rule, as most mods do); shades and colours are our own. Already in Minecraft's contrast, so mcstyle.py must leave it alone (the row is marked `styled`)"""
-    P=tones(c)|{str(i+1):v for i,v in enumerate(HANDLE[r.integers(3)])}; a=np.zeros((N,N,4),np.uint8)
+def stick(t,nm):
+    """captions that name the handle"""
+    return [f'{nm} with a wooden handle',f'{nm} with a dark brown stick handle'] if t in TOOLS else []
+def tool(t,c):
+    """head, guard and end knob in the tool's own material, handle in wood. The outlines follow vanilla's on purpose, so a tool is recognised at once (owner's rule, as most mods do); the head's shades and colours are our own. Already in Minecraft's contrast, so mcstyle.py must leave it alone (the row is marked `styled`)"""
+    P=tones(c)|{str(i+1):v for i,v in enumerate(HANDLE)}; a=np.zeros((N,N,4),np.uint8)
     for y,l in enumerate(T[t][0].strip().split('\n')):
         for x,ch in enumerate(l):
             if ch!='.': a[y,x]=(*np.clip(P[ch],0,255).round(),255)
@@ -273,7 +296,7 @@ def row(name,kind,tile,cat,pur,mats,part,why,group,cap,var=0):
     fn=name.replace(', ','_').replace(' ','_')+f'_{var}.png'; k='seamless block' if tile else kind
     C=[name,f'minecraft {k} texture, {name}',f'{name}, {cat}, {pur}']+cap+([f'{name}, shown with {part}'+(f', because {why}' if why else '')] if part else [])
     return dict(file='images/synthetic2/'+fn,size=16,kind=kind,tile=tile,group=group,weight=WTOOL if cat in PAINTED else .3,name=name,category=cat,purpose=pur,materials=mats,recipe=None,parts=[dict(part=part,in_recipe=None,why=why)] if part else [],colors=[],lore=[],captions=C,mod='original synthetic art',authors=['project'],license='CC0-1.0',source='synth2.py',original_path='',vanilla_similarity=None,synthetic=True,**({'styled':True} if cat in PAINTED else {}))
-HELD=(('pickaxe','copper'),('sword','ruby'),('ingot','tin'),('ingot','mithril'),('potion','green'))   # never drawn: used to test names the model has not practised
+HELD=(('pickaxe','copper'),('sword','ruby'),('hammer','steel'),('ingot','tin'),('ingot','mithril'),('potion','green'))   # never drawn: used to test names the model has not practised
 def main():
     rows=[json.loads(l) for l in open('data/dataset.jsonl') if '"source": "synth2.py"' not in l]; g0=max(r['group'] for r in rows)+1; gid={}; new=[]; out=pathlib.Path('data/images/synthetic2'); out.mkdir(parents=True,exist_ok=True); [f.unlink() for f in out.glob('*.png')]
     def add(name,a,kind,tile,cat,pur,mats,part,why,key,cap,var=0):
@@ -308,18 +331,19 @@ def main():
             nm=f'{n} {p}'; R1=ramp(c,6,.42); a=f(R1,R(nm))
             if p=='glazed tiles': z=chiseled(np.vstack([ramp((236,232,220),6,.2)]),R(nm+'x')); a=np.where((a.sum(-1)>np.median(a.sum(-1)))[...,None],z,a)
             add(nm,a,'block',True,'building block','coloured decorative block',[],None,None,(p,nm),[f'{n} coloured {p}'])
-    for t,D in(('pickaxe',METAL),('sword',METAL),('axe',METAL),('shovel',METAL),('ingot',INGOT),('gem',GEMS),('crystal',GEMS|{k:COL[k] for k in('pink','green','white')}),('potion',COL),('fish',FISH),('soup',SOUP)):
+    for t,D in(*((t,METAL2) for t in TOOLS),('ingot',INGOT),('gem',GEMS),('crystal',GEMS|{k:COL[k] for k in('pink','green','white')}),('potion',COL),('fish',FISH),('soup',SOUP)):
         _,cat,pur,part=T[t]; pa,_,why=part.partition(', because ')
         for m,c in D.items():
             if (t,m) in HELD: continue
             nm={'potion':f'{m} potion','gem':f'{m} gem','fish':f'raw {m} fish' if m not in('salmon','trout','tuna','cod','piranha') else f'raw {m}','soup':f'bowl of {m} soup'}.get(t,f'{m} {t}'); w=[(134,96,54),(92,62,36),(170,130,84)][R(nm).integers(3)]
-            add(nm,tool(t,c,R(nm)) if t in PAINTED else sprite(t,c,R(nm),w),'item',False,cat,pur,[m] if t not in('potion','soup','fish') else [],pa,why or None,t,[f'{m} coloured liquid in a potion bottle, {cat}' if t=='potion' else f'{nm}, made of {m}' ])
+            add(nm,tool(t,c) if t in PAINTED else sprite(t,c,R(nm),w),'item',False,cat,pur,[m] if t not in('potion','soup','fish') else [],pa,why or None,t,[f'{m} coloured liquid in a potion bottle, {cat}' if t=='potion' else f'{nm}, made of {m}' ]+stick(t,nm))
     if '--check' in sys.argv:
         V=np.stack([x[1] for x in pickle.load(open(sys.argv[sys.argv.index('--check')+1],'rb'))]).astype(float); vn=[x[0] for x in pickle.load(open(sys.argv[sys.argv.index('--check')+1],'rb'))]; mv=(V[...,3]>40).reshape(len(V),-1).astype(float); lv=(V[...,:3]@[.299,.587,.114]).reshape(len(V),-1)*mv; keep=[];drop=collections.Counter()
         for r,a in new:
             m=(a[...,3]>40).ravel().astype(float); l=(a[...,:3]@[.299,.587,.114]).ravel()*m; n=np.maximum(mv@m,1); x=lv@m; y=mv@l; cc=(lv@l/n-x*y/n/n)/np.sqrt(np.maximum((lv**2)@m/n-(x/n)**2,4)*np.maximum(mv@(l**2)/n-(y/n)**2,4)); iou=n/(m.sum()+mv.sum(1)-n); s=np.where(iou>.6,cc,0)*iou
-            ex=((a[None,...,:3]==V[...,:3]).all(-1)&(a[None,...,3]>0)&(V[...,3]>0)).reshape(len(V),-1).sum(1).max()/m.sum(); r['vanilla_similarity']=round(float(s.max()),3)
-            if s.max()>=.8 and r['category'] not in TOOLS or ex>=.3:   # tools may have vanilla's shape (owner's rule), never its pixels
+            wood=(a[...,None,:3]==np.array(HANDLE)).all(-1).any(-1)&(r['category'] in TOOLS)   # the stick handle may be Minecraft's (owner's rule)
+            ex=((a[None,...,:3]==V[...,:3]).all(-1)&(a[None,...,3]>0)&(V[...,3]>0)&~wood).reshape(len(V),-1).sum(1).max()/m.sum(); r['vanilla_similarity']=round(float(s.max()),3)
+            if s.max()>=.8 and r['category'] not in TOOLS or ex>=.3:   # tools may have vanilla's shape and stick handle (owner's rule), never the pixels of its heads
                 drop[(r['category'],vn[s.argmax()])]+=1
             else: keep.append((r,a))
         print('dropped as too close to vanilla',sum(drop.values()),drop.most_common(12)); new=keep
@@ -327,9 +351,13 @@ def main():
     open('data/dataset.jsonl','w').write('\n'.join(map(json.dumps,rows))); print('added',len(new),'total',len(rows)); return new
 def redraw():
     """only the tools and ingots, in place, adding any that are missing: every other row and picture stays as it is"""
-    L=[json.loads(l) for l in open('data/dataset.jsonl')]; n=0; have={r['name'] for r in L if r['source']=='synth2.py'}; g=max(r['group'] for r in L)+1; _,cat,pur,part=T['ingot']; pa,_,why=part.partition(', because ')
-    L+=[row(f'{m} ingot','item',False,cat,pur,[m],pa,why,g,[f'{m} ingot, made of {m}']) for m in INGOT if ('ingot',m) not in HELD and f'{m} ingot' not in have]
-    for r in L:
-        if r.get('source')=='synth2.py' and r['category'] in PAINTED: a=tool(r['category'],(INGOT if r['category']=='ingot' else METAL)[r['materials'][0]],np.random.default_rng(zlib.crc32(r['name'].encode()))); Image.fromarray(a).save('data/'+r['file']); r['styled']=True; r['weight']=WTOOL; r['fit']=fit(a,'item',r['name']); n+=1
+    L=[json.loads(l) for l in open('data/dataset.jsonl')]; n=0; have={r['name']:r for r in L if r['source']=='synth2.py' and r['category'] in PAINTED}
+    for t in PAINTED:
+        _,cat,pur,part=T[t]; pa,_,why=part.partition(', because '); g=next((r['group'] for r in have.values() if r['category']==cat),max(r['group'] for r in L)+1)
+        for m,c in (INGOT if t=='ingot' else METAL2).items():
+            if (t,m) in HELD: continue
+            nm=f'{m} {t}'; a=tool(t,c); q=dict(row(nm,'item',False,cat,pur,[m],pa,why or None,g,[f'{nm}, made of {m}']+stick(t,nm)),fit=fit(a,'item',nm)); Image.fromarray(a).save('data/'+q['file']); n+=1
+            if nm in have: have[nm].update(q)
+            else: L.append(q)
     open('data/dataset.jsonl','w').write(''.join(json.dumps(r)+'\n' for r in L)); print('drew',n,'tools and ingots')
 if __name__=='__main__': redraw() if '--tools' in sys.argv else main()

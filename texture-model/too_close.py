@@ -1,10 +1,12 @@
 """Is a texture too close to someone else's art? Same rule as synth2.py --check (shading match >= .8 or >= 30% identical pixels),
 also tried under the 8 flips/rotations. usage: python too_close.py REFS.npz IMAGE_OR_FOLDER... [--shape-ok]
---shape-ok: only identical pixels count. For tools, which may have vanilla's shape because that makes them recognisable (owner's rule).
+--shape-ok: only identical pixels count, and the four browns of a stick handle do not. For tools, which may have vanilla's shape because that makes them
+recognisable, and vanilla's stick handle in the same colours (owner's rules).
 REFS.npz (px: N,16,16,3 uint8, name: N) is built from game and mod files on your own machine and is never committed."""
 import pathlib,sys,numpy as np
 from PIL import Image
 SIM,COPY=.80,.30
+STICK=np.array([(40,30,11),(73,54,21),(104,78,30),(137,103,39)])
 def flat(im):
     """items: lay the picture on mid gray, so the outline counts too"""
     im=im.convert('RGBA'); a=np.asarray(im); g=np.full(a.shape[:2]+(3,),128,np.uint8); m=a[...,3]>=128; g[m]=a[m][:,:3]; return g
@@ -18,5 +20,5 @@ class Refs:
     def bad(s,a,mask=None): m,_,e,_=s.score(a,mask); return m>=SIM or e>=COPY
 if __name__=='__main__':
     ok='--shape-ok' in sys.argv; A=[a for a in sys.argv[1:] if a!='--shape-ok']; R=Refs(A[0]); F=[f for p in map(pathlib.Path,A[1:]) for f in(sorted(p.rglob('*.png')) if p.is_dir() else [p])]; n=0
-    for f in F: im=Image.open(f).convert('RGBA'); m,a,e,b=R.score(flat(im),np.asarray(im)[...,3]>=128); x=m>=SIM and not ok or e>=COPY; n+=x; print('TOO CLOSE' if x else 'ok       ',f'{m:.2f} {a} | identical {e:.0%} {b} | {f.name}')
+    for f in F: im=Image.open(f).convert('RGBA'); p=np.asarray(im); m,a,e,b=R.score(flat(im),(p[...,3]>=128)&~(ok&(p[...,None,:3]==STICK).all(-1).any(-1))); x=m>=SIM and not ok or e>=COPY; n+=x; print('TOO CLOSE' if x else 'ok       ',f'{m:.2f} {a} | identical {e:.0%} {b} | {f.name}')
     print(n,'of',len(F),'too close')
