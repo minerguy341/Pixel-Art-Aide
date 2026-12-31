@@ -656,3 +656,30 @@ Eight tools from round 7, as the app was, and the same eight from round 8 with t
 **Test, fixed before the run is seen:** the same 24 tool prompts and seeds; stone hoe, iron spear and copper sickle by eye, 4 tries each; 12 metal prompts, 6 tries
 each, with a close look at the outline of tin, mithril and silver bar, and at "adamantine ingot" and "ruby ingot"; "stone" and everyday blocks; copy check. Then a
 blind test with the owner against round 8: ingots and the three new tools.
+
+**Result (3,000 steps, 50 minutes; val .173 at the end, .168 at step 1,500, other practice pictures than in round 8, so not comparable)**
+
+| Fixed test | Round 8 | Round 9 |
+|---|---|---|
+| Ingots with exactly vanilla's outline, 11 prompts of 6 tries | not the aim | 59 of 66; "adamantine ingot" 0 of 6, one "ruby ingot" 4 pixels off |
+| "silver bar" | scraps | 6 of 6 are ingots |
+| "ruby ingot" | gem-like in round 7, not retested in round 8 | 6 of 6 are ingots |
+| Outline of "iron spear" against our drawing | 73 to 76% | 100% |
+| Outline of "stone hoe" | 59 to 65% | 100% |
+| Outline of "copper sickle" | a round lump, about 30% | 87 to 95% |
+| Color of the stick on 12 tools, mean distance from the browns we drew | 10.5 | 9.3 |
+| "stone" and "gray stone", right color | 48 of 48 | 48 of 48 |
+| Too close to a reference item | 0 of 96 | 0 of 162 |
+| Tools that repeat one of our own drawings | 64 of 96 | 81 of 96 |
+
+Tin and mithril ingots, never practised, come out right in shape and color. Tools and everyday blocks look as before. The spear,
+hoe, sickle and stick rows are measured without the exact-handle step (`handle.py`), in both rounds: the app adds that step to either one.
+
+**Not right yet**
+- **Colors of the new tools in materials they never practised:** the stone hoe is tan (about 201, 169, 116) instead of gray, the copper sickle more pink than copper,
+  the iron spear a little yellow. Seven other stone tools are in the practice set, all gray, so the model did not carry that color over to a new shape.
+- "adamantine ingot" is still a lump: the word is too rare.
+- Slightly worse: "silver spoon" is a lump now, "cheese wheel" shows fewer cut wheels. "ruby block" gave stripes in 2 of 4.
+- Unchanged: key, gear, muffin, telescope, robot arm, rake.
+
+Whether round 9 replaces round 8 in the app depends on blind test 6 (`feedback/blind-6/`).
