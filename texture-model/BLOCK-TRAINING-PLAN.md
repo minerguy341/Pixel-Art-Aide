@@ -714,3 +714,27 @@ diagonal stripes on 3 of 18 gem blocks (ruby, emerald, sapphire; the same try ea
 The owner has not blind tested blocks since round 5.
 
 **Decision:** "Round 9 for items", said the owner, so the app now uses round 9 for items and round 8 for blocks (`PAIR` in `app.py`, `python app.py preview`).
+
+## Round 10: armor and crafting ingredients (31 December 2026)
+
+Asked for by the owner: "Now we need to try armor and crafting ingredients, like sticks, individual bricks, etc." Round 9 fails nearly all of these: a helmet is a gem, a
+chestplate a block, a stick a flower stem, a brick a wall. The practice set had no armor, stick, single brick or gear of ours.
+
+**New practice art (`crafting.py`, 340 pictures, 25 shapes, all hand placed)**
+- **Armor:** helmet, chestplate, leggings and boots in 28 metals and gems, the same four in chainmail, and cap, tunic, pants and boots in 8 leathers.
+- **Ingredients:** stick (10), single brick (10), nugget (19), gear (23), plate (21), rod (16), dust (21), wire (8), string (5), leather (8), paper (4), coal and other fuel (4),
+  flint (4), soft balls (7), shards (13), raw ore (10), circuit board (4).
+- **Outlines are our own.** The owner has allowed vanilla's outlines for tools and ingots only, so these are held to the strict check, shape included. 339 of 340 pass (closest 0.77,
+  limit 0.80; at most 5% identical pixels). The exception is "stick", which uses the four browns of Minecraft's stick, as the owner allowed for handles; without those it shares no pixel.
+- **Minecraft style check (`mcstyle.fit`, 1.25 is as calm as a typical Minecraft texture):** averages 0.8 to 1.25 per shape. Wire and string first scored 0.2 and were redrawn calmer.
+- **Never drawn, to test new names:** ruby helmet, copper and emerald chestplate, mithril leggings, cobalt and tin boots, blue brick, tin and lead nugget, copper gear, copper plate,
+  copper rod, copper wire, ruby and tin dust, quartz shard.
+- Tools and ingots are not touched in this round. The spear's head and the sickle's blade still need redrawing.
+
+**Run `mc9`:** 4,000 steps from the end of round 9, same settings. More steps than before, because there are 25 new shapes instead of 3.
+
+**Test, fixed before the run is seen**
+- 42 armor and ingredient prompts (12 of them never practised), 4 tries each, against round 9: is it the right thing, in the right color?
+- To see that nothing is lost: the 24 tool prompts, the 11 ingot prompts, everyday items and blocks, "stone".
+- Copy check as before.
+- Then a blind test for the owner: 20 pictures, 16 names from round 10 (half never practised) and 4 of them from round 9 too, first try only.
