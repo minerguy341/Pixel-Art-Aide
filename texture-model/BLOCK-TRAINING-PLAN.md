@@ -542,3 +542,31 @@ Training: 4,500 steps in 76 minutes. Validation loss .1646 at step 3,000 and .16
 - **Still not right in any round:** hammer, hoe, sickle, spear, rake, gear, key, muffin, telescope, robot arm.
 
 Whether round 7 replaces round 5 in the app depends on blind test 4 (`feedback/blind-4/`).
+
+## Blind test 4: tools and ingots (31 December 2026)
+
+The owner scored seven tools and three ingots from round 5 and the same ten from round 7, new seed, always the first try: `feedback/blind-4/`.
+
+| | Round 5 | Round 7 |
+|---|---|---|
+| Average score, all ten | 3.2 | 4.4 |
+| Average, seven tools | 3.6 | 4.6 |
+| Average, three ingots | 2.3 | 4.0 |
+| Pictures scored 4 or 5 | 5 of 10 | 9 of 10 |
+| Handle or hilt called wrong | 5 of 7 tools | 1 of 7 tools |
+| Head or blade called wrong | 1 of 7 tools | 0 of 7 tools |
+
+- **Round 7 is better** on 8 of the 10 prompts. Five of its seven tools got a 5: both pickaxes, the axe, the shovel and the emerald sword.
+- **Worse: ruby sword with a dark wooden handle**, 4 in round 5 and 3 in round 7. That is the red grip that the measurements showed too.
+- **Gold ingot: round 5's score does not count.** It got a 5, but the owner recognised it as "direct copy of Tinker's Construct mold", and it is:
+  same outline 100%, same colours 82%, same pattern 98%. Without that prompt the averages are 3.0 and 4.4.
+- **All three round 7 ingots are a 4 with "Odd shape".** Our own ingot shape is recognisable, but not the one Minecraft players know.
+- **How far to trust it:** one judge, ten pictures a round, and the owner knew the tools had been redrawn. Round 5's tools also scored higher than in
+  blind test 3 (3.6 here, 2.4 there), with another seed and partly other prompts, so compare rounds only within one test.
+
+**Copy check fixed.** When the moulds were taken out of the practice list, the copy check stopped knowing them, so it no longer warned about that gold
+ingot. The 31 moulds are now in `data/retired.jsonl`, which `copycheck.py` and `restore.py` also read. The check calls the gold ingot a copy again.
+
+**In the app:** `preview/round7.pt` (`mc6`, 4,500 steps, half precision, 12 MB) is now the first choice. Round 5 stays in the list.
+
+**Next round, not started:** brown grips on swords in every colour; ingots closer to the shape players know; hammers.

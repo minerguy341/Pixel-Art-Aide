@@ -2,9 +2,10 @@
 Text prompt in, true 16x16 / 32x32 / 64x64 pixel art out.
 
 ## Try the small preview model first (no training, works without a GPU)
-After the two `pip` lines below: `python app.py preview/round5.pt`, then open http://localhost:7860.
-It is about a fifth of the size of the full model, 16x16 only, and was trained on a CPU. Three versions, same size, each with a sample sheet in `preview/`:
-- `round5.pt`: the newest and the closest to Minecraft's style. Best for everyday blocks and for things it has practised. It repeats practised drawings often, so watch the copy warning. Really new subjects are often not recognisable. Its sample sheet leaves out "iron shield with a red stripe", because all 8 tries copied a shield from the Spartan Shields mod.
+After the two `pip` lines below: `python app.py preview/round7.pt`, then open http://localhost:7860.
+It is about a fifth of the size of the full model, 16x16 only, and was trained on a CPU. Four versions, same size, each with a sample sheet in `preview/`:
+- `round7.pt`: the newest. In a blind test of ten tools and ingots the project owner gave it 4.4 out of 5 on average, against 3.2 for round 5. Tools have vanilla's shapes, and ingots of most metals work, also ones it never practised. Everyday blocks look the same as in round 5. It repeats our own practice drawings more often than round 5, so tries of one prompt look alike. Its sample sheet leaves out the same shield prompt as round 5's, for the same reason.
+- `round5.pt`: before the new tools and ingots. Asked for a gold ingot or gold nugget, it draws a casting mould from Tinkers' Construct. Best for everyday blocks and for things it has practised. It repeats practised drawings often, so watch the copy warning. Really new subjects are often not recognisable. Its sample sheet leaves out "iron shield with a red stripe", because all 8 tries copied a shield from the Spartan Shields mod.
 - `varied.pt`: older, less like Minecraft, but its tries differ more from each other.
 - `sharp.pt`: the older model trained for longer: sharper, more near-copies.
 
@@ -71,7 +72,7 @@ Thick fluids (lava, honey, slime, oil...) get the drips from Mojang's lava bucke
 - `blocks_basic.py`: everyday blocks (dirt, sand, bricks, cobblestone, leaves, grass, planks, wool, bookshelf, furnace...).
 - `blocks_modded.py`: metal and gem storage blocks and modded ores (tin, silver, ruby, uranium...).
 - `blocks_stone.py` (granite, marble), `blocks_wood.py` (logs: bark, cut end, stripped), `blocks_layered.py` (sandstone, limestone, travertine, shale), `blocks_dark.py` (basalt, obsidian, slate, gneiss), `blocks_ores.py` (quartz, amethyst, malachite, ores), `data/blocks_src/*.pxg`: original art. `blocks.py` adds it to the dataset and holds some out for validation.
-- `copycheck.py`: is a result a copy of a practice picture? It compares only the drawn pixels and reports outline (or pattern, for a full block) and colour separately, so moved copies are caught too. The same shape in a clearly different colour is fine within a family (cyan and jade bricks), as Minecraft does with wool and glass; it is only pointed out when the practice picture shows another kind of thing. `app.py` shows the practice picture beside each result with the differing pixels in orange. `python copycheck.py my.png [--block]` checks one file.
+- `copycheck.py`: is a result a copy of a practice picture? It compares only the drawn pixels and reports outline (or pattern, for a full block) and colour separately, so moved copies are caught too. The same shape in a clearly different colour is fine within a family (cyan and jade bricks), as Minecraft does with wool and glass; it is only pointed out when the practice picture shows another kind of thing. `app.py` shows the practice picture beside each result with the differing pixels in orange. `python copycheck.py my.png [--block]` checks one file. It also knows the pictures in `data/retired.jsonl`: no longer practised, but older models learned them and can still copy them.
 - `too_close.py`: checks a texture against game and mod art that you supply yourself. That art is never stored here.
 - `BLOCK-TRAINING-PLAN.md`: how natural blocks are being improved and scored.
 

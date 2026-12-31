@@ -46,7 +46,9 @@ def verdict(r,a,p,family):
     return 'copy' if not recoloured(a,p) else 'sibling' if family else 'recolour'
 class Practice:
     def __init__(s,root='data',size=16,rows=None):
-        s.rows=rows or [r for r in map(json.loads,open(f'{root}/dataset.jsonl')) if r['size']==size and not held(r) and pathlib.Path(root,r['file']).exists()]
+        # retired.jsonl: pictures no longer practised, but learned by the models up to round 5 or 6, so those can still copy them
+        L=[json.loads(l) for f in('dataset','retired') if pathlib.Path(root,f+'.jsonl').exists() for l in open(f'{root}/{f}.jsonl')]
+        s.rows=rows or [r for r in L if r['size']==size and not held(r) and pathlib.Path(root,r['file']).exists()]
         s.a=np.stack([rgba(Image.open(f"{root}/{r['file']}")) for r in s.rows]); s.f=np.fft.rfft2(s.parts(s.a),axes=(-2,-1)).astype(np.complex64)
     @staticmethod
     def parts(a):

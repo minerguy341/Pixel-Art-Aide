@@ -17,7 +17,7 @@ def one(m,rows):
     return m['title'],len(todo)
 if __name__=='__main__':
     by=collections.defaultdict(list)
-    for r in map(json.loads,open('data/dataset.jsonl')):
+    for r in [json.loads(l) for f in('dataset','retired') for l in open(f'data/{f}.jsonl')]:   # retired: no longer practised, kept for the copy check
         if not r.get('synthetic'): by[r['mod']].append(r)
     M={m['title']:m for m in json.load(open('data/mods.json')) if not m['reject']}; bad=0
     with ThreadPoolExecutor(6) as ex:

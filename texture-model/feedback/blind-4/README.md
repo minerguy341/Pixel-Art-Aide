@@ -12,3 +12,6 @@ sometimes be guessed from the shape. Read a small difference in score with that 
 Not in the test: hammers, sickles, hoes, spears, rakes, scimitars and double-bladed axes, because neither round can draw them yet.
 
 `key.b64` is the answer key, encoded only so that nobody reads it by accident before the scores are in. To read it: `base64 -d key.b64`.
+
+Scored on 31 December 2026. `scores.jsonl` has the owner's scores and notes. The findings are in `../../BLOCK-TRAINING-PLAN.md`, under "Blind test 4".
+Picture 15 was taken out of the key after the scoring, because it is a near copy of another project's texture.

@@ -1,0 +1,20 @@
+{"number": 1, "name": "tin ingot", "kind": "item", "round": 7, "owner": 4, "note": "Odd shape"}
+{"number": 2, "name": "gold ingot", "kind": "item", "round": 7, "owner": 4, "note": "Odd shape"}
+{"number": 3, "name": "copper pickaxe", "kind": "item", "round": 5, "owner": 4, "note": "Handle or hilt wrong"}
+{"number": 4, "name": "mithril pickaxe", "kind": "item", "round": 5, "owner": 4, "note": "Handle or hilt wrong"}
+{"number": 5, "name": "diamond axe", "kind": "item", "round": 5, "owner": 3, "note": "Handle or hilt wrong; Blade or head wrong"}
+{"number": 6, "name": "mithril ingot", "kind": "item", "round": 7, "owner": 4, "note": "Odd shape"}
+{"number": 7, "name": "emerald sword", "kind": "item", "round": 5, "owner": 4, "note": "Handle or hilt wrong"}
+{"number": 8, "name": "wooden staff with a purple gem", "kind": "item", "round": 5, "owner": 3, "note": "Odd shape"}
+{"number": 9, "name": "tin ingot", "kind": "item", "round": 5, "owner": 1, "note": "Odd shape"}
+{"number": 10, "name": "gold shovel", "kind": "item", "round": 7, "owner": 5, "note": ""}
+{"number": 11, "name": "diamond axe", "kind": "item", "round": 7, "owner": 5, "note": ""}
+{"number": 12, "name": "ruby sword with a dark wooden handle", "kind": "item", "round": 7, "owner": 3, "note": "Handle or hilt wrong"}
+{"number": 13, "name": "mithril ingot", "kind": "item", "round": 5, "owner": 1, "note": "Odd shape"}
+{"number": 14, "name": "emerald sword", "kind": "item", "round": 7, "owner": 5, "note": ""}
+{"number": 15, "name": "gold ingot", "kind": "item", "round": 5, "owner": 5, "note": "direct copy of Tinker's Construct mold"}
+{"number": 16, "name": "gold shovel", "kind": "item", "round": 5, "owner": 3, "note": "Odd shape"}
+{"number": 17, "name": "mithril pickaxe", "kind": "item", "round": 7, "owner": 5, "note": ""}
+{"number": 18, "name": "copper pickaxe", "kind": "item", "round": 7, "owner": 5, "note": ""}
+{"number": 19, "name": "wooden staff with a purple gem", "kind": "item", "round": 7, "owner": 4, "note": ""}
+{"number": 20, "name": "ruby sword with a dark wooden handle", "kind": "item", "round": 5, "owner": 4, "note": "Handle or hilt wrong"}
