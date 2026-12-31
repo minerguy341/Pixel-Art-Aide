@@ -738,3 +738,29 @@ chestplate a block, a stick a flower stem, a brick a wall. The practice set had 
 - To see that nothing is lost: the 24 tool prompts, the 11 ingot prompts, everyday items and blocks, "stone".
 - Copy check as before.
 - Then a blind test for the owner: 20 pictures, 16 names from round 10 (half never practised) and 4 of them from round 9 too, first try only.
+
+**Result (4,000 steps, 75 minutes; val .169 at the end, with other practice pictures than round 9, so not comparable)**
+
+| Fixed test | Round 9 | Round 10 |
+|---|---|---|
+| Outline within 95% of our drawing, 29 practised prompts of 4 tries | 0 of 116 | 112 of 116; the other four are "sulfur dust" |
+| The same for 11 prompts in materials we never drew for that item | 0 of 44 | 44 of 44 |
+| Ingots with exactly vanilla's outline, 11 prompts of 6 tries | 59 of 66 | 60 of 66; "adamantine ingot" still 0 of 6 |
+| "stone" and "gray stone", right color | 48 of 48 | 48 of 48 |
+| Diagonal stripes on gem blocks | 3 of 18 | 0 of 18 |
+| Too close to a reference item: armor and ingredients (shape counts) | not checked | 0 of 168 |
+| Too close to a reference item: tools and ingots (identical pixels only) | 0 of 162 | 0 of 162 |
+
+- **New materials work:** ruby helmet, copper chestplate, mithril leggings, cobalt boots, blue brick and copper gear have the right shape and color, by eye, without a practice picture.
+- **Tools, blocks and everyday items look as before,** by eye. "lapis shovel" is bluer and "bronze gear" is a gear now. One of four "steel sword" tries has an odd orange grip.
+- **Little variety:** four tries of one name are nearly the same picture, and nearly the same as our drawing. The model has one shape per thing, because we drew one shape per thing.
+
+**Two names copy a mod's picture.** The strict check above compares with vanilla and the reference mods, not with the practice set. Against the practice set, "copper
+wire" (4 of 4 tries) is Create: New Age's wire spool, and "sulfur dust" is Mekanism's dust (2 of 4 count as copies, the other two are close to it too). Both mods
+allow reuse with credit and both are in `data/CREDITS.md`, but the model should not hand out others' pictures as new ones. Round 9 already did this with both names,
+4 of 4 tries each. The app marks such pictures as copies. The cause: "copper wire" has only that one item picture to learn from, and "sulfur dust" has two,
+Mekanism's and ours. "copper wire" was left undrawn on purpose, which was a poor pick for a held-back name. To do: draw our own and take those two out of practice.
+
+**Still wrong:** adamantine ingot, stone hoe (tan), copper sickle (pinkish), spear head, key, muffin, wizard hat, telescope, robot arm, rake.
+
+Whether round 10 replaces round 9 for items depends on blind test 7 (`feedback/blind-7/`). Until then the app stays as it is.
