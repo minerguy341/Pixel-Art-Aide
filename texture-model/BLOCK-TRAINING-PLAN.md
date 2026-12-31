@@ -638,5 +638,21 @@ Eight tools from round 7, as the app was, and the same eight from round 8 with t
 - **How far to trust it:** one judge, eight pictures a round, almost all at the top of the scale, and the owner had seen the practice hammers. Tools of these
   five kinds are good enough now; a further test of them would tell little.
 
-**Next, not started:** ingots closer to the shape players know (waiting for the owner's answer about vanilla's ingot shape), then tools without a drawing of
-our own: hoe, spear, sickle.
+**Next:** round 9, below.
+
+## Round 9: ingots on vanilla's outline, hoes, spears and sickles (31 December 2026)
+
+**What changed in the practice set**
+- **Ingots redrawn on vanilla's outline.** Asked whether ingots may copy vanilla's shape, the owner said: "They may, most modded ingots do." The stamp on top is
+  gone. Light, shades and colors are ours. 22 metals and gems instead of 12, and each is also called a "bar", because "silver bar" came out as scraps.
+- **Hoes, spears and sickles:** 27 of each. The hoe has vanilla's outline, spear and sickle are our own shapes. All on the same stick handle.
+- **Hammers** with the centered handle.
+- 241 tools and ingots in all. None is too close to the 2,500 reference items: at most 7% identical pixels, limit 30%. Ingots are now judged like tools,
+  by identical pixels only (`too_close.py --shape-ok`, `synth2.py --check`).
+- **Never drawn, to test new names:** stone hoe, iron spear, copper sickle, tin ingot, mithril ingot, besides the earlier ones (ruby sword, copper pickaxe, steel hammer).
+
+**Run `mc8`:** 3,000 steps from the end of round 8, same settings.
+
+**Test, fixed before the run is seen:** the same 24 tool prompts and seeds; stone hoe, iron spear and copper sickle by eye, 4 tries each; 12 metal prompts, 6 tries
+each, with a close look at the outline of tin, mithril and silver bar, and at "adamantine ingot" and "ruby ingot"; "stone" and everyday blocks; copy check. Then a
+blind test with the owner against round 8: ingots and the three new tools.
