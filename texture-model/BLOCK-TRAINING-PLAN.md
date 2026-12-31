@@ -713,4 +713,4 @@ Four ingots and four tools from round 8, and the same eight from round 9, both w
 diagonal stripes on 3 of 18 gem blocks (ruby, emerald, sapphire; the same try each time) and round 8 on none. Round 5 draws "blue glass" as planks or stripes, rounds 8 and 9 as glass.
 The owner has not blind tested blocks since round 5.
 
-**Recommendation:** round 9 for items, round 8 for blocks (a small difference). The app's default is unchanged until the owner decides.
+**Decision:** "Round 9 for items", said the owner, so the app now uses round 9 for items and round 8 for blocks (`PAIR` in `app.py`, `python app.py preview`).

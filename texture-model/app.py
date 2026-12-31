@@ -2,22 +2,26 @@
 import base64,io,json,pathlib,sys,threading,time,feedback
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 HERE=pathlib.Path(__file__).parent; LOCK=threading.Lock(); RATE=threading.Lock()
-S=dict(app='texture-generator',model='',ready=False,error=''); G=None; OPEN=0; SEEN=0.  # OPEN: pages connected now; SEEN: when that last changed
+S=dict(app='texture-generator',model='',ready=False,error=''); G=None; OPEN=0; SEEN=0.  # G: {'item': model, 'block': model}, often one model twice. OPEN: pages connected now; SEEN: when that last changed
+PAIR={'preview':dict(item='preview/round9.pt',block='preview/round8.pt')}  # one choice in the list, two models: the owner's pick after blind test 6
 def models():
     """[(file, label, sizes)], best choice first. Sizes come from the sample sheets training writes."""
     L=[]
     for d in sorted((p for p in pathlib.Path('runs').glob('*') if (p/'best.pt').exists()),key=lambda p:-(p/'best.pt').stat().st_mtime):
         z=[s for s in(16,32,64) if any(d.glob(f'sample_{s}_*.png'))] or [16]
         L+=[dict(file=(d/f).as_posix(),label=f'{d.name}: {t}',sizes=z) for f,t in(('best.pt','more variety'),('last.pt','cleaner, more copies')) if (d/f).exists()]
-    return L+[dict(file=f'preview/{n}.pt',label=f'small preview: {n}',sizes=[16]) for n in('round8','round7','round5','varied','sharp') if pathlib.Path(f'preview/{n}.pt').exists()]
+    L+=[dict(file=k,label='small preview: round 9 for items, round 8 for blocks',sizes=[16]) for k,p in PAIR.items() if all(pathlib.Path(f).exists() for f in p.values())]
+    return L+[dict(file=f'preview/{n}.pt',label=f'small preview: {n}',sizes=[16]) for n in('round9','round8','round7','round5','varied','sharp') if pathlib.Path(f'preview/{n}.pt').exists()]
 def use(f):
-    """load a model; the text encoder is kept when switching"""
+    """load a model, or a pair; the text encoder and the practice pictures are kept when switching"""
     global G
     with LOCK:
         S.update(model=f,ready=False,error='')
         try:
             from generate import Gen
-            g=Gen(f,text=G and G.t); g.ref=G.ref if G else {}; G=g; S['ready']=True
+            p=PAIR.get(f,dict(item=f,block=f)); old=G and G['item']; g={}
+            for n in dict.fromkeys(p.values()): g[n]=Gen(n,text=old and old.t); g[n].ref=old.ref if old else g[n].ref; old=g[n]
+            G={k:g[n] for k,n in p.items()}; S['ready']=True
         except Exception as e: S['error']=f'Could not load {f}: {e}'; print(repr(e),file=sys.stderr)
 def url(im): b=io.BytesIO(); im.save(b,'PNG'); return 'data:image/png;base64,'+base64.b64encode(b.getvalue()).decode()
 class H(BaseHTTPRequestHandler):
@@ -56,7 +60,7 @@ class H(BaseHTTPRequestHandler):
             mine=hexes(q.get('colors',[])); block=q['type']=='block'
             with LOCK:
                 if not S['ready']: raise ValueError(S['error'] or 'The model is still loading')
-                g=G; name=S['model']; L=g(prompt,size,'block' if block else 'item',max(1,min(32,int(q['count']))),int(q['seed']),float(q['cfg']),30,max(2,min(64,int(q['palette']))) if q.get('palette') else 'auto',mine,bool(q.get('only')))
+                k='block' if block else 'item'; g=G[k]; name=PAIR.get(S['model'],{}).get(k,S['model']); L=g(prompt,size,k,max(1,min(32,int(q['count']))),int(q['seed']),float(q['cfg']),30,max(2,min(64,int(q['palette']))) if q.get('palette') else 'auto',mine,bool(q.get('only')))
             o=[]; old=feedback.read()
             for im in L:
                 r=g.closest(im,block,prompt); t=dict(png=url(im),rated=old.get(feedback.key(im,prompt)),item='bucket' in im.info,model=name)
