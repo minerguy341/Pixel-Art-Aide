@@ -618,3 +618,25 @@ tools, and not if the prompt names another handle ("with a bone handle"), asks f
 practice item: it changes our 138 tools and one other sword with the same outline. It works with round 7 too, except on its swords, which have the old grip.
 
 Whether round 8 replaces round 7 in the app depends on blind test 5 (`feedback/blind-5/`).
+
+## Blind test 5: tools and hammers (31 December 2026)
+
+Eight tools from round 7, as the app was, and the same eight from round 8 with the exact stick handle. New seed, always the first try: `feedback/blind-5/`.
+
+| | Round 7 | Round 8 with exact handles |
+|---|---|---|
+| Average score, all eight | 4.25 | 5.0 |
+| Average without the two hammers | 4.8 | 5.0 |
+| Handle or hilt called wrong | 3 of 8 | 0 of 8 |
+| Handle called off center | 0 of 8 | 2 of 8 (both hammers) |
+
+- **Round 8 is in the app now** (`preview/round8.pt`, `mc7`, 3,000 steps). It is better on three tools (both hammers, the ruby sword) and equal on five. The
+  condition "nothing else got worse" was not fully met ("silver bar", lapis shovel, more repeats); the owner knew that before scoring.
+- **Most of the gain is the hammers.** On the other six the rounds are close: 4.8 and 5.0.
+- **Hammer handle fixed.** It met the head half a pixel off the middle, because our practice drawing did. The drawing is centered now, and `handle.py`
+  centers the handle on hammers from round 8 too: it now also replaces a handle that sits one pixel off. No new training was needed.
+- **How far to trust it:** one judge, eight pictures a round, almost all at the top of the scale, and the owner had seen the practice hammers. Tools of these
+  five kinds are good enough now; a further test of them would tell little.
+
+**Next, not started:** ingots closer to the shape players know (waiting for the owner's answer about vanilla's ingot shape), then tools without a drawing of
+our own: hoe, spear, sickle.

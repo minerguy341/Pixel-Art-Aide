@@ -1,0 +1,16 @@
+{"number": 1, "name": "steel hammer", "kind": "item", "round": 8, "owner": 5, "note": "Handle off center"}
+{"number": 2, "name": "steel sword", "kind": "item", "round": 7, "owner": 5, "note": ""}
+{"number": 3, "name": "iron axe", "kind": "item", "round": 7, "owner": 5, "note": ""}
+{"number": 4, "name": "moonstone sword", "kind": "item", "round": 7, "owner": 5, "note": "Handle or hilt wrong"}
+{"number": 5, "name": "tin shovel", "kind": "item", "round": 8, "owner": 5, "note": ""}
+{"number": 6, "name": "copper hammer", "kind": "item", "round": 8, "owner": 5, "note": "off center handle"}
+{"number": 7, "name": "mithril pickaxe", "kind": "item", "round": 7, "owner": 5, "note": ""}
+{"number": 8, "name": "ruby sword with a dark wooden handle", "kind": "item", "round": 8, "owner": 5, "note": ""}
+{"number": 9, "name": "moonstone sword", "kind": "item", "round": 8, "owner": 5, "note": ""}
+{"number": 10, "name": "steel sword", "kind": "item", "round": 8, "owner": 5, "note": ""}
+{"number": 11, "name": "copper hammer", "kind": "item", "round": 7, "owner": 2, "note": "Blade or head wrong; Handle or hilt wrong"}
+{"number": 12, "name": "tin shovel", "kind": "item", "round": 7, "owner": 5, "note": ""}
+{"number": 13, "name": "ruby sword with a dark wooden handle", "kind": "item", "round": 7, "owner": 4, "note": "Handle or hilt wrong"}
+{"number": 14, "name": "mithril pickaxe", "kind": "item", "round": 8, "owner": 5, "note": ""}
+{"number": 15, "name": "steel hammer", "kind": "item", "round": 7, "owner": 3, "note": "unusual stray pixels in top right, and top \"center\" of hammer head"}
+{"number": 16, "name": "iron axe", "kind": "item", "round": 8, "owner": 5, "note": ""}
