@@ -1,7 +1,7 @@
 """python generate.py "mossy obsidian bricks" --size 16 --type block --count 8 [--pack my_pack]"""
 import argparse,json,pathlib,re,time,numpy as np,torch
 from PIL import Image
-from model import UNet,sample; from data import Text; from post import finish,grid,colours; from copycheck import Practice,words; import bucket
+from model import UNet,sample; from data import Text; from post import finish,grid,colours; from copycheck import Practice,words; import bucket,handle
 class Gen:
     def __init__(s,ckpt='runs/v1/best.pt',root='data',text=None):
         s.d='cuda' if torch.cuda.is_available() else 'cpu'; c=torch.load(ckpt,map_location=s.d); s.n=UNet(**c['cfg']).to(s.d).eval(); s.n.load_state_dict(c['ema']); s.t=text or Text(s.d); s.root=root; s.ref={}
@@ -14,7 +14,8 @@ class Gen:
             if not f: return [bucket.empty(k)]
             rc=(lambda c:colours(c,palette,mine,only)) if mine else None; bucket.art(bucket.ITEM[k]) if k in bucket.ITEM else bucket.art()
             return [bucket.fill_item(x,k,rc) if k in bucket.ITEM else bucket.fill(x,f,rc) for x in s(f'{f} still fluid',16,'block',count,seed,cfg,steps,palette,mine,only)]
-        h,m=s.t([prompt]); return [finish(x,palette,type,mine,only) for x in sample(s.n,h.expand(count,-1,-1),m.expand(count,-1),size,torch.full((count,),type=='block',device=s.d),steps,cfg,seed).cpu()]
+        h,m=s.t([prompt]); L=[finish(x,palette,type,mine,only) for x in sample(s.n,h.expand(count,-1,-1),m.expand(count,-1),size,torch.full((count,),type=='block',device=s.d),steps,cfg,seed).cpu()]
+        return [handle.fix(im,prompt) for im in L] if type=='item' and size==16 and palette=='auto' and not only else L   # a chosen number of colours, or only chosen colours, is left alone
     def closest(s,im,block=False,name=''):
         """the practice picture most like this one, see copycheck.py. None for a bucket, potion or tipped arrow: that is Mojang's item and generated fluid"""
         if im.info.get('bucket'): return None

@@ -589,3 +589,32 @@ ingot. The 31 moulds are now in `data/retired.jsonl`, which `copycheck.py` and `
 **Test, fixed before the run is seen:** the same 24 tool prompts and seeds as rounds 5 to 7; handle and sword grip against Minecraft's; "steel hammer" by eye,
 4 tries; 12 metal prompts, 6 tries each; "stone" and everyday blocks; copy check. Round 8 replaces round 7 in the app only if the sword grips are
 browner, nothing else in this list got worse, and the owner prefers it in a blind test.
+
+### Round 8 results (31 December 2026)
+
+3,000 steps in 49 minutes. All numbers here are what the model itself draws, before the handle step below.
+
+| | Round 7 | Round 8 | Minecraft |
+|---|---|---|---|
+| Brown pixels in the sword grip | 21% | 52% | 100% |
+| Colour distance of the handle to a stick (0 = the same), 16 tools | 16.2 | 11.6 | 0 |
+| Handle pixels that lean to olive green, 16 tools | 8% | 19% | 0% |
+| "Steel hammer" looks like a hammer, 4 tries | 0 | 4 | |
+| Ingots that are a bar, 7 metals x 6 | 42 | 42 | |
+| Plates with a hole, 12 metal prompts x 6 | 0 | 0 | |
+| "stone" and "gray stone" pass | 48 of 48 | 48 of 48 | |
+| Tools too close to the 2,500 Minecraft and mod items | 0 of 96 | 0 of 96 | |
+| Tools that repeat one of our own drawings | 46 of 96 | 64 of 96 | |
+
+- **Better:** sword grips, also on red swords, and hammers. Steel hammers were never drawn, so the shape carries over to a new material.
+- **Worse:** handles lean to olive more often, "silver bar" breaks up into scraps, a lapis shovel lost its blue, and more tools repeat a practice drawing.
+  So the condition "nothing else got worse" is not fully met. The blind test decides, with these losses in mind.
+- **No change seen:** everyday blocks, and items other than tools and metal.
+- **Still not right:** hoe, sickle, spear, rake, gear, key, muffin, telescope, robot arm.
+
+**Exact stick handles (`handle.py`).** The model tints a handle a little towards the colour of the tool, and more practice only changes the tint. Every stick
+handle is the same, so the program now sets those pixels itself, as it does for buckets: only if the picture has at least 90% of the outline of one of our
+tools, and not if the prompt names another handle ("with a bone handle"), asks for a fixed number of colours, or allows only chosen colours. Tried on every
+practice item: it changes our 138 tools and one other sword with the same outline. It works with round 7 too, except on its swords, which have the old grip.
+
+Whether round 8 replaces round 7 in the app depends on blind test 5 (`feedback/blind-5/`).
