@@ -763,4 +763,51 @@ Mekanism's and ours. "copper wire" was left undrawn on purpose, which was a poor
 
 **Still wrong:** adamantine ingot, stone hoe (tan), copper sickle (pinkish), spear head, key, muffin, wizard hat, telescope, robot arm, rake.
 
-Whether round 10 replaces round 9 for items depends on blind test 7 (`feedback/blind-7/`). Until then the app stays as it is.
+Whether round 10 replaces round 9 for items depends on blind test 7, below. Until then the app stays as it is.
+
+## Blind test 7: armor and crafting ingredients (31 December 2026)
+
+16 names from round 10, half of them in materials never practised for that item, and four of those names from round 9 too. New seed, always the first try: `feedback/blind-7/`.
+
+| Owner's average | Round 9 | Round 10 |
+|---|---|---|
+| The four names in both rounds | 2.5 | **4.25** |
+| All 16 | not tested | 3.94 |
+| 7 armor pieces | not tested | 4.14 |
+| 9 ingredients | not tested | 3.78 |
+
+| Score | Round 10 |
+|---|---|
+| 5 | gold leggings, mithril leggings ("Odd shape"), leather cap, stick, iron plate, silver nugget, copper gear |
+| 4 | ruby helmet, copper chestplate ("Odd shape") |
+| 3 | iron chestplate and cobalt boots ("Odd shape"), brick and blue brick ("Rough edges"), ruby dust ("Odd shape", "Can't tell what it is"), quartz shard ("Can't tell what it is") |
+| 2 | string ("Odd shape") |
+
+- **Round 10 against round 9:** better by two points or more on two of four names (stick 5 to 3, copper gear 5 to 1), two ties (ruby helmet 4 to 3, brick 3 to 3). The owner
+  could not tell what any of the four round 9 pictures was, and could tell all four from round 10.
+- **New materials are not the problem.** Drawn with the same outline, practised and new materials score alike: leggings 5 and 5, bricks 3 and 3, chestplates 3 and 4, helmets 5 and 4.
+  The score follows our drawing of the shape, so the next round needs better drawings, not more training on these.
+- **What the notes point to.** "Odd shape" is on 6 of the 16. Next to Minecraft's own icons (compared in the scratchpad only), ours differ like this:
+
+| Item | Ours | Minecraft's |
+|---|---|---|
+| Boots | 13 rows high, one boot taller than the other | 10 rows, both the same |
+| Chestplate | a T-shirt with hanging sleeves and a belt | broad shoulders, short sleeves, narrowing to the waist, no belt |
+| Brick | seen straight on, speckled top | tilted, plain faces |
+| String | thick closed loops, 123 pixels | a thin loose thread, 75 pixels |
+| Dust | a flat-bottomed triangle, like a tent | a round heap |
+| Shard | a smooth leaf | straight edges and a blunt, broken end |
+| Colors per picture | 10 to 12 | 3 to 9 |
+
+- **How far to trust it:** one person, one picture per name, and the owner had seen some of the practice drawings. "Rough edges" on the bricks is read here as the speckled top; that is a guess.
+  Coal, flint, leather, paper, wire, rods and circuit boards were not in the test.
+
+**Owner's answer on shapes** (passed on from another chat): armor and ingredients may use vanilla's shapes, and new shapes are allowed for unique armors.
+
+**Proposed for round 11, not started:**
+1. Redraw boots, chestplate, leggings, brick, string and dust on vanilla's outlines, with our own colors and shading, plainer (about 7 colors), and a shard with straight edges.
+2. Keep helmet, leather cap, plate, nugget, stick and gear as they are.
+3. A few unique armor sets with outlines of their own.
+4. Our own copper wire and sulfur dust in place of the two mod pictures. Still open from before: the spear's head, a shorter sickle, a gray stone hoe.
+
+The app still uses round 9 for items and round 8 for blocks. Whether round 10 takes over the items is the owner's call.

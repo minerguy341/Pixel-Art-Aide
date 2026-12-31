@@ -13,3 +13,5 @@ of the 16 round 10 pictures are what counts.
 **Copy check:** 19 of the 20 pass the strict check with the shape counted. The exception shares no pixel with any reference: a round lump that is shaded like a round shield (0.82, limit 0.80).
 
 `key.b64` is the answer key, encoded only so that nobody reads it by accident before the scores are in. To read it: `base64 -d key.b64`.
+
+Scored on 31 December 2026. `scores.jsonl` has the owner's scores and notes. The findings are in `../../BLOCK-TRAINING-PLAN.md`, under "Blind test 7".
