@@ -10,3 +10,5 @@ What it should answer: should round 9 replace round 8 in the app?
 those pairs mostly show whether round 9 is good enough, not only that it is better.
 
 `key.b64` is the answer key, encoded only so that nobody reads it by accident before the scores are in. To read it: `base64 -d key.b64`.
+
+Scored on 31 December 2026. `scores.jsonl` has the owner's scores and notes. The findings are in `../../BLOCK-TRAINING-PLAN.md`, under "Blind test 6".

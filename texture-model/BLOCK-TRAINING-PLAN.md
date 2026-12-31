@@ -683,3 +683,34 @@ hoe, sickle and stick rows are measured without the exact-handle step (`handle.p
 - Unchanged: key, gear, muffin, telescope, robot arm, rake.
 
 Whether round 9 replaces round 8 in the app depends on blind test 6 (`feedback/blind-6/`).
+
+## Blind test 6: ingots, spear, sickle and hoes (31 December 2026)
+
+Four ingots and four tools from round 8, and the same eight from round 9, both with the exact stick handle. New seed, always the first try: `feedback/blind-6/`.
+
+| Owner's average | Round 8 | Round 9 |
+|---|---|---|
+| All 8 | 3.75 | **4.6** |
+| 4 ingots | 5.0 | 5.0 |
+| 4 tools | 2.5 | **4.25** |
+
+| Name | Round 8 | Round 9 | |
+|---|---|---|---|
+| gold, copper, mithril and zinc ingot | 5, 5, 5, 5 | 5, 5, 5, 5 | tie |
+| stone hoe | 3 | 5 | round 9 |
+| emerald hoe | 3 ("Can't tell what it is") | 5 | round 9 |
+| copper sickle | 1 ("Can't tell what it is") | 3 ("Very long sickle?") | round 9 |
+| iron spear | 3 ("Spear?") | 4 ("Spear?") | one point, counted as a tie |
+
+- **Round 9 wins:** better by two points on three of eight names, five ties, none lost. Expected for hoes and sickles, which round 8 had never practised.
+- **Ingots are done:** both outlines get full marks. The only ingot note, "Odd shape", went to a round 8 one.
+- **Still off:** both spears made the owner doubt that it is a spear, so our drawing of the head is the fault. The sickle's blade is too long. Both need redrawing.
+- **What the test does not show:** the owner sees no names. The round 9 stone hoe got a 5 although it is tan and not gray.
+- **No AI judges:** only blind tests 1 and 2 had judge scores to compare with. There they were too generous for tools, so they add little here.
+- **How far to trust it:** one person, eight pictures a round, and the owner had seen the practice drawings.
+
+**Blocks, checked by eye** (20 names, 6 tries each, new seed 2707, rounds 5, 8 and 9 with the same words and seeds): rounds 8 and 9 look the same, except that round 9 drew
+diagonal stripes on 3 of 18 gem blocks (ruby, emerald, sapphire; the same try each time) and round 8 on none. Round 5 draws "blue glass" as planks or stripes, rounds 8 and 9 as glass.
+The owner has not blind tested blocks since round 5.
+
+**Recommendation:** round 9 for items, round 8 for blocks (a small difference). The app's default is unchanged until the owner decides.
