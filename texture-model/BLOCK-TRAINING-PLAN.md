@@ -734,7 +734,7 @@ chestplate a block, a stick a flower stem, a brick a wall. The practice set had 
 **Run `mc9`:** 4,000 steps from the end of round 9, same settings. More steps than before, because there are 25 new shapes instead of 3.
 
 **Test, fixed before the run is seen**
-- 42 armor and ingredient prompts (12 of them never practised), 4 tries each, against round 9: is it the right thing, in the right color?
+- 42 armor and ingredient prompts (11 of them never practised), 4 tries each, against round 9: is it the right thing, in the right color?
 - To see that nothing is lost: the 24 tool prompts, the 11 ingot prompts, everyday items and blocks, "stone".
 - Copy check as before.
 - Then a blind test for the owner: 20 pictures, 16 names from round 10 (half never practised) and 4 of them from round 9 too, first try only.
