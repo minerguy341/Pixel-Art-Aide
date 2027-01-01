@@ -1042,3 +1042,7 @@ Ours has practiced: emerald pickaxe, amethyst chestplate, donut, hourglass, iron
 
 - Ours holds a shape firmly but hardly follows a description of parts. It knows only three wands like this, all with a crystal tip. Short prompts that name the material first work better.
 - **For round 13:** wands, staffs and rods with caps, bands and tips in different materials, and captions that say where each part is.
+
+**Rule changed after the first pictures, before any score:** the public model filled the whole square in 4 of its 10 first tries (emerald pickaxe, iron key, teapot, guitar), and in 3 of the 8 wands. Its page says 10 to 15% and tells users to try another seed. The settings and text handling were checked and are right.
+So a picture of either model with less than 10% empty pixels is replaced by the next seed (4128, 4129, ...) until one passes. Nothing is picked by eye. All ten of ours passed at the first try. The 4 of 10 count against the public model in the result.
+Blind test 10 is ready for the owner: `feedback/blind-10/`. All four replacements passed at seed 4128. One of the ten public pictures, the amethyst chestplate, has the same outline and shading as a mod chestplate in our practice set, in other colors. That is vanilla's chestplate shape, which the owner allows.
