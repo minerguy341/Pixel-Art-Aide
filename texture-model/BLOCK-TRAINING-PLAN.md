@@ -1169,3 +1169,31 @@ The run was stopped at its save at step 4,400 and goes on from there with the fi
 - **Kept out of both sets:** the penguin is a white bird, the pretzel a round baked thing, the saxophone a curved brass-brown thing. Typewriter, accordion, roller skate and snail cannot be recognized. So it takes practice with a subject; being shown thousands of others helps only a little.
 - **Worse:** ruby dust and cobalt boots, and our shapes in everyday words.
 - Blind test 11 is ready for the owner: `feedback/blind-11/`. The app still uses round 12.
+
+### Blind test 11, result (1 January 2027)
+
+| Owner's average | Round 12 | Round 13 |
+|---|---|---|
+| Five names that failed in round 12 | 1.0 | **3.2** |
+| Five names that were good in round 12 | 5.0 | 4.8 |
+| All ten | 3.0 | **4.0** |
+
+| Name | Round 12 | Round 13 | Round 13 learned it from |
+|---|---|---|---|
+| clay vase | 1 | 5 | sprites |
+| copper sickle | 1 | 5 | our drawing |
+| guitar | 1 | 3 ("Can't tell what it is") | sprites |
+| teapot | 1 | 2 ("Odd shape", "Too busy", "Can't tell what it is") | sprites |
+| jellyfish | 1 | 1 ("Odd shape", "Can't tell what it is") | sprites |
+| donut | 5 ("Too busy", "Donut would look better angled") | 4 ("Too busy") | our drawing |
+| iron key, hourglass, emerald pickaxe, ruby helmet | 5 each | 5 each | our drawings (ruby helmet: other materials) |
+
+- **Round 13 is better:** higher on four of ten names, the same on five, one point lower on one (donut), which counts as a tie for a single name.
+- **What we draw ourselves works, sprites alone are a gamble.** The six names with our own drawings average 4.8. The four known only from sprites average 2.75, and the public model got 5, 3, 5 and 5 for them (vase, guitar, teapot, jellyfish) in blind test 10.
+- **My own look was too kind:** I had written that teapot and jellyfish can be told apart. The owner could not. My look at a sheet with the names printed on it is no test of whether something is recognizable.
+- **Why the sprites fall short:** up to 14 per subject, each different in angle, parts and colors. The model learns their average: the right rough mass, with the telling parts (spout, handle, tentacles) smeared.
+- **Donut:** calmer icing, and seen at an angle.
+- **How far to trust it:** one person, one picture per name.
+
+**Proposed for round 14, waiting for the owner:** draw the telling shapes ourselves. About 100 common things that only sprites taught so far (teapot, guitar, jellyfish, telescope, muffin, sunflower ...), plain and with few colors, a few versions each.
+Also an angled, calmer donut, ruby dust and cobalt boots. Test before it counts as done: someone who does not see the name has to recognize it.
