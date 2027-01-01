@@ -1195,5 +1195,5 @@ The run was stopped at its save at step 4,400 and goes on from there with the fi
 - **Donut:** calmer icing, and seen at an angle.
 - **How far to trust it:** one person, one picture per name.
 
-**Proposed for round 14, waiting for the owner:** draw the telling shapes ourselves. About 100 common things that only sprites taught so far (teapot, guitar, jellyfish, telescope, muffin, sunflower ...), plain and with few colors, a few versions each.
+**Proposed for round 14, waiting for the owner:** draw the telling shapes ourselves. About 100 common things that only sprites taught so far (teapot, guitar, jellyfish, trophy cup, muffin, sunflower ...), plain and with few colors, a few versions each.
 Also an angled, calmer donut, ruby dust and cobalt boots. Test before it counts as done: someone who does not see the name has to recognize it.
