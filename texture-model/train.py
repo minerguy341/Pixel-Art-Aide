@@ -24,12 +24,13 @@ if a.more:
 val=set() if a.no_val else {i for i,r in enumerate(R) if held(r)}; tr=[i for i in range(len(R)) if i not in val]
 by={s:[i for i in tr if R[i]['size']==s] for s in a.sizes}; W={s:[R[i]['weight']*R[i].get('fit',1) for i in v] for s,v in by.items()}; sw=[len(by[s])**.5 for s in a.sizes]
 for s,v in by.items():
-    F=[r.get('feedback',False) for r in map(R.__getitem__,v)]; I=[R[i]['kind']=='item' for i in v]; wi=sum(w for w,t,f in zip(W[s],I,F) if t and not f); wb=sum(w for w,f in zip(W[s],F) if not f)-wi
+    n=sum(i<own for i in v); M=W[s][n:]; W[s]=W[s][:n]   # the --more rows come last and are weighed on their own, or 67,000 sprites would count as our items below
+    F=[R[i].get('feedback',False) for i in v[:n]]; I=[R[i]['kind']=='item' for i in v[:n]]; wi=sum(w for w,t,f in zip(W[s],I,F) if t and not f); wb=sum(w for w,f in zip(W[s],F) if not f)-wi
     if a.items and wi and wb: W[s]=[w if f else w*(a.items/wi if t else (1-a.items)/wb) for w,t,f in zip(W[s],I,F)]
     q=[w for w,f in zip(W[s],F) if f]; w=[w for w,f in zip(W[s],F) if not f]
     if q: k=min(a.feedback_share/(1-a.feedback_share)*sum(w)/sum(q),10*sum(w)/len(w)/max(q)); W[s]=[x*k if f else x for x,f in zip(W[s],F)]  # aim for the chosen share, but never show one texture more than 10x as often as an average one, or it gets memorised
-if a.more:
-    for s,v in by.items(): k=a.more_share/(1-a.more_share)*sum(w for w,i in zip(W[s],v) if i<own)/max(1e-9,sum(w for w,i in zip(W[s],v) if i>=own)); W[s]=[w*k if i>=own else w for w,i in zip(W[s],v)]
+    if M: k=a.more_share/(1-a.more_share)*sum(W[s])/sum(M) if W[s] else 1; W[s]+=[w*k for w in M]
+    T=sum(W[s]); g=lambda f:f'{sum(w for w,i in zip(W[s],v) if f(i))/T:.1%}'; print(f"size {s}, share of practice: our items {g(lambda i:i<own and R[i]['kind']=='item')}, our blocks {g(lambda i:i<own and R[i]['kind']!='item')}, more {g(lambda i:i>=own)}",flush=True)
 net=UNet(a.ch,blocks=a.blocks,drop=a.drop).to(dev); step=0
 if (out/'last.pt').exists(): ck=torch.load(out/'last.pt',map_location=dev); net.load_state_dict(ck['net'])
 elif a.init: ck=None; net.load_state_dict(torch.load(a.init,map_location=dev)['ema'])

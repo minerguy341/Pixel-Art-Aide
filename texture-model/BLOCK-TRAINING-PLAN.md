@@ -1090,6 +1090,9 @@ All five of ours that were never practiced, and the public model's copper sickle
 
 **How:** part 1, from round 12, 65% sprites and 35% ours. Part 2, our own pictures with a small share of sprites, for the look.
 
+**A fault in the first 4,400 steps, fixed on the way:** `--items` counted the sprites as items of ours, so our own items got 6% of the practice and blocks 29%, where 30% and 5% were meant. The sprites' 65% was right. Found by a Cursor review while the run was going.
+The run was stopped at its save at step 4,400 and goes on from there with the fixed weighting, up to step 11,000. `train.py` now prints the real shares at every start. Earlier rounds did not use `--more` and are not affected.
+
 **Tests, fixed before training**
 - Subjects kept out of both sets: saxophone, typewriter, pineapple, penguin, snail, roller skate, watering can, accordion, pretzel.
   (Corrected while round 13 was training, before any result: "anchor" was on this list, but our own set has Mekanism's "anchor upgrade" and round 12 had learned it too. Found by a Cursor review. The other nine are in neither set, and `atlas.py` now checks both.)
