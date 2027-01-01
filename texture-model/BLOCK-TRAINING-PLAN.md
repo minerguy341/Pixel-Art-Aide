@@ -962,3 +962,24 @@ iron helmet, gold crown, brass bell, silver coin, snowflake, clock, iron key, cl
 - "golden key" and most "iron key" tries failed. The style check scores thin shapes low (0.2), which also cut the key's practice to a fifth. Made up for with a higher weight. Gold things now also have a "golden ..." caption.
 
 **Finishing run `mc12`:** 1,200 steps from the end of `mc11`, learning rate 2e-4, same score. This was not in the plan above; the blind test names and seed stay as they were.
+
+**Result of round 12 (`mc12`, after the finishing run)**
+
+| Fixed test | Round 11 | Round 12 |
+|---|---|---|
+| Outline match, mirrored things drawn now (crown, heart, skull ...) | 87% | 99% |
+| Outline match, round things drawn now (coin, clock, donut ...) | 79% | 98% |
+| Outline match, known shapes in a material never drawn (brass bell, blue butterfly ...) | 88% | 98% |
+| Outline match, mirrored shapes never drawn (vase, trophy cup, turtle shell, lantern) | 81% | 90% |
+| Outline match, round shapes never drawn (sunflower, shuriken, music disc, pearl) | 67% | 67% |
+| Left and right match of uneven things (feather, leaf, pebble ...) | 50% | 51% |
+| Armor and ingredients with at least 95% of today's outline | 189 of 200 (the coil is new) | 198 of 200 |
+| Tools with the right outline | 84 of 84 | 80 of 84 (copper sickle 1 of 4, steel sword 3 of 4) |
+| Mod pictures given out as copies, 16 names of 6 tries | not run on these names | 0 of 96 |
+| Too close to a reference icon: armor and ingredients, tools, ingots, blind test | not run again | 0 of 376 |
+| Error on unseen art | 0.167 | 0.175 |
+
+- Keys work in 16 of 16 tries now, the plain iron helmet has no trim, and the horned iron helmet is gray.
+- **Words in a prompt (`mc11`):** "round" and "symmetrical" help most names (blue pearl 72% to 91%, sunflower 49% to 81%, turtle shell 85% to 92%; "round shuriken" got worse). "Uneven" does nothing.
+- **Worse:** the copper sickle, never drawn, was fine in round 11 and fails in most tries now. The error on unseen art went up in the finishing run, so more steps on the same pictures would not help.
+- **Next:** draw a copper sickle and a few round shapes of other kinds (pearl, sunflower, disc), so that roundness is learned apart from the eight shapes drawn here.
