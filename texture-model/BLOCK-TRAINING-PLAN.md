@@ -934,3 +934,21 @@ How often neighbouring pixels differ in color, in our drawings. Vanilla's iron, 
   The chestplate and dust keep vanilla's outline, as allowed.
 - **Weight:** our 415 pictures have 421 of 6,318, against 386 of 6,284 before. No other practice picture changed.
 - **Not drawn yet:** spear head, shorter sickle, gray stone hoe (they change together with the app's handle step).
+
+### Symmetry (added before training)
+
+The owner on the drawings above: "The helmet trims are off-center, can we weigh the model more to use symmetry, radial symmetry, and other points. It should learn where asymmetry and symmetry are best-used."
+
+- **Off center, fixed:** the trim on the helmets, and the middle line of the plain helmet, leather cap and leather pants. All outlines were even already; only these markings were one pixel off.
+- **Where round 11 stands:** shapes we drew come out even every time (armor, gears: 100% outline match). Things it never saw do not: crown 74%, heart 79%, clay vase 71%, blue butterfly 55%, clock 59%, snowflake 69%.
+  Only 89 of about 2,650 practice items were round, and 23 of those were our gears.
+- **New drawings:** `shapes.py`, 97 pictures. Mirrored, round, and even shapes with one uneven part where that is right (clock hands, compass needle, pizza toppings, key teeth). None is close to a reference or mod picture.
+- **Words:** each item is measured (`symmetry.py`), and a caption says what it is: left and right match, round, along its diagonal, or uneven. A prompt can use the words too.
+- **Score:** `train.py --symmetry`. The part of the error that differs between a pixel and its partner on the other side counts more. It is zero for a perfect picture, uneven details included, so nothing is forced to be even.
+  Uneven items are left alone. Items only, because a block fills its whole square.
+
+**Trial, rule fixed beforehand:** two runs of 700 steps from the end of round 11, same pictures and words, one with the score (3) and one without. The score stays if names and shapes that were never drawn get more even,
+uneven things stay uneven, and nothing else gets worse. Then the full run `mc11`: 3,000 steps from the end of round 11.
+
+**Blind test 9, fixed beforehand:** seed 3107, first try only, 20 pictures. Rounds 11 and 12: ruby helmet, knight helmet, horned iron helmet, dragon scale chestplate, copper wire, redstone dust. Round 12 only: gold trimmed
+iron helmet, gold crown, brass bell, silver coin, snowflake, clock, iron key, clay vase (bell and coin never drawn in these metals, vase never drawn at all).
