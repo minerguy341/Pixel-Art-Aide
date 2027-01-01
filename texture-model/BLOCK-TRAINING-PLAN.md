@@ -815,7 +815,7 @@ round 8 for blocks (`PAIR` in `app.py`, `python app.py preview`).
 
 ## Round 11: redrawn armor and ingredients (1 January 2027)
 
-**Drawings ready, training not started.** All in `crafting.py`, 379 pictures now: 163 redrawn, 39 new, 177 as before.
+**Training started on the owner's word ("Train round 11").** The drawings are all in `crafting.py`, 379 pictures now: 163 redrawn, 39 new, 177 as before.
 
 - **Redrawn on vanilla's outlines:** chestplate, leggings, boots, leather tunic, pants and boots, brick, string, dust and shard. Exactly vanilla's outline, with our own shading and colors.
 - **Unique armor, outlines of our own:** dragon scale (horned helmet, spiked chestplate, leggings, clawed boots, 5 colors), knight helmet with a plume (4), horned helmet (4),
@@ -833,7 +833,7 @@ round 8 for blocks (`PAIR` in `app.py`, `python app.py preview`).
   new model.
 - **Colors:** the drawings were already plain. The extra colors come from the last step (`post.py`, `auto`, up to 12 colors). Fewer colors there is worth a separate test; it needs no training.
 
-**Proposed run `mc10`:** about 3,000 steps from the end of round 10, same settings, in the cloud, a bit over an hour.
+**Run `mc10`:** 3,000 steps from the end of round 10, same settings, in the cloud.
 
 **Test, fixed beforehand**
 - The same 42 armor and ingredient prompts as in round 10, plus 8 unique armor prompts: dragon scale helmet, purple dragon scale chestplate (never drawn), dragon scale boots, knight helmet, copper knight helmet
@@ -841,4 +841,5 @@ round 8 for blocks (`PAIR` in `app.py`, `python app.py preview`).
 - Do the redrawn shapes have the new outlines, or does the model mix old and new?
 - Copper wire, sulfur dust, raw lead, raw uranium and uranium nugget: no more mod pictures.
 - Nothing lost: 24 tool prompts, 11 ingot prompts, everyday items, blocks, "stone". Copy check as before.
-- Then a blind test for the owner with the redrawn shapes, round 10 against round 11.
+- Then a blind test for the owner, names and seed (2909) chosen before the run ended: gold chestplate, tin boots, brick, string, redstone dust and amethyst shard from rounds 10 and 11, and from
+  round 11 only dragon scale helmet, purple dragon scale chestplate, knight helmet, horned iron helmet, wizard hat, white wizard robe, copper wire and blue brick. First try only, 20 pictures.
