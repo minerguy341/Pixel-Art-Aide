@@ -810,4 +810,5 @@ Whether round 10 replaces round 9 for items depends on blind test 7, below. Unti
 3. A few unique armor sets with outlines of their own.
 4. Our own copper wire and sulfur dust in place of the two mod pictures. Still open from before: the spear's head, a shorter sickle, a gray stone hoe.
 
-The app still uses round 9 for items and round 8 for blocks. Whether round 10 takes over the items is the owner's call.
+**Decision (1 January 2027):** asked whether to switch the app to round 10 for items and to start the redrawing, the owner said "Do both". The app now uses round 10 for items and
+round 8 for blocks (`PAIR` in `app.py`, `python app.py preview`).
