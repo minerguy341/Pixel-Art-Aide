@@ -1091,7 +1091,8 @@ All five of ours that were never practiced, and the public model's copper sickle
 **How:** part 1, from round 12, 65% sprites and 35% ours. Part 2, our own pictures with a small share of sprites, for the look.
 
 **Tests, fixed before training**
-- Subjects kept out of both sets: saxophone, typewriter, pineapple, penguin, snail, anchor, roller skate, watering can, accordion, pretzel.
+- Subjects kept out of both sets: saxophone, typewriter, pineapple, penguin, snail, roller skate, watering can, accordion, pretzel.
+  (Corrected while round 13 was training, before any result: "anchor" was on this list, but our own set has Mekanism's "anchor upgrade" and round 12 had learned it too. Found by a Cursor review. The other nine are in neither set, and `atlas.py` now checks both.)
 - "Dark oak wand with gold caps on both ends", in any version, is never drawn. Test: the owner's own prompt, word for word.
 - The names of blind tests 9 and 10, the symmetry test, the outline tests for armor, tools and ingredients, the copy checks. The practiced five of blind test 10 must still look as good.
 - Blind test 11, seed 5231, first try: clay vase, teapot, jellyfish, guitar, copper sickle (all failed in round 12), donut, iron key, ruby helmet, emerald pickaxe, hourglass (all good in round 12), from both rounds.

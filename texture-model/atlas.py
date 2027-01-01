@@ -16,7 +16,12 @@ MANY={'person':3,'icon':4,'building':8,'vehicle':6,'effect':6}; PER=14          
 SKIP=r'\b(icon|symbol|emote|cursor|checkbox|tetromino|chevron|question mark|exclamation|emoji|logo|flag|swastika)\b'
 VIEW=r'\b(front|side|back|rear|top|three-quarter|isometric)[- ]view\b|\b(top-down|isometric)\b|\s(in|with) (\w+[- ]){0,2}(colou?rs|contrast|shading|palette|tones|outlines?)$'
 OURS=r'\b(iron|gold|golden|copper|steel|silver|bronze|wooden|oak|birch|spruce|stone|clay|leather|diamond|emerald|ruby|sapphire|amethyst|bone|glass|wool|crystal|obsidian|brass)\b'
-HELD=r'\b(saxophone|typewriter|pineapple|penguin|snail|anchor|roller skates?|watering can|accordion|pretzel)s?\b'   # never practised, under any name: to test subjects the model has not seen
+HELD=r'\b(saxophone|typewriter|pineapple|penguin|snail|roller skate|watering can|accordion|pretzel)s?\b'   # never practised, under any name: to test subjects the model has not seen
+LEFT=r'\banchors?\b'   # left out of round 13 too, but no test word: our own set has Mekanism's anchor upgrade
+def unseen(rows):
+    """stops when a test word is in our own set as well, or the test would not be about something new"""
+    bad=[r['name'] for r in rows if re.search(HELD,' '.join([r['name'],*r['captions']]),re.I)]
+    if bad: raise SystemExit(f'held-out words are practised in data/dataset.jsonl: {bad[:5]}')
 def kinds(subjects):
     """nearest examples in our own text model. Rough, which is fine: it only decides how many pictures a subject gets"""
     import torch; from data import Text; enc=Text('cpu'); K=list(KIND)
@@ -38,7 +43,7 @@ def soft(a,keep=.34):
     b=a.copy(); b[...,:3]=np.where(dark[...,None],np.maximum(o,c*.6),c).clip(0,255).round(); b[~m]=0; return b
 def clean(c): return re.sub(r'\s+',' ',re.sub(VIEW,'',c)).strip(' ,')
 def main(src,out='data/atlas',seed=0):
-    src=pathlib.Path(src); out=pathlib.Path(out); out.mkdir(parents=True,exist_ok=True); L=lambda f:np.load(src/f,mmap_mode='r',allow_pickle=False)
+    unseen(map(json.loads,open('data/dataset.jsonl'))); src=pathlib.Path(src); out=pathlib.Path(out); out.mkdir(parents=True,exist_ok=True); L=lambda f:np.load(src/f,mmap_mode='r',allow_pickle=False)
     T=L('tokens.npy'); P=L('palette.npy'); sp=np.asarray(L('split.npy')); C=json.load(open(src/'captions.json')); O=json.load(open(src/'objects.json')); g=np.random.default_rng(seed); by=collections.defaultdict(list)
     for i,o in enumerate(O):
         if sp[i]==0: by[o].append(i)
@@ -52,7 +57,7 @@ def main(src,out='data/atlas',seed=0):
                 if k<=0: break
                 if int(i) not in seen and f(c): seen.add(int(i)); got.append((int(i),c,o)); k-=1
         take(lambda c:len(c.split())<=len(o.split())+1,max(1,n//4)); take(lambda c:re.search(OURS,c) and len(c.split())<=8,n//3); take(lambda c:True,n-len(got)); pick+=got
-    pick=[x for x in pick if not re.search(HELD,f'{x[1]} {x[2]}',re.I)]; i=np.array([x[0] for x in pick]); t=np.asarray(T)[i].reshape(-1,16,16); a=soft(np.concatenate([P[t],(t!=0)[...,None]*255],-1).astype(np.uint8))
+    pick=[x for x in pick if not re.search(f'{HELD}|{LEFT}',f'{x[1]} {x[2]}',re.I)]; i=np.array([x[0] for x in pick]); t=np.asarray(T)[i].reshape(-1,16,16); a=soft(np.concatenate([P[t],(t!=0)[...,None]*255],-1).astype(np.uint8))
     from mcstyle import fit
     with open(out/'dataset.jsonl','w') as f:
         for n,(j,c,o) in enumerate(pick): f.write(json.dumps(dict(pixels=n,size=16,kind='item',tile=False,group=0,weight=1.,fit=fit(a[n],'item',c),name=o,category=K[o],purpose='',materials=[],recipe=None,parts=[],colors=[],captions=[c]*2+[o],plain=True,synthetic=True,source_row=j))+'\n')
