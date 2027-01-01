@@ -909,3 +909,28 @@ Blind test 8 is in `feedback/blind-8/`. The app stays on round 10 for items and 
 4. Without training: at most 8 colors for items in `post.py`, compared side by side first.
 
 **Decision:** "Use round 11 for items", said the owner. The app now uses round 11 for items and round 8 for blocks (`PAIR` in `app.py`, `python app.py preview`).
+
+## Round 12: plainer armor, a real coil, gray metal (1 January 2027)
+
+**Drawings done on the owner's word ("Start round 12 drawings"). Training has not started.** They are all in `crafting.py`, 415 pictures now: 88 redrawn, 36 new, 291 as before.
+
+How often neighbouring pixels differ in color, in our drawings. Vanilla's iron, gold and diamond chestplates have 50%, its helmets 57% on average, its dusts 79%.
+
+| Redrawn | Round 11 | Round 12 | What changed |
+|---|---|---|---|
+| chestplate (29) | 54% | 43% | bigger areas of one color |
+| dragon scale helmet (5) | 59% | 52% | no scattered scales |
+| dragon scale chestplate (5) | 72% | 56% | belly plates in place of scales |
+| dragon scale leggings (5) | 62% | 56% | fewer scales |
+| dragon scale boots (5) | 69% | 61% | fewer scales |
+| knight helmet (4) | 53% | 48% | one visor slit, plume in two colors |
+| wizard robe (5) | 64% | 49% | straight folds, no belt |
+| dust (21) | 73% | 62% | fewer speckles; calmer than vanilla's on purpose, because of the "Too busy" note |
+| wire (9) | 62% | 66% | a round coil with a hole, in place of a block. A new shape, not a calmer one |
+
+- **New:** tin dust and lead nugget; horned tungsten and titanium helmets; iron and steel armor with gold, copper, blue or red trim (32 pictures), so that gray metal stays gray beside a second color.
+- **Mod pictures taken out of practice:** Mekanism's tin dust and lead nugget, moved to `data/retired.jsonl`. The app's copy check still knows them.
+- **Copy check:** at most 6% identical pixels against the reference icons, and 2% against the 1,632 mod items in the practice files. The plain stick is the exception (35%, the four allowed stick browns).
+  The chestplate and dust keep vanilla's outline, as allowed.
+- **Weight:** our 415 pictures have 421 of 6,318, against 386 of 6,284 before. No other practice picture changed.
+- **Not drawn yet:** spear head, shorter sickle, gray stone hoe (they change together with the app's handle step).
