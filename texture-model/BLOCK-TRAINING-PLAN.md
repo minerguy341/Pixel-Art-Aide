@@ -1022,3 +1022,23 @@ iron helmet, gold crown, brass bell, silver coin, snowflake, clock, iron key, cl
 **Proposed for round 13, not started:** clearer key, crown with depth, cleaner clock, calmer dust, a copper sickle, and new shapes that fail today (vase, trophy cup, pearl, sunflower, music disc).
 
 **Decision:** "Use round 12 for items", said the owner. The app now uses round 12 for items and round 8 for blocks (`PAIR` in `app.py`, `python app.py preview`). Known drawback: the copper sickle fails in most tries.
+
+## Test against a public model: Minecraft Item 16px (1 January 2027)
+
+The owner asked to test [Minecraft Item 16px](https://huggingface.co/yuuki14202028/minecraft-item-16px), a Stable Diffusion 1.5 model retrained on 369,342 Minecraft mod icons. It is run as its page says (256x256, guidance 9, 30 steps, empty negative prompt) and folded to 16x16.
+
+**For looking only.** Its practice icons carry 235 different licenses, "all rights reserved" among them, and its page says their artists did not consent. None of its pictures is committed here or used for practice (`knowledge/reference-policy.md`).
+
+**Fixed before any picture was made:** ten names, seed 4127, the first try from both models, for a blind test.
+Ours has practiced: emerald pickaxe, amethyst chestplate, donut, hourglass, iron key. Ours has never practiced: clay vase, copper sickle, teapot, jellyfish, guitar. The vase and the sickle are known failures of ours, the guitar is a weak one of theirs by its own page.
+
+**The owner's own prompt:** "Dark Oak wooden wand, capped with gold on both ends with a golden line near the top cap." Seeds 0 to 7, all eight shown, nothing picked by hand.
+
+| | What came out |
+|---|---|
+| Ours, round 12 | A clean wand 8 of 8 times, but the one it practiced: medium brown wood, green crystal. No gold caps, no line: 0 of 8 right |
+| Minecraft Item 16px | Dark wood 8 of 8 times and gold in most, but no gold caps with a line: 0 of 8 right. Three are usable wands or staffs, one is a loop on a stick, one is in pieces, and three fill the whole square |
+| Ours, "dark oak wand with gold caps" | Dark wood and some gold at the lower end 8 of 8 times. The tip is gold with no green in 2 of 8 |
+
+- Ours holds a shape firmly but hardly follows a description of parts. It knows only three wands like this, all with a crystal tip. Short prompts that name the material first work better.
+- **For round 13:** wands, staffs and rods with caps, bands and tips in different materials, and captions that say where each part is.
