@@ -6,8 +6,11 @@ data/images/*
 !data/images/synthetic4/
 !data/images/synthetic5/
 !data/images/synthetic6/
+!data/images/synthetic7/
+!data/images/synthetic8/
 data/text_*.pt
 feedback/text_*.pt
 .window/
 runs/
 outputs/
+data/atlas/

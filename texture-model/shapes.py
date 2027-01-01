@@ -14,12 +14,12 @@ HALF={'crown':"""
 .##...#x
 .#x#.#xx
 .#xx#xxx
-.#xxxxxx
-.#xxxxxx
-.#xyyxxy
-.#xyyxxy
-.#xxxxxx
+.#xxgxxx
+.#xxgxxx
+.#xyygxy
+.#xyygxy
 .#gggggg
+.#xxxxxx
 .#######
 ........
 ........""",
