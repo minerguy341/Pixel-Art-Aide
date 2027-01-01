@@ -1,11 +1,12 @@
 """Train. RTX 5060: python train.py --sizes 16 --out runs/v1   (re-run the same command to resume)"""
-import argparse,copy,json,math,pathlib,random,re,time,torch,torch.nn.functional as F
+import argparse,copy,json,math,pathlib,random,re,time,torch,torch.nn.functional as F,symmetry
 from model import UNet,sample; from data import load,pad,held
 from post import finish,grid
 p=argparse.ArgumentParser(); A=p.add_argument
 A('--sizes',type=int,nargs='+',default=[16]);A('--steps',type=int,default=20000);A('--batch',type=int,default=128);A('--lr',type=float,default=2e-4);A('--ch',type=int,default=96);A('--blocks',type=int,default=2);A('--drop',type=float,default=.15);A('--generic',type=float,default=.3,help='share of prompts that leave out the texture name')
 A('--out',default='runs/v1');A('--init',help='start from another run (e.g. 16x16 -> 32x32)');A('--limit',type=int);A('--every',type=int,default=1000);A('--minutes',type=float,default=1e9);A('--start',type=float,default=.1,help='share of practice spent on the first drawing steps, which set the overall colour');A('--fast-cpu',action='store_true',help='bfloat16 on processors that support it (AMX or AVX512-BF16)');A('--no-val',action='store_true');A('--items',type=float,default=.4,help='share of training draws that are items, so adding blocks does not crowd them out (0 = leave as is)')
 A('--feedback',help='folder of your scored textures (feedback); those scored 4-5 join the training set');A('--feedback-share',type=float,default=.1,help='largest share of each batch taken from them')
+A('--symmetry',type=float,default=0.,help='how much more it counts when the two halves of a symmetrical item (or the four turns of a round one) do not match. Each picture is measured, so uneven ones are left alone. 3 is a good start')
 a=p.parse_args(); dev='cuda' if torch.cuda.is_available() else 'cpu'; out=pathlib.Path(a.out); out.mkdir(parents=True,exist_ok=True); torch.manual_seed(0); random.seed(0)
 R,X,E=load(sizes=a.sizes,dev=dev,limit=a.limit)
 if a.feedback:
@@ -31,18 +32,29 @@ print(f"{sum(q.numel() for q in net.parameters())/1e6:.1f}M params on {dev}; tra
 # seamless natural blocks look right from any starting point, so every draw starts somewhere else. Bricks, planks, frames and doors keep their place
 SHIFT={'rock','ore','soil','wet soil','gravel','sand','red sand','clay','snow','moss','soul sand','grass','ice','packed ice','cobbles','leaves','wool','concrete','terracotta','log','stripped log','glowing crystal'}
 LOOSE=[bool(r.get('synthetic')) and r['tile'] and r['category'] in SHIFT and not re.search(r'brick|tile|polished|chisel|pillar|column|smooth|cut |face|side|top|lamp|crack',r['name']) for r in R]
+SYM={}
+def partners(i):
+    """for picture i: 3 maps from each pixel to the one it should match (itself where there is none), and how much each map counts"""
+    if i not in SYM:
+        n=X[i].shape[1]; me=torch.arange(n*n); L=symmetry.maps(((X[i].permute(1,2,0).numpy()+1)*127.5).round().astype('uint8')) if R[i].get('symmetry') else []
+        q=[torch.from_numpy(m.ravel()) for m,_ in L]; SYM[i]=torch.stack([torch.where(m<0,me,m) for m in q]+[me]*(3-len(q))),torch.tensor([w for _,w in L]+[0.]*(3-len(L)))
+    return SYM[i]
 def batch(ids,aug=True):
     xs=[];cs=[]
     for i in ids:
         x=X[i]
         if aug and LOOSE[i]: x=torch.roll(x,(random.randrange(x.shape[1]),random.randrange(x.shape[2])),(1,2))
         xs.append(x); cs.append(E[random.choice(R[i]['gen'] if random.random()<a.generic else R[i]['cap']) if aug else R[i]['cap'][0]])
-    c,m=pad(cs); return torch.stack(xs).to(dev),c.to(dev),m.to(dev),torch.tensor([R[i]['tile'] for i in ids]).to(dev)
+    c,m=pad(cs); q=[torch.stack(z).to(dev) for z in zip(*map(partners,ids))] if aug and a.symmetry else None; return torch.stack(xs).to(dev),c.to(dev),m.to(dev),torch.tensor([R[i]['tile'] for i in ids]).to(dev),q
 def loss(n,b,t,drop):
-    x,c,m,tl=b; e=torch.randn_like(x); tt=t[:,None,None,None]
+    x,c,m,tl,q=b; e=torch.randn_like(x); tt=t[:,None,None,None]
     with torch.autocast(dev,torch.bfloat16,enabled=dev=='cuda' or a.fast_cpu): v=n((1-tt)*x+tt*e,t,c,m,tl,drop)
     w=torch.cat([(x[:,3:]>-.9).float().expand(-1,3,-1,-1)*.8+.2,torch.ones_like(x[:,3:])],1)  # hidden colour matters less
-    return (w*(v.float()-(e-x))**2).mean()
+    r=v.float()-(e-x); l=(w*r**2).mean()
+    if q:   # the part of the error that differs between a pixel and its partner counts more. It is zero for a perfect picture, uneven details included, so nothing is forced to be symmetrical
+        r=r.flatten(2); w=w.flatten(2)
+        for j in range(3): l=l+a.symmetry*((w*((r-r.gather(2,q[0][:,j,None].expand(-1,4,-1)))/2)**2).mean((1,2))*q[1][:,j]).mean()
+    return l
 best=ck.get('best',9e9) if ck else 9e9
 def save():
     """last.pt = resume point; best.pt = lowest val so far (use this one)"""
@@ -51,7 +63,7 @@ def save():
     torch.save(dict(net=net.state_dict(),ema=ema.state_dict(),opt=opt.state_dict(),step=step,cfg=net.cfg,best=best),out/'tmp.pt'); (out/'tmp.pt').replace(out/'last.pt')
 def preview():
     for s in a.sizes:
-        ids=(sorted(i for i in val if R[i]['size']==s) or by[s]); ids=ids[::max(1,len(ids)//24)][:24]; x,c,m,tl=batch(ids,False); y=sample(ema,c,m,s,tl).cpu()
+        ids=(sorted(i for i in val if R[i]['size']==s) or by[s]); ids=ids[::max(1,len(ids)//24)][:24]; x,c,m,tl,_=batch(ids,False); y=sample(ema,c,m,s,tl).cpu()
         grid([f for q in range(0,len(ids),8) for f in [finish(X[i],0) for i in ids[q:q+8]]+[finish(z) for z in y[q:q+8]]],8,out/f'sample_{s}_{step:06d}.png')
 def vloss():
     if not val: return 0

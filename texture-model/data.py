@@ -1,5 +1,5 @@
 """Dataset loading + frozen CLIP text embeddings (cached on disk so CLIP never takes training memory)."""
-import json,numpy as np,torch,materials
+import json,numpy as np,torch,materials,symmetry
 from PIL import Image
 CLIP='openai/clip-vit-large-patch14'
 class Text:
@@ -23,8 +23,9 @@ def load(root='data',sizes=(16,),dev='cpu',limit=None,rows=None):
     if limit: R=[r for i,r in enumerate(R) if i%max(1,len(R)//limit)==0][:limit]
     X=[]
     for r in R:
-        a=np.array(Image.open(f"{root}/{r['file']}").convert('RGBA')).astype(np.float32)/127.5-1; a[a[...,3]<-.9,:3]=0; X.append(torch.from_numpy(a).permute(2,0,1))
-    for r in R: d=materials.describe(r); c=r['captions']+d[:len(d)//2]; r['nc']=len(c); r['captions']=c+generic(r)+d[len(d)//2:]  # with the name first, then without it
+        a=np.array(Image.open(f"{root}/{r['file']}").convert('RGBA')); r['symmetry']=symmetry.words(a) if r['kind']=='item' and not r['tile'] else None; a=a.astype(np.float32)/127.5-1; a[a[...,3]<-.9,:3]=0; X.append(torch.from_numpy(a).permute(2,0,1))
+    for r in R:
+        d=materials.describe(r); w=r['symmetry']; c=r['captions']+d[:len(d)//2]+[f"{r['name']}, {w}"]*bool(w); r['nc']=len(c); r['captions']=c+generic(r)+d[len(d)//2:]+[f'minecraft item texture, {w}']*bool(w)  # with the name first, then without it
     L=[c for r in R for c in r['captions']]; f=f'{root}/text_cache.pt'  # one entry per distinct caption, so new textures only cost their new captions
     try: T=torch.load(f)
     except FileNotFoundError: T={}

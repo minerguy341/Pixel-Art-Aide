@@ -13,13 +13,13 @@ T={'helmet':"""
 ................
 ......oooo......
 ....oohhlmoo....
-...ohhhlgmmmo...
-..ohhllhlgmmdO..
-..ohlllhlgmmdO..
-.ohhlllhlgmmmdO.
-.ohllllhlgmmmdO.
-.ogggggllgggggO.
-.ohlOOOllgOOmdO.
+...ohhhlmmmmo...
+..ohhllggmmmdO..
+..ohlllggmmmdO..
+.ohhlllggmmmmdO.
+.ohllllggmmmmdO.
+.oggggglmgggggO.
+.ohlOOOlmOOOmdO.
 .ohlOOOOOOOOmdO.
 .ohlmO....OmmdO.
 .ollmO....OmddO.
@@ -83,10 +83,10 @@ T={'helmet':"""
 ................
 ......oooo......
 ....oohllmoo....
-...ohhlgmmmmo...
-..ohhllgmmmmdO..
-..ohlllgmmmmdO..
-.ohllllgmmmmmdO.
+...ohhlggmmmo...
+..ohhllggmmmdO..
+..ohlllggmmmdO..
+.ohllllggmmmmdO.
 .oggggggggggggO.
 .ohlmmmmmmmmmdO.
 .ohlmOOOOOOlmdO.
@@ -117,8 +117,8 @@ T={'helmet':"""
 ................
 ....oooooooo....
 ...oggghhgggO...
-...ohllmgmmdO...
-...ohllmgmmdO...
+...ohllggmmdO...
+...ohllggmmdO...
 ...ohlmOOlmdO...
 ...ohlO..olmO...
 ...olgO..ogmO...
@@ -558,13 +558,13 @@ oAAO.olllmmO.OBO
 'trim helmet':"""
 ................
 ......oooo......
-....oohhABoo....
-...ohhllABmmo...
-..ohhlllABmmdO..
-..ohllllABmmdO..
-.ohlllllABmmmdO.
-.ohlllllABmmmdO.
-.oAAAAAAABBBBBO.
+....oohABmoo....
+...ohhlABmmmo...
+..ohhllABmmmdO..
+..ohlllABmmmdO..
+.ohhlllABmmmmdO.
+.ohllllABmmmmdO.
+.oAAAAAABBBBBBO.
 .ohlOOOABOOOmdO.
 .ohlOOOOOOOOmdO.
 .ohlmO....OmmdO.
@@ -717,15 +717,15 @@ def everything():
     for m,c in {k:METALS[k] for k in('iron','gold','copper','lead','silver','nickel','zinc','uranium','cobalt','platinum')}.items(): yield M(f'raw {m}',c,'raw','crafting ingredient','rough ore that is smelted into an ingot',m,'a smaller piece beside it',[f'raw {m} ore chunk',f'chunk of raw {m}'])
     G=(240,204,90)
     for n,c,a in(('circuit board',(46,118,62),G),('blue circuit board',(44,84,160),(214,222,232)),('red circuit board',(160,44,42),G),('black circuit board',(52,54,62),(200,110,82))): yield M(n,c,'circuit','crafting ingredient','the thinking part of a machine','circuit','metal traces around a chip',[f'{n} with a chip and metal traces'],.9 if a!=G or c[1]<100 else 3.,extra=dict(A=np.array(a),B=np.array(a)*.72,C=np.array((38,40,48)),D=np.array((74,78,90))))
-def main():
-    out=pathlib.Path('data/images/synthetic6'); out.mkdir(parents=True,exist_ok=True); L=[json.loads(l) for l in open('data/dataset.jsonl')]; have={r['name']:r for r in L if r['source']=='crafting.py'}; top=max(r['group'] for r in L)+1; gid={r['shape']:r['group'] for r in have.values()}; new=0; seen=set()
-    for name,a,shape,cat,pur,mat,part,cap,w in everything():
+def main(every=everything,folder='synthetic6',src='crafting.py'):
+    out=pathlib.Path('data/images',folder); out.mkdir(parents=True,exist_ok=True); L=[json.loads(l) for l in open('data/dataset.jsonl')]; have={r['name']:r for r in L if r['source']==src}; top=max(r['group'] for r in L)+1; gid={r['shape']:r['group'] for r in have.values()}; new=0; seen=set()
+    for name,a,shape,cat,pur,mat,part,cap,w in every():
         assert name not in seen,name; seen.add(name)
         if shape not in gid: gid[shape]=max([top-1,*gid.values()])+1
-        f=f"images/synthetic6/{name.replace(' ','_')}.png"; Image.fromarray(a).save('data/'+f); q=dict(file=f,size=16,kind='item',tile=False,group=gid[shape],weight=w,name=name,category=cat,purpose=pur,materials=[mat],recipe=None,parts=[dict(part=part,in_recipe=None,why=None)],colors=[],lore=[],
-            captions=[name,f'minecraft item texture, {name}',f'{name}, {cat}, {pur}']+cap+[f'{name}, shown with {part}'],mod='original synthetic art',authors=['project'],license='CC0-1.0',source='crafting.py',original_path='',vanilla_similarity=None,synthetic=True,styled=True,shape=shape,fit=fit(a,'item',name))
+        f=f"images/{folder}/{name.replace(' ','_')}.png"; Image.fromarray(a).save('data/'+f); q=dict(file=f,size=16,kind='item',tile=False,group=gid[shape],weight=w,name=name,category=cat,purpose=pur,materials=[mat],recipe=None,parts=[dict(part=part,in_recipe=None,why=None)],colors=[],lore=[],
+            captions=[name,f'minecraft item texture, {name}',f'{name}, {cat}, {pur}']+cap+[f'{name}, shown with {part}'],mod='original synthetic art',authors=['project'],license='CC0-1.0',source=src,original_path='',vanilla_similarity=None,synthetic=True,styled=True,shape=shape,fit=fit(a,'item',name))
         if name in have: have[name].update(q)
         else: L.append(q); new+=1
-    gone=[r for r in L if r['source']=='crafting.py' and r['name'] not in seen]; L=[r for r in L if r not in gone]
+    gone=[r for r in L if r['source']==src and r['name'] not in seen]; L=[r for r in L if r not in gone]
     open('data/dataset.jsonl','w').write(''.join(json.dumps(r)+'\n' for r in L)); print('drew',len(seen),'new',new,'taken out',len(gone))
 if __name__=='__main__': main()
