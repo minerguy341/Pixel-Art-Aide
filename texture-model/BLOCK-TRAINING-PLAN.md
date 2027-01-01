@@ -1199,3 +1199,38 @@ The run was stopped at its save at step 4,400 and goes on from there with the fi
 Also an angled, calmer donut, ruby dust and cobalt boots. Test before it counts as done: someone who does not see the name has to recognize it.
 
 **Decision:** "Use round 13 for items, go ahead", said the owner. The app now uses round 13 for items and round 8 for blocks (`PAIR` in `app.py`, `python app.py preview`).
+
+## Round 14: common things drawn by ourselves (1 January 2027)
+
+**Drawings, done.** `things.py` draws 144 common things in 432 versions into `data/images/synthetic10`. Plain shapes, few colors, the telling part made clear (spout, strings, tentacles). Also an angled donut with six sprinkles in place of the old one, ruby dust and cobalt boots.
+Buckets, potions and bottles of something are left out, because the app fills the game's own.
+
+**A check that does not know the name.** CLIP (the full picture-and-text model whose text half we already use) picks a name for the picture out of a list of about 270. Tried first on 101 pictures the owner had already scored:
+
+| Owner said | Pictures | Right name first | In the first five |
+|---|---|---|---|
+| "Can't tell what it is" | 22 | 0 | 4 |
+| 5 | 48 | 26 | 32 |
+| 4 | 20 | 4 | 11 |
+| 1 to 3 | 33 | 1 | 8 |
+
+(The 22 are also counted in the other rows.) So a right first guess is good evidence, and a wrong one is not proof of a bad picture: ingots, dust and hoes the owner gave a 5 are often missed.
+
+| Same 144 names | Pictures | Right name first | In the first five |
+|---|---|---|---|
+| Our new drawings | 144 | 84% | 94% |
+| Round 13 | 288 (2 tries) | 27% | 48% |
+| Round 13, eight color versions never drawn | 16 | 6% | 31% |
+
+I redrew about 20 things the check or my own look found unclear. It still misses the paint palette, telescope, mace, arrow, paintbrush, flute, hand mirror and drum. I used this check while drawing, so the 84% is no independent proof.
+
+**Other checks on the drawings:** mirrored things are exact mirror images, none of the 432 is too close to a reference icon, none of the nine held-out words is practised. None of the 135 plain versions we practise is the same drawing as one of the 1,594 mod item pictures in our set. Nine names that a mod picture already has (umbrella, telescope, camera ...) are skipped; their color versions are ours.
+
+**Sprites:** the 128 subjects that go by the same names (1,616 pictures) are left out of the collection, as we did for tools and armor in round 13.
+
+**Training, waiting for the owner:** go on from round 13 with the new drawings, same settings, about one to two hours here.
+
+**Tests, fixed before training:**
+1. The check above on the same names, seed 1409, two tries. Goal: right name first in at least 60% of the 144 things. The eight never drawn color versions (`HELD` in `things.py`) are counted apart.
+2. All fixed tests of round 13 again. Our shapes in usual, unusual and never seen materials may not fall by more than three points; symmetry, armor, ingredients, tools and copy checks as before.
+3. Blind test 12, round 13 against round 14, first try only, seed 6014: teapot, jellyfish, guitar, donut (weak in blind test 11), orange umbrella, yellow backpack (never drawn in that color), and iron key, hourglass, copper sickle, emerald pickaxe (good before).

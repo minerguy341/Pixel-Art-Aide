@@ -9,6 +9,7 @@ data/images/*
 !data/images/synthetic7/
 !data/images/synthetic8/
 !data/images/synthetic9/
+!data/images/synthetic10/
 data/text_*.pt
 feedback/text_*.pt
 .window/

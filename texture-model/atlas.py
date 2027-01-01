@@ -58,7 +58,8 @@ def main(src,out='data/atlas',seed=0):
                 if k<=0: break
                 if int(i) not in seen and f(c): seen.add(int(i)); got.append((int(i),c,o)); k-=1
         take(lambda c:len(c.split())<=len(o.split())+1,max(1,n//4)); take(lambda c:re.search(OURS,c) and len(c.split())<=8,n//3); take(lambda c:True,n-len(got)); pick+=got
-    pick=[x for x in pick if not re.search(f'{HELD}|{LEFT}',f'{x[1]} {x[2]}',re.I) and not re.match(OURS_ALREADY,x[2])]; i=np.array([x[0] for x in pick]); t=np.asarray(T)[i].reshape(-1,16,16); a=soft(np.concatenate([P[t],(t!=0)[...,None]*255],-1).astype(np.uint8))
+    from things import words; drawn=words()
+    pick=[x for x in pick if not re.search(f'{HELD}|{LEFT}',f'{x[1]} {x[2]}',re.I) and not re.match(OURS_ALREADY,x[2]) and x[2].lower() not in drawn]; i=np.array([x[0] for x in pick]); t=np.asarray(T)[i].reshape(-1,16,16); a=soft(np.concatenate([P[t],(t!=0)[...,None]*255],-1).astype(np.uint8))
     from mcstyle import fit
     with open(out/'dataset.jsonl','w') as f:
         for n,(j,c,o) in enumerate(pick): f.write(json.dumps(dict(pixels=n,size=16,kind='item',tile=False,group=0,weight=1.,fit=fit(a[n],'item',c),name=o,category=K[o],purpose='',materials=[],recipe=None,parts=[],colors=[],captions=[c]*2+[o],plain=True,synthetic=True,source_row=j))+'\n')
