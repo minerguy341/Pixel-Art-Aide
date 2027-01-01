@@ -1080,3 +1080,20 @@ All five of ours that were never practiced, and the public model's copper sickle
 - Captions are only roughly right. Pictures need a filter.
 - The collection is CC0, but its page points to Krea's own terms for commercial use. Worth a read before anything is sold.
 - Check afterwards: blind test 9 and 10 names again, the fixed tests, and whether practiced things still score as high.
+
+## Round 13: many more subjects (started 1 January 2027, the owner said yes)
+
+**What goes in**
+- About 67,000 sprites of 5,970 subjects from Pixel Art Atlas (`atlas.py`, CC0, not committed: the script makes them again). Interface icons are left out, people are rare. Black outlines become a dark shade of the color beside them, as in Minecraft.
+- 125 wands and staffs of ours (`wands.py`) with caps, bands and tips, and captions that say where each part is. Crowns with folds, and a copper sickle.
+- Items are 85% of our own practice. Until now it was 36%, although the app takes blocks from round 8.
+
+**How:** part 1, from round 12, 65% sprites and 35% ours. Part 2, our own pictures with a small share of sprites, for the look.
+
+**Tests, fixed before training**
+- Subjects kept out of both sets: saxophone, typewriter, pineapple, penguin, snail, anchor, roller skate, watering can, accordion, pretzel.
+- "Dark oak wand with gold caps on both ends", in any version, is never drawn. Test: the owner's own prompt, word for word.
+- The names of blind tests 9 and 10, the symmetry test, the outline tests for armor, tools and ingredients, the copy checks. The practiced five of blind test 10 must still look as good.
+- Blind test 11, seed 5231, first try: clay vase, teapot, jellyfish, guitar, copper sickle (all failed in round 12), donut, iron key, ruby helmet, emerald pickaxe, hourglass (all good in round 12), from both rounds.
+
+**Found on the way:** the 97 symmetrical drawings of round 12 were listed in `data/dataset.jsonl` but git ignored their folder, so a fresh copy of `main` could not train. Fixed on the branch; `python shapes.py` makes them too.

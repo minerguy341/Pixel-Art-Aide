@@ -16,6 +16,7 @@ MANY={'person':3,'icon':4,'building':8,'vehicle':6,'effect':6}; PER=14          
 SKIP=r'\b(icon|symbol|emote|cursor|checkbox|tetromino|chevron|question mark|exclamation|emoji|logo|flag|swastika)\b'
 VIEW=r'\b(front|side|back|rear|top|three-quarter|isometric)[- ]view\b|\b(top-down|isometric)\b|\s(in|with) (\w+[- ]){0,2}(colou?rs|contrast|shading|palette|tones|outlines?)$'
 OURS=r'\b(iron|gold|golden|copper|steel|silver|bronze|wooden|oak|birch|spruce|stone|clay|leather|diamond|emerald|ruby|sapphire|amethyst|bone|glass|wool|crystal|obsidian|brass)\b'
+HELD=r'\b(saxophone|typewriter|pineapple|penguin|snail|anchor|roller skates?|watering can|accordion|pretzel)s?\b'   # never practised, under any name: to test subjects the model has not seen
 def kinds(subjects):
     """nearest examples in our own text model. Rough, which is fine: it only decides how many pictures a subject gets"""
     import torch; from data import Text; enc=Text('cpu'); K=list(KIND)
@@ -51,7 +52,7 @@ def main(src,out='data/atlas',seed=0):
                 if k<=0: break
                 if int(i) not in seen and f(c): seen.add(int(i)); got.append((int(i),c,o)); k-=1
         take(lambda c:len(c.split())<=len(o.split())+1,max(1,n//4)); take(lambda c:re.search(OURS,c) and len(c.split())<=8,n//3); take(lambda c:True,n-len(got)); pick+=got
-    i=np.array([x[0] for x in pick]); t=np.asarray(T)[i].reshape(-1,16,16); a=soft(np.concatenate([P[t],(t!=0)[...,None]*255],-1).astype(np.uint8))
+    pick=[x for x in pick if not re.search(HELD,f'{x[1]} {x[2]}',re.I)]; i=np.array([x[0] for x in pick]); t=np.asarray(T)[i].reshape(-1,16,16); a=soft(np.concatenate([P[t],(t!=0)[...,None]*255],-1).astype(np.uint8))
     from mcstyle import fit
     with open(out/'dataset.jsonl','w') as f:
         for n,(j,c,o) in enumerate(pick): f.write(json.dumps(dict(pixels=n,size=16,kind='item',tile=False,group=0,weight=1.,fit=fit(a[n],'item',c),name=o,category=K[o],purpose='',materials=[],recipe=None,parts=[],colors=[],captions=[c]*2+[o],plain=True,synthetic=True,source_row=j))+'\n')
