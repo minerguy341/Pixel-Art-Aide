@@ -843,3 +843,25 @@ round 8 for blocks (`PAIR` in `app.py`, `python app.py preview`).
 - Nothing lost: 24 tool prompts, 11 ingot prompts, everyday items, blocks, "stone". Copy check as before.
 - Then a blind test for the owner, names and seed (2909) chosen before the run ended: gold chestplate, tin boots, brick, string, redstone dust and amethyst shard from rounds 10 and 11, and from
   round 11 only dragon scale helmet, purple dragon scale chestplate, knight helmet, horned iron helmet, wizard hat, white wizard robe, copper wire and blue brick. First try only, 20 pictures.
+
+**Result (3,000 steps, 48 minutes; val .167 at the end, with other practice pictures than round 10, so not comparable)**
+
+| Fixed test | Round 10 | Round 11 |
+|---|---|---|
+| Redrawn shapes with at least 95% of the new outline, 19 prompts of 4 tries; and copper wire | not the aim | 73 of 76; 4 of 4 |
+| Shapes that were kept, 22 prompts | 88 of 88 | 86 of 88 |
+| Unique armor, 8 prompts | none | 30 of 32 |
+| Mod pictures given out as copies for copper wire, sulfur dust, raw lead, raw uranium and uranium nugget, 6 tries each | 12 of 30 | 0 of 30 |
+| Ingots with exactly vanilla's outline, 11 prompts of 6 tries | 60 of 66 | 60 of 66; "adamantine ingot" still 0 of 6 |
+| "stone" and "gray stone", right color | 48 of 48 | 48 of 48 |
+| Too close to a reference item, identical pixels only: armor and ingredients, tools, ingots | 0 of 362 | 0 of 362 |
+
+- **The old shapes are gone.** No try mixes the old and the new outline of boots, chestplates, leggings, bricks, string or shards.
+- **Tools, ingots and blocks look as before,** by eye.
+- **Misses:** one "ruby dust" in four is a shard, "copper knight helmet" (never drawn) has its plume in only two of four, and two of four "tin nugget" tries are another shape.
+- **Slightly worse:** two of six "cooked shrimp" are gray and look raw.
+- **A new copy:** "tin dust" now comes out as Mekanism's picture in 5 of 6 tries, which round 10 did not do. We never drew it, to test new names. "lead nugget" still leans on Mekanism's. Both need our own drawing
+  next time: a name that has a mod picture is a poor pick for holding back. Until then the app's copy check marks them.
+- **Still wrong:** adamantine ingot, stone hoe, copper sickle, spear head, key, muffin, telescope, robot arm, rake.
+
+Blind test 8 is in `feedback/blind-8/`. The app stays on round 10 for items and round 8 for blocks until the owner decides.
