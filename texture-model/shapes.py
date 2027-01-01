@@ -238,7 +238,7 @@ GLASS=((226,240,244),(172,206,218)); BONE=(224,218,190); DOUGH=(214,156,92)
 HELD={'brass bell','wooden shield','blue butterfly','silver coin','spruce wheel'}   # never drawn: to test names the model has not practised
 def everything():
     """same rows as crafting.everything()"""
-    def M(n,c,k,cat,pur,mat,part,cap=(),w=.9,y=GOLD,s=RED): return (n,paint(shape(k,n),c,dict(zip('ABCD',map(np.array,(*y,*s))))),k,cat,pur,mat,part,list(cap),w)
+    def M(n,c,k,cat,pur,mat,part,cap=(),w=.9,y=GOLD,s=RED): return (n,paint(shape(k,n),c,dict(zip('ABCD',map(np.array,(*y,*s))))),k,cat,pur,mat,part,list(cap)+['golden'+n[4:]]*n.startswith('gold '),w)
     L=[]; add=lambda *a,**k:L.append(M(*a,**k))
     for m,g,n in(('gold',RED,'red'),('silver',BLUE,'blue'),('iron',GREEN,'green'),('copper',BLUE,'blue'),('rose gold',PINK,'pink'),('platinum',RED,'red')): add(f'{m} crown',METALS[m],'crown','wearable','worn by a king or queen',m,f'three {n} gems and even points',[f'{m} crown with {n} gems',f'royal crown made of {m}'],3. if m=='gold' else .9,y=g)
     for n,c,w in(('red heart',(214,36,48),3.),('pink heart',(236,120,164),.9),('blue heart',(64,112,220),.9),('green heart',(70,176,84),.9),('purple heart',(140,76,196),.9),('golden heart',(246,200,66),.9),('black heart',(60,54,66),.9)): add(n,c,'heart','trinket','stands for life or love',n.split()[0],'two even lobes and a point',[f'{n} symbol'],w)
@@ -260,6 +260,6 @@ def everything():
     for n,y,s,w in(('donut',PINK,WHITE,3.),('chocolate donut',CHOC,PINK,.9),('blue frosted donut',SKY,WHITE,.9),('vanilla donut',CREAM,RED,.9),('green frosted donut',GREEN,GOLD,.9)): add(n,DOUGH,'donut','food','eaten to restore hunger','dough','a round hole and scattered sprinkles',[f'round {n} with sprinkles',f'{n.replace("donut","doughnut")}'],w,y=y,s=s)
     for n,y,s,w in(('pizza',CHEESE,RED,3.),('mushroom pizza',CHEESE,CREAM,.9),('olive pizza',CHEESE,DARK,.9),('tomato pizza',RED,GREEN,.9)): add(n,DOUGH,'pizza','food','eaten to restore hunger','dough','an even round crust and scattered toppings',[f'whole round {n}'],w,y=y,s=s)
     for n,c,y in(('white',(232,232,236),GOLD),('pink',(238,140,180),GOLD),('blue',(88,128,226),WHITE),('red',(206,52,50),DARK),('yellow',(244,208,70),CHOC),('purple',(150,96,210),GOLD)): add(f'{n} flower head',c,'flower head','plant','a flower without its stem','petals','eight even petals around the middle',[f'{n} blossom seen from above',f'{n} daisy head'],1.5,y=y)
-    for m in('gold','iron','copper','silver','bronze','steel'): add(f'{m} key',METALS[m],'key','tool','opens a lock',m,'a round bow, and teeth on one side only',[f'key made of {m}',f'old {m} key']+['key']*(m=='iron'),2. if m in('iron','gold') else .9)
+    for m in('gold','iron','copper','silver','bronze','steel'): add(f'{m} key',METALS[m],'key','tool','opens a lock',m,'a round bow, and teeth on one side only',[f'key made of {m}',f'old {m} key']+['key']*(m=='iron'),12. if m in('iron','gold') else 5.)   # high, because the style check scores thin shapes low and cuts their practice to a fifth
     assert not HELD&{e[0] for e in L}; return L
 if __name__=='__main__': main(everything,'synthetic7','shapes.py')

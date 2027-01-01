@@ -675,7 +675,7 @@ def everything():
     A=dict(helmet=('protects the head','an opening for the face and a nose guard'),chestplate=('protects the chest','wide shoulder plates and a narrow waist'),leggings=('protects the legs','a belt and knee plates'),boots=('protects the feet','a cuff and a thick sole'))
     for s,(pur,part) in A.items():
         for m,c in ARMOR.items():
-            if (s,m) not in HELD: yield M(f'{m} {s}',c,s,'armor',pur,m,part,[f'{s} made of {m}',f'{m} armor, {s}'])
+            if (s,m) not in HELD: yield M(f'{m} {s}',c,s,'armor',pur,m,part,[f'{s} made of {m}',f'{m} armor, {s}'],4. if m in('iron','steel') else .9)   # more than their trimmed versions, or a plain one gets a trim nobody asked for
         for m,n in(('iron','chainmail'),('gold','golden chainmail'),('steel','steel chainmail')): yield M(f'{n} {s}',ARMOR[m],s,'armor',pur,m,'small linked rings',[f'{s} of linked {m} rings'],t=chain(T[s]))
     for s,k,pur,part,o in(('cap','cap','protects the head','a seam down the middle','helmet'),('tunic','tunic','protects the chest','laces down the front','chestplate'),('pants','pants','protects the legs','a belt and stitches','leggings'),('soft boots','boots','protects the feet','a folded cuff and stitches','boots')):
         for m,c in HIDE.items(): yield M(f'{m}leather {k}',c,s,'armor',pur,'leather',part,[f'{k} made of {m}leather',f'{m}leather armor, {k}']+([f'{m}leather {o}'] if o!=k else []),.9 if m else 2.)
@@ -686,8 +686,8 @@ def everything():
     for m,(c,a) in KNIGHT.items(): yield M(f'{m}knight helmet',c,'knight helmet','armor','protects the head',(m or 'iron').strip(),'a feather plume and a dark visor',[f'full face {m}helmet with a feather plume',f'{m}great helm'],.9 if m else 2.,UNIQUE['knight helmet'],abc(a))
     for m in('iron','steel'):
         for k,a in TRIM.items():
-            for s in('helmet','chestplate','leggings','boots'): yield M(f'{k} trimmed {m} {s}',METALS[m],f'trim {s}','armor',A[s][0],m,f'{k} trim along the edges',[f'{m} {s} with {k} trim',f'gray {m} armor with {k} edges, {s}'],.9,UNIQUE[f'trim {s}'],abc((*a,a[1])))
-    for m in('iron','gold','steel','bronze','tungsten','titanium'): yield M(f'horned {m} helmet',METALS[m],'horned helmet','armor','protects the head',m,'two big horns',[f'{m} helmet with two horns',f'viking helmet made of {m}'],3. if m=='iron' else 1.4,UNIQUE['horned helmet'],abc(HORN))
+            for s in('helmet','chestplate','leggings','boots'): yield M(f'{k} trimmed {m} {s}',METALS[m],f'trim {s}','armor',A[s][0],m,f'{k} trim along the edges',[f'{m} {s} with {k} trim',f'gray {m} armor with {k} edges, {s}'],.5,UNIQUE[f'trim {s}'],abc((*a,a[1])))
+    for m in('iron','gold','steel','bronze','tungsten','titanium'): yield M(f'horned {m} helmet',METALS[m],'horned helmet','armor','protects the head',m,'two big horns',[f'{m} helmet with two horns',f'viking helmet made of {m}'],5. if m=='iron' else 2.5 if m=='steel' else 1.4,UNIQUE['horned helmet'],abc(HORN))
     for m,c in WIZARD.items():
         yield M(f'{m}wizard hat',c,'wizard hat','armor','magic hat','cloth','a gold star and a wide brim',[f'pointed {m}wizard hat with a star',f'{m}witch hat'],.9 if m else 3.,UNIQUE['wizard hat'],abc(GOLD))
         yield M(f'{m}wizard robe',c,'wizard robe','armor','magic robe','cloth','a gold collar and hem',[f'long {m}robe with gold trim',f'{m}mage robe'],.9 if m else 2.,UNIQUE['wizard robe'],abc(GOLD))

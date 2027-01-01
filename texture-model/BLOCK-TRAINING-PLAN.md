@@ -952,3 +952,13 @@ uneven things stay uneven, and nothing else gets worse. Then the full run `mc11`
 
 **Blind test 9, fixed beforehand:** seed 3107, first try only, 20 pictures. Rounds 11 and 12: ruby helmet, knight helmet, horned iron helmet, dragon scale chestplate, copper wire, redstone dust. Round 12 only: gold trimmed
 iron helmet, gold crown, brass bell, silver coin, snowflake, clock, iron key, clay vase (bell and coin never drawn in these metals, vase never drawn at all).
+
+**Trial result:** the score stays. Same pictures and starting noise, with the score against without it: outlines of shapes never drawn +2.5 points (95% range +1.0 to +4.2), names never drawn +1.4 (+0.3 to +2.7), their markings
++4 to +5. Round shapes never drawn: no clear change. Uneven things: unchanged. Error on unseen art 0.1646 against 0.1658.
+
+**Run `mc11` (3,000 steps, 44 minutes):** the new shapes work, but three things got worse or stayed wrong, seen in the fixed tests and before looking at any blind test picture:
+- "iron helmet" got a trim nobody asked for: eight trimmed iron and steel helmets were drawn against one plain one of each metal. Plain iron and steel armor now has 8 times the practice of one trimmed piece.
+- "copper sickle" became a red blob (fine in round 11). All sickles get twice the practice. Copper stays undrawn, as a test.
+- "golden key" and most "iron key" tries failed. The style check scores thin shapes low (0.2), which also cut the key's practice to a fifth. Made up for with a higher weight. Gold things now also have a "golden ..." caption.
+
+**Finishing run `mc12`:** 1,200 steps from the end of `mc11`, learning rate 2e-4, same score. This was not in the plan above; the blind test names and seed stay as they were.
