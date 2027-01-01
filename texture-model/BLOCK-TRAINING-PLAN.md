@@ -908,4 +908,4 @@ Blind test 8 is in `feedback/blind-8/`. The app stays on round 10 for items and 
 3. More iron and steel pieces with horns or trim, so that gray metal stays gray.
 4. Without training: at most 8 colors for items in `post.py`, compared side by side first.
 
-The app still uses round 10 for items and round 8 for blocks. Whether round 11 takes over the items is the owner's call.
+**Decision:** "Use round 11 for items", said the owner. The app now uses round 11 for items and round 8 for blocks (`PAIR` in `app.py`, `python app.py preview`).
