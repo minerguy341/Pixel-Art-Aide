@@ -1113,3 +1113,20 @@ The run was stopped at its save at step 4,400 and goes on from there with the fi
   480 sprites of 35 things that we draw ourselves (boots, sword, ingot ...) are left out, because a second shape under the same name blurs it.
 - **Fixed before part 3:** the materials malachite, aquamarine, ivory, lava, pumpkin, seashell and cactus are never drawn on these shapes, and no test picture of them was ever looked at. They are the test at the end.
   Blind test 11 keeps its names and seed.
+
+**Result of part 3: half repaired.** Share of tries with our own shape (18 shapes, 3 tries each):
+
+| Material word | Round 12 | After part 2 | After part 3 |
+|---|---|---|---|
+| The six looked at before (coral, topaz ...) | 95% | 85% | 91% |
+| The seven kept out | 88% | 53% | 66% |
+| of these: malachite, aquamarine, ivory | 99% | 92% | 96% |
+| of these: lava, pumpkin, seashell, cactus | 79% | 23% | 44% |
+
+- Names of minerals keep our shapes again. Everyday words still pull in the shape of a sprite: the 20 new materials were nearly all minerals, magic metals and the like. The new subjects (vase, teapot, jellyfish, trophy cup, sickle) stayed.
+- **Name drawn twice, fixed:** `variants.py` had drawn "netherite dust" although Mekanism's is in the set. Found by a Cursor review. The script now skips any name that already has a 16x16 picture, and every drawing script names such cases.
+  Part 3 had practiced both. No harm to see: 12 of 12 tries give Mekanism's heap, as before part 3. Older cases that stay as they are: steel nugget, bronze, steel and obsidian dust, gold and bronze coin.
+
+**Part 4, written down before any result was seen:** 3,000 more steps. `variants.py` also draws our shapes in 84 everyday words (strawberry, paper, fire, zombie ...), seven shapes each. All of `variants.py` is 17% of our item practice.
+- Kept out and never looked at: watermelon, carrot, moss, snow, ghost, thunder. They are the test at the end, next to the seven above.
+- Whatever comes out, blind test 11 goes to the owner after this part. If our shapes still come out clearly less often than in round 12 (5 points or more), the owner hears that before deciding about the app.

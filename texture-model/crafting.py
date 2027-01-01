@@ -726,6 +726,8 @@ def main(every=everything,folder='synthetic6',src='crafting.py'):
             captions=[name,f'minecraft item texture, {name}',f'{name}, {cat}, {pur}']+cap+[f'{name}, shown with {part}'],mod='original synthetic art',authors=['project'],license='CC0-1.0',source=src,original_path='',vanilla_similarity=None,synthetic=True,styled=True,shape=shape,fit=fit(a,'item',name))
         if name in have: have[name].update(q)
         else: L.append(q); new+=1
+    twice=sorted({r['name'] for r in L if r['source']!=src and r['size']==16 and r['kind']=='item' and r['name'].lower() in seen})
+    if twice: print('same name as a 16x16 picture from elsewhere:',', '.join(twice))
     gone=[r for r in L if r['source']==src and r['name'] not in seen]; L=[r for r in L if r not in gone]
     open('data/dataset.jsonl','w').write(''.join(json.dumps(r)+'\n' for r in L)); print('drew',len(seen),'new',new,'taken out',len(gone))
 if __name__=='__main__': main()
