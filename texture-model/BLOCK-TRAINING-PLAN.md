@@ -865,3 +865,47 @@ round 8 for blocks (`PAIR` in `app.py`, `python app.py preview`).
 - **Still wrong:** adamantine ingot, stone hoe, copper sickle, spear head, key, muffin, telescope, robot arm, rake.
 
 Blind test 8 is in `feedback/blind-8/`. The app stays on round 10 for items and round 8 for blocks until the owner decides.
+
+## Blind test 8: redrawn armor and ingredients (1 January 2027)
+
+14 names from round 11, six of them from round 10 too. New seed, always the first try: `feedback/blind-8/`.
+
+| Owner's average | Round 10 | Round 11 |
+|---|---|---|
+| The six names in both rounds | 3.67 | **4.67** |
+| All 14 | not tested | 4.36 |
+| 6 unique armor pieces | not tested | 4.17 |
+
+| Name | Round 10 | Round 11 |
+|---|---|---|
+| string | 2 ("Can't tell what it is") | 5 |
+| brick | 4 ("Colours off") | 5 |
+| amethyst shard | 4 | 5 |
+| redstone dust | 3 | 4 ("Too busy") |
+| gold chestplate | 4 | 4 ("Too busy") |
+| tin boots | 5 | 5 |
+
+| Score | Round 11 only |
+|---|---|
+| 5 | wizard hat ("Too busy"), dragon scale helmet ("Too busy"), blue brick |
+| 4 | horned iron helmet ("Nose guard colors off a bit"), knight helmet ("Too busy"), purple dragon scale chestplate ("Too busy") |
+| 3 | white wizard robe ("Too busy"), copper wire |
+
+- **Round 11 is better:** higher on four of six names, the same on two, lower on none. Only string is ahead by two points; a one-point gap counts as a tie in these tests.
+- **The redrawing worked for brick, string and shard:** all at 5, with no notes. Nothing from round 11 was marked "Can't tell what it is" or "Odd shape".
+- **Boots and chestplates gained nothing here.** Round 10's tin boots also got a 5, although its cobalt boots, the same shape, got a 3 in blind test 7. So one score can be off by about two points.
+- **"Too busy" is on 7 of 14,** and on none of the six from round 10. Five of the seven are unique armor, whose drawings have more parts: horns, scales, slits, trim. The other two are the gold chestplate
+  and the redstone dust, which is speckled on purpose. So our drawings have too much detail for 16 pixels.
+- **The last step adds to it, but to every picture.** In the ten drawn names, neighbouring pixels differ in 60% of places in our drawings and in 69% in the generated pictures, noted or not. Cutting the noted
+  pictures to 8 colors brings them from 71% to 64%. That needs no training, but it is not tried in the app, and it would not fix the drawings.
+- **Colors:** the "Colours off" on a brick is round 10's. In round 11 the whole horned iron helmet came out cream instead of gray, as if the horns' bone color had spread. The owner saw it on the nose guard.
+- **Copper wire (3, no note):** our block of wire reads like a crate. It needs a real coil.
+- **How far to trust it:** one person, one picture per name, and the owner had seen the practice drawings.
+
+**Proposed for round 12, not started:**
+1. Plainer dragon scale, knight helmet and wizard robe, a plainer chestplate, and dust with fewer speckles.
+2. Copper wire as a coil. Our own tin dust and lead nugget, so that the model stops copying Mekanism's.
+3. More iron and steel pieces with horns or trim, so that gray metal stays gray.
+4. Without training: at most 8 colors for items in `post.py`, compared side by side first.
+
+The app still uses round 10 for items and round 8 for blocks. Whether round 11 takes over the items is the owner's call.

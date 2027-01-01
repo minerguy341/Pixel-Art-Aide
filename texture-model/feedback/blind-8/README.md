@@ -13,3 +13,5 @@ What it should answer: did the redrawing help, and should round 11 replace round
 practice drawings closely.
 
 `key.b64` is the answer key, encoded only so that nobody reads it by accident before the scores are in. To read it: `base64 -d key.b64`.
+
+Scored on 1 January 2027 (UTC). `scores.jsonl` has the owner's scores and notes. The findings are in `../../BLOCK-TRAINING-PLAN.md`, under "Blind test 8".
