@@ -1197,3 +1197,5 @@ The run was stopped at its save at step 4,400 and goes on from there with the fi
 
 **Proposed for round 14, waiting for the owner:** draw the telling shapes ourselves. About 100 common things that only sprites taught so far (teapot, guitar, jellyfish, trophy cup, muffin, sunflower ...), plain and with few colors, a few versions each.
 Also an angled, calmer donut, ruby dust and cobalt boots. Test before it counts as done: someone who does not see the name has to recognize it.
+
+**Decision:** "Use round 13 for items, go ahead", said the owner. The app now uses round 13 for items and round 8 for blocks (`PAIR` in `app.py`, `python app.py preview`).
