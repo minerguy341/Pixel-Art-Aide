@@ -1134,3 +1134,38 @@ The run was stopped at its save at step 4,400 and goes on from there with the fi
 **Everyday words, yes or no?** The owner found words like cactus and pumpkin odd for training (those two are only test words, but strawberry, zombie and the like are practiced), and chose "Finish and compare". Rule, written down before part 4 was finished:
 - Both versions draw ordinary names that were never drawn, from the same noise: 18 shapes in mithril, tin, zinc, electrum, aluminum and ruby where most are undrawn, 3 tries each, and the 18 held-out names (ruby dust, cobalt boots, copper rod ...), 12 tries each.
 - The everyday words stay only if our shape comes out clearly more often in one of the two (95% range above zero), not clearly less often in the other, and the practiced things and new subjects look no worse. Otherwise the version after part 3, without them, is round 13.
+
+**Result: no everyday words.** Share of tries with our own shape:
+
+| Names | Round 12 | Part 3 (real materials only) | Part 4 (everyday words too) |
+|---|---|---|---|
+| 18 shapes in six ordinary materials | 94.1% | 93.5% | 92.9% |
+| 18 held-out names | 100% | 94.9% | 97.7% |
+
+- Part 4 minus part 3: -0.6 points (95% range -2.8 to +1.2) and +2.8 (0.0 to +7.4). Not a clear gain, so by the rule round 13 is the version after part 3. The 84 words are taken out of `variants.py` and the practice set again.
+- In the held-out names everything comes from two of them: cobalt boots 8 of 12 (round 12: 12, part 4: 12) and ruby dust 5 of 12 (12 and 7). The other 16 are right every time in all three.
+- Six everyday words nobody had looked at (watermelon, carrot, moss, snow, ghost, thunder): round 12 86% (half of the tries), round 13 76%.
+
+### Round 13, fixed tests (the version after part 3)
+
+| Fixed test | Round 12 | Round 13 |
+|---|---|---|
+| Error on unseen art | 0.175 | **0.141** |
+| Outline match, mirrored things we drew (crown, heart, skull ...) | 99.5% | 99.8% |
+| Outline match, round things we drew (coin, clock, donut ...) | 98% | 98% |
+| Outline match, known shapes in a material never drawn | 98% | 97% |
+| Outline match, mirrored shapes we never drew (vase, trophy cup, turtle shell, lantern) | 90% | 93% |
+| Outline match, round shapes we never drew (sunflower, shuriken, music disc, pearl) | 67% | 68% |
+| Left and right match of uneven things | 51% | 58% |
+| Armor and ingredients with at least 95% of our outline | 198 of 200 | 194 of 200 (ruby dust 0 of 4, cobalt boots 2 of 4) |
+| Tools with the right outline | 80 of 84 | 79 of 84 (war axe with two blades 0 of 4, coral axe 3 of 4) |
+| Copper sickle, never drawn before round 13 | 1 of 4 | 4 of 4 (drawn now) |
+| Mod pictures given out as copies, 16 names of 6 tries | 0 of 96 | 0 of 96 |
+| Too close to a reference icon | 0 of 376 | 0 of 372 |
+| A sprite of the collection given out as a copy | not practiced | 1 of 692 (a stone pebble) |
+
+- **Better:** it knows many more things. Vase, teapot, jellyfish, trophy cup and sickle can be told apart in four tries of four, by my own look.
+- **The owner's wand prompt:** dark shaft with gold on both ends in 4 of 4 tries, and a gold line near the top. Round 12: a green crystal. We practiced wands with caps and bands, but never dark oak with gold on both ends.
+- **Kept out of both sets:** the penguin is a white bird, the pretzel a round baked thing, the saxophone a curved brass-brown thing. Typewriter, accordion, roller skate and snail cannot be recognized. So it takes practice with a subject; being shown thousands of others helps only a little.
+- **Worse:** ruby dust and cobalt boots, and our shapes in everyday words.
+- Blind test 11 is ready for the owner: `feedback/blind-11/`. The app still uses round 12.
