@@ -1130,3 +1130,7 @@ The run was stopped at its save at step 4,400 and goes on from there with the fi
 **Part 4, written down before any result was seen:** 3,000 more steps. `variants.py` also draws our shapes in 84 everyday words (strawberry, paper, fire, zombie ...), seven shapes each. All of `variants.py` is 17% of our item practice.
 - Kept out and never looked at: watermelon, carrot, moss, snow, ghost, thunder. They are the test at the end, next to the seven above.
 - Whatever comes out, blind test 11 goes to the owner after this part. If our shapes still come out clearly less often than in round 12 (5 points or more), the owner hears that before deciding about the app.
+
+**Everyday words, yes or no?** The owner found words like cactus and pumpkin odd for training (those two are only test words, but strawberry, zombie and the like are practiced), and chose "Finish and compare". Rule, written down before part 4 was finished:
+- Both versions draw ordinary names that were never drawn, from the same noise: 18 shapes in mithril, tin, zinc, electrum, aluminum and ruby where most are undrawn, 3 tries each, and the 18 held-out names (ruby dust, cobalt boots, copper rod ...), 12 tries each.
+- The everyday words stay only if our shape comes out clearly more often in one of the two (95% range above zero), not clearly less often in the other, and the practiced things and new subjects look no worse. Otherwise the version after part 3, without them, is round 13.
