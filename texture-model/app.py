@@ -3,15 +3,15 @@ import base64,io,json,pathlib,sys,threading,time,feedback
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 HERE=pathlib.Path(__file__).parent; LOCK=threading.Lock(); RATE=threading.Lock()
 S=dict(app='texture-generator',model='',ready=False,error=''); G=None; OPEN=0; SEEN=0.  # G: {'item': model, 'block': model}, often one model twice. OPEN: pages connected now; SEEN: when that last changed
-PAIR={'preview':dict(item='preview/round11.pt',block='preview/round8.pt')}  # one choice in the list, two models: the owner's pick after blind test 8
+PAIR={'preview':dict(item='preview/round12.pt',block='preview/round8.pt')}  # one choice in the list, two models: the owner's pick after blind test 9
 def models():
     """[(file, label, sizes)], best choice first. Sizes come from the sample sheets training writes."""
     L=[]
     for d in sorted((p for p in pathlib.Path('runs').glob('*') if (p/'best.pt').exists()),key=lambda p:-(p/'best.pt').stat().st_mtime):
         z=[s for s in(16,32,64) if any(d.glob(f'sample_{s}_*.png'))] or [16]
         L+=[dict(file=(d/f).as_posix(),label=f'{d.name}: {t}',sizes=z) for f,t in(('best.pt','more variety'),('last.pt','cleaner, more copies')) if (d/f).exists()]
-    L+=[dict(file=k,label='small preview: round 11 for items, round 8 for blocks',sizes=[16]) for k,p in PAIR.items() if all(pathlib.Path(f).exists() for f in p.values())]
-    return L+[dict(file=f'preview/{n}.pt',label=f'small preview: {n}',sizes=[16]) for n in('round11','round10','round9','round8','round7','round5','varied','sharp') if pathlib.Path(f'preview/{n}.pt').exists()]
+    L+=[dict(file=k,label='small preview: round 12 for items, round 8 for blocks',sizes=[16]) for k,p in PAIR.items() if all(pathlib.Path(f).exists() for f in p.values())]
+    return L+[dict(file=f'preview/{n}.pt',label=f'small preview: {n}',sizes=[16]) for n in('round12','round11','round10','round9','round8','round7','round5','varied','sharp') if pathlib.Path(f'preview/{n}.pt').exists()]
 def use(f):
     """load a model, or a pair; the text encoder and the practice pictures are kept when switching"""
     global G

@@ -1021,4 +1021,4 @@ iron helmet, gold crown, brass bell, silver coin, snowflake, clock, iron key, cl
 
 **Proposed for round 13, not started:** clearer key, crown with depth, cleaner clock, calmer dust, a copper sickle, and new shapes that fail today (vase, trophy cup, pearl, sunflower, music disc).
 
-The app still uses round 11 for items and round 8 for blocks. Whether round 12 takes over the items is the owner's call. Against it: the copper sickle, which fails in most tries.
+**Decision:** "Use round 12 for items", said the owner. The app now uses round 12 for items and round 8 for blocks (`PAIR` in `app.py`, `python app.py preview`). Known drawback: the copper sickle fails in most tries.
