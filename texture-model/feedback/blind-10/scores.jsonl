@@ -1,0 +1,20 @@
+{"number": 1, "name": "emerald pickaxe", "kind": "item", "model": "ours", "seed": 4127, "practised_by_ours": true, "owner": 5, "note": ""}
+{"number": 2, "name": "jellyfish", "kind": "item", "model": "public", "seed": 4127, "practised_by_ours": false, "owner": 5, "note": ""}
+{"number": 3, "name": "copper sickle", "kind": "item", "model": "ours", "seed": 4127, "practised_by_ours": false, "owner": 2, "note": "Can't tell what it is"}
+{"number": 4, "name": "iron key", "kind": "item", "model": "public", "seed": 4128, "practised_by_ours": true, "owner": 3, "note": "Key with ornamentation?"}
+{"number": 5, "name": "guitar", "kind": "item", "model": "public", "seed": 4128, "practised_by_ours": false, "owner": 3, "note": "Can't tell what it is"}
+{"number": 6, "name": "donut", "kind": "item", "model": "ours", "seed": 4127, "practised_by_ours": true, "owner": 5, "note": ""}
+{"number": 7, "name": "emerald pickaxe", "kind": "item", "model": "public", "seed": 4128, "practised_by_ours": true, "owner": 5, "note": ""}
+{"number": 8, "name": "amethyst chestplate", "kind": "item", "model": "public", "seed": 4127, "practised_by_ours": true, "owner": 5, "note": ""}
+{"number": 9, "name": "hourglass", "kind": "item", "model": "ours", "seed": 4127, "practised_by_ours": true, "owner": 5, "note": ""}
+{"number": 10, "name": "iron key", "kind": "item", "model": "ours", "seed": 4127, "practised_by_ours": true, "owner": 5, "note": ""}
+{"number": 11, "name": "teapot", "kind": "item", "model": "public", "seed": 4128, "practised_by_ours": false, "owner": 5, "note": ""}
+{"number": 12, "name": "clay vase", "kind": "item", "model": "ours", "seed": 4127, "practised_by_ours": false, "owner": 1, "note": "Can't tell what it is"}
+{"number": 13, "name": "copper sickle", "kind": "item", "model": "public", "seed": 4127, "practised_by_ours": false, "owner": 1, "note": "Can't tell what it is"}
+{"number": 14, "name": "amethyst chestplate", "kind": "item", "model": "ours", "seed": 4127, "practised_by_ours": true, "owner": 5, "note": ""}
+{"number": 15, "name": "hourglass", "kind": "item", "model": "public", "seed": 4127, "practised_by_ours": true, "owner": 5, "note": ""}
+{"number": 16, "name": "guitar", "kind": "item", "model": "ours", "seed": 4127, "practised_by_ours": false, "owner": 2, "note": "Can't tell what it is"}
+{"number": 17, "name": "donut", "kind": "item", "model": "public", "seed": 4127, "practised_by_ours": true, "owner": 2, "note": "Can't tell what it is"}
+{"number": 18, "name": "clay vase", "kind": "item", "model": "public", "seed": 4127, "practised_by_ours": false, "owner": 5, "note": ""}
+{"number": 19, "name": "teapot", "kind": "item", "model": "ours", "seed": 4127, "practised_by_ours": false, "owner": 1, "note": "Can't tell what it is"}
+{"number": 20, "name": "jellyfish", "kind": "item", "model": "ours", "seed": 4127, "practised_by_ours": false, "owner": 1, "note": "Can't tell what it is"}

@@ -7,3 +7,5 @@ Names and seed (4127) were written into the plan before any picture was made. No
 seed. It replaced four pictures of the public model (emerald pickaxe, iron key, teapot, guitar; seed 4128) and none of ours.
 
 `key.b64` is the answer key. It leaves the public model's pictures out on purpose: that model learned from mod icons whose artists did not consent, so its pictures stay out of this repository.
+
+Scored on 1 January 2027 (UTC). `scores.jsonl` has the owner's scores and notes. The findings are in `../../BLOCK-TRAINING-PLAN.md`, under "Blind test 10, result".

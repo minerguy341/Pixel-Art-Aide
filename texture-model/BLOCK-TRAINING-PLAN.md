@@ -1046,3 +1046,37 @@ Ours has practiced: emerald pickaxe, amethyst chestplate, donut, hourglass, iron
 **Rule changed after the first pictures, before any score:** the public model filled the whole square in 4 of its 10 first tries (emerald pickaxe, iron key, teapot, guitar), and in 3 of the 8 wands. Its page says 10 to 15% and tells users to try another seed. The settings and text handling were checked and are right.
 So a picture of either model with less than 10% empty pixels is replaced by the next seed (4128, 4129, ...) until one passes. Nothing is picked by eye. All ten of ours passed at the first try. The 4 of 10 count against the public model in the result.
 Blind test 10 is ready for the owner: `feedback/blind-10/`. All four replacements passed at seed 4128. One of the ten public pictures, the amethyst chestplate, has the same outline and shading as a mod chestplate in our practice set, in other colors. That is vanilla's chestplate shape, which the owner allows.
+
+### Blind test 10, result (1 January 2027)
+
+| Owner's average | Ours, round 12 | Minecraft Item 16px |
+|---|---|---|
+| Five things ours has practiced | **5.0** | 4.0 |
+| Five things ours has never practiced | 1.4 | **3.8** |
+| All ten | 3.2 | 3.9 |
+
+| Name | Ours | Public |
+|---|---|---|
+| emerald pickaxe | 5 | 5 |
+| amethyst chestplate | 5 | 5 |
+| donut | 5 | 2 ("Can't tell what it is") |
+| hourglass | 5 | 5 |
+| iron key | 5 | 3 ("Key with ornamentation?") |
+| clay vase | 1 | 5 |
+| copper sickle | 2 | 1 |
+| teapot | 1 | 5 |
+| jellyfish | 1 | 5 |
+| guitar | 2 | 3 ("Can't tell what it is") |
+
+All five of ours that were never practiced, and the public model's copper sickle, were marked "Can't tell what it is".
+
+- **Ours is limited by what it has seen, not by how it draws.** Practiced things get full marks, mostly by repeating the drawings. For an unknown name it gives a round blob.
+- **Breadth is what the public model has:** 369,342 practice icons against our few thousand.
+- **Counted against the public model:** 4 of its 10 first tries filled the whole square and were replaced. With those scored as 1, its average would be 2.7.
+- **How far to trust it:** one person, one picture per name. The same round 12 drew an iron key that got a 3 in blind test 9 and one that got a 5 here.
+
+**Proposed for round 13, waiting for the owner:** learn many more subjects from [Pixel Art Atlas](https://huggingface.co/datasets/Angais/pixel-art-atlas-1.4m): 1.4 million 16x16 sprites, about 6,200 subjects, CC0, 0.43 GB. Samples of ten names were looked at: clear vases, sickles, teapots, jellyfish, guitars, telescopes, trophy cups and sunflowers.
+- They are AI-made (Krea 2 Turbo), with hard black outlines and colors that are not Minecraft's. So: first a share of them for the shapes, then our own pictures last for the look.
+- Captions are only roughly right. Pictures need a filter.
+- The collection is CC0, but its page points to Krea's own terms for commercial use. Worth a read before anything is sold.
+- Check afterwards: blind test 9 and 10 names again, the fixed tests, and whether practiced things still score as high.
