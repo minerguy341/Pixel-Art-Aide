@@ -1101,3 +1101,15 @@ The run was stopped at its save at step 4,400 and goes on from there with the fi
 - Blind test 11, seed 5231, first try: clay vase, teapot, jellyfish, guitar, copper sickle (all failed in round 12), donut, iron key, ruby helmet, emerald pickaxe, hourglass (all good in round 12), from both rounds.
 
 **Found on the way:** the 97 symmetrical drawings of round 12 were listed in `data/dataset.jsonl` but git ignored their folder, so a fresh copy of `main` could not train. Fixed on the branch; `python shapes.py` makes them too.
+
+### Parts 1 and 2, and a fault found in the checks (1 January 2027)
+
+- **Part 1:** 11,000 steps. Error on unseen art 0.143 (round 12: 0.175). **Part 2:** 3,600 steps, 80% our own pictures: 0.145.
+- **New subjects took hold**, by my own look at four tries each: vase, teapot, jellyfish, trophy cup and copper sickle can be told apart now.
+- **Fault:** our own shapes got lost when the material is a word our pictures never used. "Coral boots", "cobalt boots" and "ruby dust" took a sprite's shape instead of ours.
+  New test, 18 of our shapes in 6 materials, 3 tries each: ours 95% of the time in round 12, 85% after part 2 ("coral" alone: 87% and 44%).
+- **Tried and dropped:** blending the two models (60% round 13, 40% round 12). Our shapes came back to 95%, but jellyfish, guitar and telescope went back to blobs.
+- **Repair, part 3, not in the first plan:** 2,400 more steps from the end of part 2. `variants.py` draws our shapes in 20 more materials (359 pictures, half weight).
+  480 sprites of 35 things that we draw ourselves (boots, sword, ingot ...) are left out, because a second shape under the same name blurs it.
+- **Fixed before part 3:** the materials malachite, aquamarine, ivory, lava, pumpkin, seashell and cactus are never drawn on these shapes, and no test picture of them was ever looked at. They are the test at the end.
+  Blind test 11 keeps its names and seed.

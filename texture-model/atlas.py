@@ -18,6 +18,7 @@ VIEW=r'\b(front|side|back|rear|top|three-quarter|isometric)[- ]view\b|\b(top-dow
 OURS=r'\b(iron|gold|golden|copper|steel|silver|bronze|wooden|oak|birch|spruce|stone|clay|leather|diamond|emerald|ruby|sapphire|amethyst|bone|glass|wool|crystal|obsidian|brass)\b'
 HELD=r'\b(saxophone|typewriter|pineapple|penguin|snail|roller skate|watering can|accordion|pretzel)s?\b'   # never practised, under any name: to test subjects the model has not seen
 LEFT=r'\banchors?\b'   # left out of round 13 too, but no test word: our own set has Mekanism's anchor upgrade
+OURS_ALREADY=r"^(((armored|plate|adventurer|hunter|ranger|combat|chainmail|leather) )?(boots|leggings|chestplate|cuirass)|greaves|helmet|((arming|short|knight|hero's|training) )?sword|pickaxe|((hand) )?axe|shovel|sickle|hammer|(short )?spear|(small )?ingot|(gold|silver) nugget|gear cog|plate)$"   # things we draw ourselves, in one fixed shape: a second shape under the same name only blurs it
 def unseen(rows):
     """stops when a test word is in our own set as well, or the test would not be about something new"""
     bad=[r['name'] for r in rows if re.search(HELD,' '.join([r['name'],*r['captions']]),re.I)]
@@ -57,7 +58,7 @@ def main(src,out='data/atlas',seed=0):
                 if k<=0: break
                 if int(i) not in seen and f(c): seen.add(int(i)); got.append((int(i),c,o)); k-=1
         take(lambda c:len(c.split())<=len(o.split())+1,max(1,n//4)); take(lambda c:re.search(OURS,c) and len(c.split())<=8,n//3); take(lambda c:True,n-len(got)); pick+=got
-    pick=[x for x in pick if not re.search(f'{HELD}|{LEFT}',f'{x[1]} {x[2]}',re.I)]; i=np.array([x[0] for x in pick]); t=np.asarray(T)[i].reshape(-1,16,16); a=soft(np.concatenate([P[t],(t!=0)[...,None]*255],-1).astype(np.uint8))
+    pick=[x for x in pick if not re.search(f'{HELD}|{LEFT}',f'{x[1]} {x[2]}',re.I) and not re.match(OURS_ALREADY,x[2])]; i=np.array([x[0] for x in pick]); t=np.asarray(T)[i].reshape(-1,16,16); a=soft(np.concatenate([P[t],(t!=0)[...,None]*255],-1).astype(np.uint8))
     from mcstyle import fit
     with open(out/'dataset.jsonl','w') as f:
         for n,(j,c,o) in enumerate(pick): f.write(json.dumps(dict(pixels=n,size=16,kind='item',tile=False,group=0,weight=1.,fit=fit(a[n],'item',c),name=o,category=K[o],purpose='',materials=[],recipe=None,parts=[],colors=[],captions=[c]*2+[o],plain=True,synthetic=True,source_row=j))+'\n')
