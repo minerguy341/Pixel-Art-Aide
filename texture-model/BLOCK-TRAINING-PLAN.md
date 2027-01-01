@@ -983,3 +983,42 @@ iron helmet, gold crown, brass bell, silver coin, snowflake, clock, iron key, cl
 - **Words in a prompt (`mc11`):** "round" and "symmetrical" help most names (blue pearl 72% to 91%, sunflower 49% to 81%, turtle shell 85% to 92%; "round shuriken" got worse). "Uneven" does nothing.
 - **Worse:** the copper sickle, never drawn, was fine in round 11 and fails in most tries now. The error on unseen art went up in the finishing run, so more steps on the same pictures would not help.
 - **Next:** draw a copper sickle and a few round shapes of other kinds (pearl, sunflower, disc), so that roundness is learned apart from the eight shapes drawn here.
+
+## Blind test 9: symmetry and the redrawn armor (1 January 2027)
+
+14 names from round 12, six of them from round 11 too. Seed 3107, always the first try: `feedback/blind-9/`.
+
+| Owner's average | Round 11 | Round 12 |
+|---|---|---|
+| The six names in both rounds | 4.17 | **4.67** |
+| All 14 | not tested | 4.29 (4.54 without the clay vase) |
+
+| Name | Round 11 | Round 12 |
+|---|---|---|
+| dragon scale chestplate | 4 ("Too busy") | 5 |
+| horned iron helmet | 4 | 5 |
+| knight helmet | 4 | 5 |
+| copper wire | 4 | 4 ("Bundle of wire?") |
+| redstone dust | 4 ("Too busy") | 4 ("Too busy") |
+| ruby helmet | 5 | 5 |
+
+| Score | Round 12 only |
+|---|---|
+| 5 | brass bell, silver coin, snowflake, gold trimmed iron helmet |
+| 4 | gold crown ("Too flat"), clock ("Colours off") |
+| 3 | iron key ("Too busy", "Key?") |
+| 1 | clay vase ("Can't tell what it is") |
+
+- **Round 12 is better:** higher on three of six names, the same on three, lower on none. All three gaps are one point, which counts as a tie for a single name.
+- **Plainer armor worked:** "Too busy" is on 2 of 14 round 12 pictures, and no armor. In blind test 8 it was on 7 of 14, five of them unique armor.
+- **The trim is right:** the centered gold trim got a 5.
+- **Symmetrical things work once the shape is known:** bell and coin got a 5 in metals never drawn. The vase, a shape never drawn, got a 1: a purple blob. Learning symmetry does not teach what a vase looks like.
+- **Key:** the outline is a key, but the teeth run together at the end of the shaft. The drawing is too fine there. It needs a shorter shaft and two clear teeth.
+- **Crown:** big areas with one shade each. It needs a darker inside or a second row of points behind. **Clock:** the rim came out yellow and green and two of four marks are missing. Fewer marks, and a white face.
+- **Dust:** too busy again, although ours is calmer than vanilla's. Fewer, larger speckles next time.
+- **Wire:** read as a bundle of wire, which is what it is.
+- **How far to trust it:** one person, one picture per name, and the owner had seen the practice drawings.
+
+**Proposed for round 13, not started:** clearer key, crown with depth, cleaner clock, calmer dust, a copper sickle, and new shapes that fail today (vase, trophy cup, pearl, sunflower, music disc).
+
+The app still uses round 11 for items and round 8 for blocks. Whether round 12 takes over the items is the owner's call. Against it: the copper sickle, which fails in most tries.
