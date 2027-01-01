@@ -1,7 +1,7 @@
 """Is a texture too close to someone else's art? Same rule as synth2.py --check (shading match >= .8 or >= 30% identical pixels),
 also tried under the 8 flips/rotations. usage: python too_close.py REFS.npz IMAGE_OR_FOLDER... [--shape-ok]
---shape-ok: only identical pixels count, and the four browns of a stick handle do not. For tools and ingots, which may have vanilla's shape because that
-makes them recognisable; tools may also have vanilla's stick handle in the same colours (owner's rules).
+--shape-ok: only identical pixels count, and the four browns of a stick handle do not. For tools, ingots, armor and crafting ingredients, which may have
+vanilla's shape because that makes them recognisable; tools may also have vanilla's stick handle in the same colours (owner's rules).
 REFS.npz (px: N,16,16,3 uint8, name: N) is built from game and mod files on your own machine and is never committed."""
 import pathlib,sys,numpy as np
 from PIL import Image

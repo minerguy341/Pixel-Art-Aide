@@ -797,7 +797,7 @@ Whether round 10 replaces round 9 for items depends on blind test 7, below. Unti
 | String | thick closed loops, 123 pixels | a thin loose thread, 75 pixels |
 | Dust | a flat-bottomed triangle, like a tent | a round heap |
 | Shard | a smooth leaf | straight edges and a blunt, broken end |
-| Colors per picture | 10 to 12 | 3 to 9 |
+| Colors per picture | 10 to 12 (our drawings have 4 to 7; the rest is added when a picture is generated) | 3 to 9 |
 
 - **How far to trust it:** one person, one picture per name, and the owner had seen some of the practice drawings. "Rough edges" on the bricks is read here as the speckled top; that is a guess.
   Coal, flint, leather, paper, wire, rods and circuit boards were not in the test.
@@ -812,3 +812,33 @@ Whether round 10 replaces round 9 for items depends on blind test 7, below. Unti
 
 **Decision (1 January 2027):** asked whether to switch the app to round 10 for items and to start the redrawing, the owner said "Do both". The app now uses round 10 for items and
 round 8 for blocks (`PAIR` in `app.py`, `python app.py preview`).
+
+## Round 11: redrawn armor and ingredients (1 January 2027)
+
+**Drawings ready, training not started.** All in `crafting.py`, 379 pictures now: 163 redrawn, 39 new, 177 as before.
+
+- **Redrawn on vanilla's outlines:** chestplate, leggings, boots, leather tunic, pants and boots, brick, string, dust and shard. Exactly vanilla's outline, with our own shading and colors.
+- **Unique armor, outlines of our own:** dragon scale (horned helmet, spiked chestplate, leggings, clawed boots, 5 colors), knight helmet with a plume (4), horned helmet (4),
+  wizard hat and robe (5 colors each). "wizard hat" has failed in every round so far.
+- **Kept:** helmet, leather cap, plate, nugget, stick, gear and the ingredients that were not in blind test 7.
+- **Mod pictures the model copies:** six taken out of practice and moved to `data/retired.jsonl`, so the app's copy check still knows them. Copper wire (an item and a block, Create: New Age) and
+  sulfur dust (Mekanism), as agreed with the owner. Also raw lead, which round 10 copied in 5 of 6 tries, and uranium nugget and raw uranium, which lean on Mekanism's. Our own drawings of all
+  five items are in the set.
+- **Copy check:** 0 of 379 too close to the reference items by identical pixels (shape allowed). Against the 1,632 mod items in the practice files, no picture shares more than 2% of its
+  pixels, except the plain stick (35%, the four allowed stick browns).
+- **Minecraft style check:** vanilla's own string scores 0.2 and its iron boots 0.56, so a low score on thin shapes is normal. Ours average 0.5 and 0.7 now. In round 10 the string was made
+  calmer until it scored well, which is part of why it looked wrong.
+- **Weight:** the 379 pictures have 402 of 6,730 in all, against 376 before. No other practice picture changed.
+- **Not in this round:** the spear's head, the shorter sickle and the gray stone hoe. The app's handle step (`handle.py`) uses the spear and sickle templates, so they have to change together with a
+  new model.
+- **Colors:** the drawings were already plain. The extra colors come from the last step (`post.py`, `auto`, up to 12 colors). Fewer colors there is worth a separate test; it needs no training.
+
+**Proposed run `mc10`:** about 3,000 steps from the end of round 10, same settings, in the cloud, a bit over an hour.
+
+**Test, fixed beforehand**
+- The same 42 armor and ingredient prompts as in round 10, plus 8 unique armor prompts: dragon scale helmet, purple dragon scale chestplate (never drawn), dragon scale boots, knight helmet, copper knight helmet
+  (never drawn), horned iron helmet, wizard hat, white wizard robe (never drawn). 4 tries each.
+- Do the redrawn shapes have the new outlines, or does the model mix old and new?
+- Copper wire, sulfur dust, raw lead, raw uranium and uranium nugget: no more mod pictures.
+- Nothing lost: 24 tool prompts, 11 ingot prompts, everyday items, blocks, "stone". Copy check as before.
+- Then a blind test for the owner with the redrawn shapes, round 10 against round 11.
