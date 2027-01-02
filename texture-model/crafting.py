@@ -657,7 +657,7 @@ METALS={k:v for k,v in INGOT.items() if k not in('emerald','amethyst','obsidian'
 ARMOR=METAL2|{k:INGOT[k] for k in('titanium','nickel','rose gold','tungsten')}; ARMOR={k:v for k,v in ARMOR.items() if k not in('stone','rose quartz','carnelian','peridot')}
 HIDE={'':(150,86,46),'black ':(52,48,54),'red ':(168,46,40),'blue ':(58,84,164),'green ':(82,124,52),'white ':(216,212,204),'purple ':(120,62,158),'yellow ':(222,180,64)}
 BRICK={'':(178,86,64),'nether ':(78,38,46),'stone ':(134,134,136),'mud ':(142,108,82),'white ':(222,218,208),'black ':(54,52,60),'yellow ':(214,176,88),'sandstone ':(216,200,150),'green ':(92,132,74),'gold ':(240,196,66)}
-DUST={'redstone':(200,24,16),'glowstone':(238,184,84),'gunpowder':(112,112,114),'sugar':(236,236,242),'sulfur':(228,208,72),'coal':(52,50,56),'iron':(206,204,202),'gold':(246,206,70),'copper':(200,110,82),'tin':(182,194,198),'silver':(214,222,232),'bronze':(186,132,62),'steel':(140,148,162),'lapis':(48,80,176),'emerald':(36,180,92),'diamond':(110,224,220),'amethyst':(142,100,200),'quartz':(232,226,218),'obsidian':(58,42,86),'bone':(228,224,204),'wood':(168,128,80),'ender':(30,128,112)}
+DUST={'redstone':(200,24,16),'glowstone':(238,184,84),'gunpowder':(112,112,114),'sugar':(236,236,242),'sulfur':(228,208,72),'coal':(52,50,56),'iron':(206,204,202),'gold':(246,206,70),'copper':(200,110,82),'tin':(182,194,198),'silver':(214,222,232),'bronze':(186,132,62),'steel':(140,148,162),'ruby':(206,36,52),'lapis':(48,80,176),'emerald':(36,180,92),'diamond':(110,224,220),'amethyst':(142,100,200),'quartz':(232,226,218),'obsidian':(58,42,86),'bone':(228,224,204),'wood':(168,128,80),'ender':(30,128,112)}
 WIRE={k:METALS[k] for k in('copper','iron','gold','silver','steel','tin','brass')}|{'red':(196,44,38),'green':(60,140,70)}
 CLOTH={'':(226,228,230),'red ':(190,48,46),'blue ':(66,96,190),'black ':(58,56,64),'yellow ':(230,190,70)}
 BALL={'clay ball':(158,166,182),'slime ball':(112,190,92),'magma ball':(226,122,40),'red clay ball':(178,92,68),'rubber ball':(66,62,70),'mud ball':(116,88,68),'glowing blue orb':(70,170,230)}
@@ -668,7 +668,7 @@ TRIM={'gold':((250,214,96),(206,150,46)),'copper':((226,140,108),(182,92,66)),'b
 DRAGON={'':(176,44,38),'green ':(66,140,58),'blue ':(52,96,190),'black ':(58,54,66),'white ':(206,212,222)}
 KNIGHT={'':(ARMOR['iron'],PLUME),'golden ':(ARMOR['gold'],PLUME),'steel ':(ARMOR['steel'],BLUEP),'black ':((58,56,66),PLUME)}
 WIZARD={'':(66,74,178),'purple ':(124,62,168),'red ':(170,42,44),'green ':(52,122,70),'black ':(60,56,70)}
-HELD=(('helmet','ruby'),('chestplate','copper'),('chestplate','emerald'),('leggings','mithril'),('boots','cobalt'),('boots','tin'),('nugget','tin'),('gear','copper'),('plate','copper'),('dust','ruby'),('brick','blue'),('shard','quartz'),('rod','copper'))   # never drawn: used to test names the model has not practised
+HELD=(('helmet','ruby'),('chestplate','copper'),('chestplate','emerald'),('leggings','mithril'),('boots','tin'),('nugget','tin'),('gear','copper'),('plate','copper'),('brick','blue'),('shard','quartz'),('rod','copper'))   # never drawn: used to test names the model has not practised
 def everything():
     """(name, picture, shape, category, purpose, material, part, extra captions, weight)"""
     M=lambda n,c,shape,cat,pur,mat,part,cap=(),w=.9,t=None,extra=(): (n,paint(t or T[shape],c,extra),shape,cat,pur,mat,part,list(cap),w)
@@ -726,6 +726,8 @@ def main(every=everything,folder='synthetic6',src='crafting.py'):
             captions=[name,f'minecraft item texture, {name}',f'{name}, {cat}, {pur}']+cap+[f'{name}, shown with {part}'],mod='original synthetic art',authors=['project'],license='CC0-1.0',source=src,original_path='',vanilla_similarity=None,synthetic=True,styled=True,shape=shape,fit=fit(a,'item',name))
         if name in have: have[name].update(q)
         else: L.append(q); new+=1
+    twice=sorted({r['name'] for r in L if r['source']!=src and r['size']==16 and r['kind']=='item' and r['name'].lower() in seen})
+    if twice: print('same name as a 16x16 picture from elsewhere:',', '.join(twice))
     gone=[r for r in L if r['source']==src and r['name'] not in seen]; L=[r for r in L if r not in gone]
     open('data/dataset.jsonl','w').write(''.join(json.dumps(r)+'\n' for r in L)); print('drew',len(seen),'new',new,'taken out',len(gone))
 if __name__=='__main__': main()

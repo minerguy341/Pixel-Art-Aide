@@ -1,5 +1,5 @@
 """Original (CC0) 16x16 things that are symmetrical on purpose: mirrored (crown, heart, bell, shield, skull, hourglass, butterfly, star, ring), the same after every quarter
-turn (coin, wheel, saw blade, snowflake, donut, flower head), and symmetrical with one uneven part where that is right (clock hands, compass needle, pizza toppings, the teeth of a key).
+turn (coin, wheel, saw blade, snowflake, flower head), and symmetrical with one uneven part where that is right (clock hands, compass needle, pizza toppings, the teeth of a key).
 Only half or a quarter of each is drawn and the rest is its exact copy, so outline and markings cannot be off centre. The light is added afterwards and falls from the top left.
 usage: shapes.py   draws everything into data/images/synthetic7 and updates its rows in data/dataset.jsonl. Safe to re-run: other rows stay as they are."""
 import zlib,numpy as np
@@ -14,12 +14,12 @@ HALF={'crown':"""
 .##...#x
 .#x#.#xx
 .#xx#xxx
-.#xxxxxx
-.#xxxxxx
-.#xyyxxy
-.#xyyxxy
-.#xxxxxx
+.#xxgxxx
+.#xxgxxx
+.#xyygxy
+.#xyygxy
 .#gggggg
+.#xxxxxx
 .#######
 ........
 ........""",
@@ -214,10 +214,6 @@ def disc(k,name):
         t[D<5.3]='y'; t[((abs(X)<1)|(abs(Y)<1))&(D>4)&(D<5.3)]='s'
         if k=='clock': t[4:8,7]='-'; t[7,7:11]='-'
         else: t[[9,8,7],[6,7,7]]='-'; t[[8,7,6,5],[8,8,9,10]]='s'; t[6,8]=t[5,9]='s'
-    if k=='donut':
-        t[D<5.9]='y'; t[D<2.9]='#'; t[D<2]='.'; ring=np.argwhere((D>3.2)&(D<5.6)); r.shuffle(ring); put=[]
-        for p in ring:
-            if all(abs(p-q).sum()>2 for q in put) and len(put)<8: put.append(p); t[tuple(p)]='s'
     if k=='pizza':
         t[D<5.8]='y'; put=[]; spots=np.argwhere(D<4.6); r.shuffle(spots)
         for y,x in spots:
@@ -257,7 +253,6 @@ def everything():
     for n,c,w in(('snowflake',(206,232,248),3.),('blue snowflake',(120,178,240),.9),('purple snowflake',(178,150,236),.9),('golden snowflake',(246,206,96),.9)): add(n,c,'snowflake','crafting ingredient','a single flake of snow','ice','matching arms on every side',[f'{n} crystal with even arms'],w)
     for n,c,y,w in(('clock','gold',CREAM,3.),('silver clock','silver',SKY,.9),('copper clock','copper',CREAM,.9),('iron clock','iron',DARK,.9)): add(n,METALS[c],'clock','tool','shows the time',c,'a round face with two hands',[f'round {n} with two hands',f'{c} pocket watch face'],w,y=y,s=GOLD if y==DARK else CHOC)
     for n,c,w in(('compass','iron',3.),('golden compass','gold',.9),('copper compass','copper',.9)): add(n,METALS[c],'compass','tool','points the way',c,'a round face with one red needle',[f'round {n} with a red needle'],w,y=DARK if c=='iron' else CREAM)
-    for n,y,s,w in(('donut',PINK,WHITE,3.),('chocolate donut',CHOC,PINK,.9),('blue frosted donut',SKY,WHITE,.9),('vanilla donut',CREAM,RED,.9),('green frosted donut',GREEN,GOLD,.9)): add(n,DOUGH,'donut','food','eaten to restore hunger','dough','a round hole and scattered sprinkles',[f'round {n} with sprinkles',f'{n.replace("donut","doughnut")}'],w,y=y,s=s)
     for n,y,s,w in(('pizza',CHEESE,RED,3.),('mushroom pizza',CHEESE,CREAM,.9),('olive pizza',CHEESE,DARK,.9),('tomato pizza',RED,GREEN,.9)): add(n,DOUGH,'pizza','food','eaten to restore hunger','dough','an even round crust and scattered toppings',[f'whole round {n}'],w,y=y,s=s)
     for n,c,y in(('white',(232,232,236),GOLD),('pink',(238,140,180),GOLD),('blue',(88,128,226),WHITE),('red',(206,52,50),DARK),('yellow',(244,208,70),CHOC),('purple',(150,96,210),GOLD)): add(f'{n} flower head',c,'flower head','plant','a flower without its stem','petals','eight even petals around the middle',[f'{n} blossom seen from above',f'{n} daisy head'],1.5,y=y)
     for m in('gold','iron','copper','silver','bronze','steel'): add(f'{m} key',METALS[m],'key','tool','opens a lock',m,'a round bow, and teeth on one side only',[f'key made of {m}',f'old {m} key']+['key']*(m=='iron'),12. if m in('iron','gold') else 5.)   # high, because the style check scores thin shapes low and cuts their practice to a fifth

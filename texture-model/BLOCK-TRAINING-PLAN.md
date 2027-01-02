@@ -1022,3 +1022,271 @@ iron helmet, gold crown, brass bell, silver coin, snowflake, clock, iron key, cl
 **Proposed for round 13, not started:** clearer key, crown with depth, cleaner clock, calmer dust, a copper sickle, and new shapes that fail today (vase, trophy cup, pearl, sunflower, music disc).
 
 **Decision:** "Use round 12 for items", said the owner. The app now uses round 12 for items and round 8 for blocks (`PAIR` in `app.py`, `python app.py preview`). Known drawback: the copper sickle fails in most tries.
+
+## Test against a public model: Minecraft Item 16px (1 January 2027)
+
+The owner asked to test [Minecraft Item 16px](https://huggingface.co/yuuki14202028/minecraft-item-16px), a Stable Diffusion 1.5 model retrained on 369,342 Minecraft mod icons. It is run as its page says (256x256, guidance 9, 30 steps, empty negative prompt) and folded to 16x16.
+
+**For looking only.** Its practice icons carry 235 different licenses, "all rights reserved" among them, and its page says their artists did not consent. None of its pictures is committed here or used for practice (`knowledge/reference-policy.md`).
+
+**Fixed before any picture was made:** ten names, seed 4127, the first try from both models, for a blind test.
+Ours has practiced: emerald pickaxe, amethyst chestplate, donut, hourglass, iron key. Ours has never practiced: clay vase, copper sickle, teapot, jellyfish, guitar. The vase and the sickle are known failures of ours, the guitar is a weak one of theirs by its own page.
+
+**The owner's own prompt:** "Dark Oak wooden wand, capped with gold on both ends with a golden line near the top cap." Seeds 0 to 7, all eight shown, nothing picked by hand.
+
+| | What came out |
+|---|---|
+| Ours, round 12 | A clean wand 8 of 8 times, but the one it practiced: medium brown wood, green crystal. No gold caps, no line: 0 of 8 right |
+| Minecraft Item 16px | Dark wood 8 of 8 times and gold in most, but no gold caps with a line: 0 of 8 right. Three are usable wands or staffs, one is a loop on a stick, one is in pieces, and three fill the whole square |
+| Ours, "dark oak wand with gold caps" | Dark wood and some gold at the lower end 8 of 8 times. The tip is gold with no green in 2 of 8 |
+
+- Ours holds a shape firmly but hardly follows a description of parts. It knows only three wands like this, all with a crystal tip. Short prompts that name the material first work better.
+- **For round 13:** wands, staffs and rods with caps, bands and tips in different materials, and captions that say where each part is.
+
+**Rule changed after the first pictures, before any score:** the public model filled the whole square in 4 of its 10 first tries (emerald pickaxe, iron key, teapot, guitar), and in 3 of the 8 wands. Its page says 10 to 15% and tells users to try another seed. The settings and text handling were checked and are right.
+So a picture of either model with less than 10% empty pixels is replaced by the next seed (4128, 4129, ...) until one passes. Nothing is picked by eye. All ten of ours passed at the first try. The 4 of 10 count against the public model in the result.
+Blind test 10 is ready for the owner: `feedback/blind-10/`. All four replacements passed at seed 4128. One of the ten public pictures, the amethyst chestplate, has the same outline and shading as a mod chestplate in our practice set, in other colors. That is vanilla's chestplate shape, which the owner allows.
+
+### Blind test 10, result (1 January 2027)
+
+| Owner's average | Ours, round 12 | Minecraft Item 16px |
+|---|---|---|
+| Five things ours has practiced | **5.0** | 4.0 |
+| Five things ours has never practiced | 1.4 | **3.8** |
+| All ten | 3.2 | 3.9 |
+
+| Name | Ours | Public |
+|---|---|---|
+| emerald pickaxe | 5 | 5 |
+| amethyst chestplate | 5 | 5 |
+| donut | 5 | 2 ("Can't tell what it is") |
+| hourglass | 5 | 5 |
+| iron key | 5 | 3 ("Key with ornamentation?") |
+| clay vase | 1 | 5 |
+| copper sickle | 2 | 1 |
+| teapot | 1 | 5 |
+| jellyfish | 1 | 5 |
+| guitar | 2 | 3 ("Can't tell what it is") |
+
+All five of ours that were never practiced, and the public model's copper sickle, were marked "Can't tell what it is".
+
+- **Ours is limited by what it has seen, not by how it draws.** Practiced things get full marks, mostly by repeating the drawings. For an unknown name it gives a round blob.
+- **Breadth is what the public model has:** 369,342 practice icons against our few thousand.
+- **Counted against the public model:** 4 of its 10 first tries filled the whole square and were replaced. With those scored as 1, its average would be 2.7.
+- **How far to trust it:** one person, one picture per name. The same round 12 drew an iron key that got a 3 in blind test 9 and one that got a 5 here.
+
+**Proposed for round 13, waiting for the owner:** learn many more subjects from [Pixel Art Atlas](https://huggingface.co/datasets/Angais/pixel-art-atlas-1.4m): 1.4 million 16x16 sprites, about 6,200 subjects, CC0, 0.43 GB. Samples of ten names were looked at: clear vases, sickles, teapots, jellyfish, guitars, telescopes, trophy cups and sunflowers.
+- They are AI-made (Krea 2 Turbo), with hard black outlines and colors that are not Minecraft's. So: first a share of them for the shapes, then our own pictures last for the look.
+- Captions are only roughly right. Pictures need a filter.
+- The collection is CC0, but its page points to Krea's own terms for commercial use. Worth a read before anything is sold.
+- Check afterwards: blind test 9 and 10 names again, the fixed tests, and whether practiced things still score as high.
+
+## Round 13: many more subjects (started 1 January 2027, the owner said yes)
+
+**What goes in**
+- About 67,000 sprites of 5,970 subjects from Pixel Art Atlas (`atlas.py`, CC0, not committed: the script makes them again). Interface icons are left out, people are rare. Black outlines become a dark shade of the color beside them, as in Minecraft.
+- 125 wands and staffs of ours (`wands.py`) with caps, bands and tips, and captions that say where each part is. Crowns with folds, and a copper sickle.
+- Items are 85% of our own practice. Until now it was 36%, although the app takes blocks from round 8.
+
+**How:** part 1, from round 12, 65% sprites and 35% ours. Part 2, our own pictures with a small share of sprites, for the look.
+
+**A fault in the first 4,400 steps, fixed on the way:** `--items` counted the sprites as items of ours, so our own items got 6% of the practice and blocks 29%, where 30% and 5% were meant. The sprites' 65% was right. Found by a Cursor review while the run was going.
+The run was stopped at its save at step 4,400 and goes on from there with the fixed weighting, up to step 11,000. `train.py` now prints the real shares at every start. Earlier rounds did not use `--more` and are not affected.
+
+**Tests, fixed before training**
+- Subjects kept out of both sets: saxophone, typewriter, pineapple, penguin, snail, roller skate, watering can, accordion, pretzel.
+  (Corrected while round 13 was training, before any result: "anchor" was on this list, but our own set has Mekanism's "anchor upgrade" and round 12 had learned it too. Found by a Cursor review. The other nine are in neither set, and `atlas.py` now checks both.)
+- "Dark oak wand with gold caps on both ends", in any version, is never drawn. Test: the owner's own prompt, word for word.
+- The names of blind tests 9 and 10, the symmetry test, the outline tests for armor, tools and ingredients, the copy checks. The practiced five of blind test 10 must still look as good.
+- Blind test 11, seed 5231, first try: clay vase, teapot, jellyfish, guitar, copper sickle (all failed in round 12), donut, iron key, ruby helmet, emerald pickaxe, hourglass (all good in round 12), from both rounds.
+
+**Found on the way:** the 97 symmetrical drawings of round 12 were listed in `data/dataset.jsonl` but git ignored their folder, so a fresh copy of `main` could not train. Fixed on the branch; `python shapes.py` makes them too.
+
+### Parts 1 and 2, and a fault found in the checks (1 January 2027)
+
+- **Part 1:** 11,000 steps. Error on unseen art 0.143 (round 12: 0.175). **Part 2:** 3,600 steps, 80% our own pictures: 0.145.
+- **New subjects took hold**, by my own look at four tries each: vase, teapot, jellyfish, trophy cup and copper sickle can be told apart now.
+- **Fault:** our own shapes got lost when the material is a word our pictures never used. "Coral boots", "cobalt boots" and "ruby dust" took a sprite's shape instead of ours.
+  New test, 18 of our shapes in 6 materials, 3 tries each: ours 95% of the time in round 12, 85% after part 2 ("coral" alone: 87% and 44%).
+- **Tried and dropped:** blending the two models (60% round 13, 40% round 12). Our shapes came back to 95%, but jellyfish, guitar and telescope went back to blobs.
+- **Repair, part 3, not in the first plan:** 2,400 more steps from the end of part 2. `variants.py` draws our shapes in 20 more materials (359 pictures, half weight).
+  480 sprites of 35 things that we draw ourselves (boots, sword, ingot ...) are left out, because a second shape under the same name blurs it.
+- **Fixed before part 3:** the materials malachite, aquamarine, ivory, lava, pumpkin, seashell and cactus are never drawn on these shapes, and no test picture of them was ever looked at. They are the test at the end.
+  Blind test 11 keeps its names and seed.
+
+**Result of part 3: half repaired.** Share of tries with our own shape (18 shapes, 3 tries each):
+
+| Material word | Round 12 | After part 2 | After part 3 |
+|---|---|---|---|
+| The six looked at before (coral, topaz ...) | 95% | 85% | 91% |
+| The seven kept out | 88% | 53% | 66% |
+| of these: malachite, aquamarine, ivory | 99% | 92% | 96% |
+| of these: lava, pumpkin, seashell, cactus | 79% | 23% | 44% |
+
+- Names of minerals keep our shapes again. Everyday words still pull in the shape of a sprite: the 20 new materials were nearly all minerals, magic metals and the like. The new subjects (vase, teapot, jellyfish, trophy cup, sickle) stayed.
+- **Name drawn twice, fixed:** `variants.py` had drawn "netherite dust" although Mekanism's is in the set. Found by a Cursor review. The script now skips any name that already has a 16x16 picture, and every drawing script names such cases.
+  Part 3 had practiced both. No harm to see: 12 of 12 tries give Mekanism's heap, as before part 3. Older cases that stay as they are: steel nugget, bronze, steel and obsidian dust, gold and bronze coin.
+
+**Part 4, written down before any result was seen:** 3,000 more steps. `variants.py` also draws our shapes in 84 everyday words (strawberry, paper, fire, zombie ...), seven shapes each. All of `variants.py` is 17% of our item practice.
+- Kept out and never looked at: watermelon, carrot, moss, snow, ghost, thunder. They are the test at the end, next to the seven above.
+- Whatever comes out, blind test 11 goes to the owner after this part. If our shapes still come out clearly less often than in round 12 (5 points or more), the owner hears that before deciding about the app.
+
+**Everyday words, yes or no?** The owner found words like cactus and pumpkin odd for training (those two are only test words, but strawberry, zombie and the like are practiced), and chose "Finish and compare". Rule, written down before part 4 was finished:
+- Both versions draw ordinary names that were never drawn, from the same noise: 18 shapes in mithril, tin, zinc, electrum, aluminum and ruby where most are undrawn, 3 tries each, and the 18 held-out names (ruby dust, cobalt boots, copper rod ...), 12 tries each.
+- The everyday words stay only if our shape comes out clearly more often in one of the two (95% range above zero), not clearly less often in the other, and the practiced things and new subjects look no worse. Otherwise the version after part 3, without them, is round 13.
+
+**Result: no everyday words.** Share of tries with our own shape:
+
+| Names | Round 12 | Part 3 (real materials only) | Part 4 (everyday words too) |
+|---|---|---|---|
+| 18 shapes in six ordinary materials | 94.1% | 93.5% | 92.9% |
+| 18 held-out names | 100% | 94.9% | 97.7% |
+
+- Part 4 minus part 3: -0.6 points (95% range -2.8 to +1.2) and +2.8 (0.0 to +7.4). Not a clear gain, so by the rule round 13 is the version after part 3. The 84 words are taken out of `variants.py` and the practice set again.
+- In the held-out names everything comes from two of them: cobalt boots 8 of 12 (round 12: 12, part 4: 12) and ruby dust 5 of 12 (12 and 7). The other 16 are right every time in all three.
+- Six everyday words nobody had looked at (watermelon, carrot, moss, snow, ghost, thunder): round 12 86% (half of the tries), round 13 76%.
+
+### Round 13, fixed tests (the version after part 3)
+
+| Fixed test | Round 12 | Round 13 |
+|---|---|---|
+| Error on unseen art | 0.175 | **0.141** |
+| Outline match, mirrored things we drew (crown, heart, skull ...) | 99.5% | 99.8% |
+| Outline match, round things we drew (coin, clock, donut ...) | 98% | 98% |
+| Outline match, known shapes in a material never drawn | 98% | 97% |
+| Outline match, mirrored shapes we never drew (vase, trophy cup, turtle shell, lantern) | 90% | 93% |
+| Outline match, round shapes we never drew (sunflower, shuriken, music disc, pearl) | 67% | 68% |
+| Left and right match of uneven things | 51% | 58% |
+| Armor and ingredients with at least 95% of our outline | 198 of 200 | 194 of 200 (ruby dust 0 of 4, cobalt boots 2 of 4) |
+| Tools with the right outline | 80 of 84 | 79 of 84 (war axe with two blades 0 of 4, coral axe 3 of 4) |
+| Copper sickle, never drawn before round 13 | 1 of 4 | 4 of 4 (drawn now) |
+| Mod pictures given out as copies, 16 names of 6 tries | 0 of 96 | 0 of 96 |
+| Too close to a reference icon | 0 of 376 | 0 of 372 |
+| A sprite of the collection given out as a copy | not practiced | 1 of 692 (a stone pebble) |
+
+- **Better:** it knows many more things. Vase, teapot, jellyfish, trophy cup and sickle can be told apart in four tries of four, by my own look.
+- **The owner's wand prompt:** dark shaft with gold on both ends in 4 of 4 tries, and a gold line near the top. Round 12: a green crystal. We practiced wands with caps and bands, but never dark oak with gold on both ends.
+- **Kept out of both sets:** the penguin is a white bird, the pretzel a round baked thing, the saxophone a curved brass-brown thing. Typewriter, accordion, roller skate and snail cannot be recognized. So it takes practice with a subject; being shown thousands of others helps only a little.
+- **Worse:** ruby dust and cobalt boots, and our shapes in everyday words.
+- Blind test 11 is ready for the owner: `feedback/blind-11/`. The app still uses round 12.
+
+### Blind test 11, result (1 January 2027)
+
+| Owner's average | Round 12 | Round 13 |
+|---|---|---|
+| Five names that failed in round 12 | 1.0 | **3.2** |
+| Five names that were good in round 12 | 5.0 | 4.8 |
+| All ten | 3.0 | **4.0** |
+
+| Name | Round 12 | Round 13 | Round 13 learned it from |
+|---|---|---|---|
+| clay vase | 1 | 5 | sprites |
+| copper sickle | 1 | 5 | our drawing |
+| guitar | 1 | 3 ("Can't tell what it is") | sprites |
+| teapot | 1 | 2 ("Odd shape", "Too busy", "Can't tell what it is") | sprites |
+| jellyfish | 1 | 1 ("Odd shape", "Can't tell what it is") | sprites |
+| donut | 5 ("Too busy", "Donut would look better angled") | 4 ("Too busy") | our drawing |
+| iron key, hourglass, emerald pickaxe, ruby helmet | 5 each | 5 each | our drawings (ruby helmet: other materials) |
+
+- **Round 13 is better:** higher on four of ten names, the same on five, one point lower on one (donut), which counts as a tie for a single name.
+- **What we draw ourselves works, sprites alone are a gamble.** The six names with our own drawings average 4.8. The four known only from sprites average 2.75, and the public model got 5, 3, 5 and 5 for them (vase, guitar, teapot, jellyfish) in blind test 10.
+- **My own look was too kind:** I had written that teapot and jellyfish can be told apart. The owner could not. My look at a sheet with the names printed on it is no test of whether something is recognizable.
+- **Why the sprites fall short:** up to 14 per subject, each different in angle, parts and colors. The model learns their average: the right rough mass, with the telling parts (spout, handle, tentacles) smeared.
+- **Donut:** calmer icing, and seen at an angle.
+- **How far to trust it:** one person, one picture per name.
+
+**Proposed for round 14, waiting for the owner:** draw the telling shapes ourselves. About 100 common things that only sprites taught so far (teapot, guitar, jellyfish, trophy cup, muffin, sunflower ...), plain and with few colors, a few versions each.
+Also an angled, calmer donut, ruby dust and cobalt boots. Test before it counts as done: someone who does not see the name has to recognize it.
+
+**Decision:** "Use round 13 for items, go ahead", said the owner. The app now uses round 13 for items and round 8 for blocks (`PAIR` in `app.py`, `python app.py preview`).
+
+## Round 14: common things drawn by ourselves (1 January 2027)
+
+**Drawings, done.** `things.py` draws 144 common things in 432 versions into `data/images/synthetic10`. Plain shapes, few colors, the telling part made clear (spout, strings, tentacles). Also an angled donut with six sprinkles in place of the old one, ruby dust and cobalt boots.
+Buckets, potions and bottles of something are left out, because the app fills the game's own.
+
+**A check that does not know the name.** CLIP (the full picture-and-text model whose text half we already use) picks a name for the picture out of a list of about 270. Tried first on 101 pictures the owner had already scored:
+
+| Owner said | Pictures | Right name first | In the first five |
+|---|---|---|---|
+| "Can't tell what it is" | 22 | 0 | 4 |
+| 5 | 48 | 26 | 32 |
+| 4 | 20 | 4 | 11 |
+| 1 to 3 | 33 | 1 | 8 |
+
+(The 22 are also counted in the other rows.) So a right first guess is good evidence, and a wrong one is not proof of a bad picture: ingots, dust and hoes the owner gave a 5 are often missed.
+
+| Same 144 names | Pictures | Right name first | In the first five |
+|---|---|---|---|
+| Our new drawings | 144 | 84% | 94% |
+| Round 13 | 288 (2 tries) | 27% | 48% |
+| Round 13, eight color versions never drawn | 16 | 6% | 31% |
+
+I redrew about 20 things the check or my own look found unclear. It still misses the paint palette, telescope, mace, arrow, paintbrush, flute, hand mirror and drum. I used this check while drawing, so the 84% is no independent proof.
+
+**Other checks on the drawings:** mirrored things are exact mirror images, none of the 432 is too close to a reference icon, none of the nine held-out words is practised. None of the 135 plain versions we practise is the same drawing as one of the 1,594 mod item pictures in our set. Nine names that a mod picture already has (umbrella, telescope, camera ...) are skipped; their color versions are ours.
+
+**Sprites:** the 128 subjects that go by the same names (1,616 pictures) are left out of the collection, as we did for tools and armor in round 13.
+
+**Training, the owner said "Train round 14":** go on from round 13 with the new drawings, same settings, about one to two hours here.
+
+**Tests, fixed before training:**
+1. The check above on the same names, seed 1409, two tries. Goal: right name first in at least 60% of the 144 things. The eight never drawn color versions (`HELD` in `things.py`) are counted apart.
+2. All fixed tests of round 13 again. Our shapes in usual, unusual and never seen materials may not fall by more than three points; symmetry, armor, ingredients, tools and copy checks as before.
+3. Blind test 12, round 13 against round 14, first try only, seed 6014: teapot, jellyfish, guitar, donut (weak in blind test 11), orange umbrella, yellow backpack (never drawn in that color), and iron key, hourglass, copper sickle, emerald pickaxe (good before).
+
+### Part 1 (2 January 2027)
+
+4,800 steps from round 13 in 42 minutes, without the 1,616 sprites of the same names. Error on unseen art 0.142 (round 13: 0.141).
+
+| Fixed test | Round 13 | Round 14, part 1 |
+|---|---|---|
+| Right name first without being told, 144 things, 288 pictures | 27% | 53% (goal 60%) |
+| The same, eight color versions never drawn, 16 pictures | 6% | 62% |
+| Our shape, usual materials | 93.5% | 92.0% |
+| Our shape, unusual materials (jade, topaz, coral ...) | 91.4% | 92.6% |
+| Our shape, seven materials never drawn (ivory, lava, cactus ...) | 66.4% | 69.8% |
+| Our shape, 18 names never drawn in round 13 (two are drawn now) | 94.9% | 99.5% |
+| Armor and ingredients with our outline | 194 of 200 | 198 of 200 |
+| Tools with the right outline | 79 of 84 | 79 of 84 |
+| Mod pictures given out as copies | 0 of 96 | 1 of 96 (a stack of coins) |
+
+Short of the goal, and busy things (bee, spider, ladybug, tent, light bulb) still come out dark and muddled. Found while looking for the reason:
+- Six names learned from an odd mod picture, or from two kinds at once: a folded umbrella, a telescope on a stand, a lump of toast, torn music discs, and stacks of gold and bronze coins (one of these came out as a copy). These 13 pictures are retired: no longer practised, still in the copy check.
+- Our four drawings under those names (umbrella, telescope, toast, music disc) are practised now.
+
+**Part 2:** 6,000 more steps, and our common things get half as much practice again (18% of our item practice before, 24% now).
+
+### Part 2 (2 January 2027)
+
+54 minutes. This is the version for blind test 12; the app stays on round 13 until the owner has scored it.
+
+| Fixed test | Round 13 | Part 1 | Part 2 |
+|---|---|---|---|
+| Right name first without being told, 144 things, 288 pictures | 27% | 53% | **75%** (goal 60%; our drawings themselves 84%) |
+| The same, eight color versions never drawn, 16 pictures | 6% | 62% | 56% |
+| Our shape, usual materials | 93.5% | 92.0% | 91.0% |
+| Our shape, unusual materials | 91.4% | 92.6% | 92.0% |
+| Our shape, seven materials never drawn | 66.4% | 69.8% | 68.3% |
+| Our shape, 18 names never drawn in round 13 (two are drawn now) | 94.9% | 99.5% | 100% |
+| Armor and ingredients with our outline | 194 of 200 | 198 of 200 | 197 of 200 |
+| Tools with the right outline | 79 of 84 | 79 of 84 | 78 of 84 |
+| Mod pictures given out as copies | 0 of 96 | 1 of 96 | 0 of 96 |
+| Error on unseen art | 0.141 | 0.142 | 0.144 |
+
+- **Within the limits, but not free.** Shapes in usual materials are 2.5 points lower than in round 13, and that is more than chance (95% range -5.2 to -0.3); rods and swords lose most. The limit was three points.
+- **Symmetry:** mirrored shapes never drawn 97.7 (93.1), round ones never drawn 87.3 (68.3), drawn mirrored ones 100 (99.8), uneven things unchanged at 57.4 (57.6). Markings on round things we draw are less even, 61.7 (67.0).
+- **Copies of mod pictures among the 304 common-things pictures:** 8 (round 13: 16). Bacon, camera, fried egg and yellow backpack still come out as the mod's own picture, because one mod picture has exactly that name. The app says so under the picture. None repeats a sprite of the collection.
+  Of the 378 pictures of our shapes, one is flagged (round 13: none): a square pumpkin plate against a square hardtack biscuit, same outline, 16% the same colors.
+- Three pictures (cooking pot twice, fried egg) have an outline close to a TerraFirmaCraft icon, by the strict rule.
+
+**Things nobody drew (added after the fixed tests, so not a fixed test).** All 144 things above were practised. So also 91 other names from CLIP's list, two tries each, seed 1409:
+
+| | Round 13, right name first | Round 14 | Round 13, in the first five | Round 14 |
+|---|---|---|---|---|
+| 65 names whose word is in some practice picture | 42% | 43% | 62% | 65% |
+| 26 names in no practice picture (penguin, phone, car, saxophone ...) | 12% | 21% | 46% | 40% |
+
+So the gain comes from drawing the things, and it does not spread to things that were not drawn: phone, computer, car, typewriter and binoculars are still dark lumps. With so few names, 12% against 21% can be chance.
+
+**Blind test 12** is ready (`feedback/blind-12`). Purple vase stands in for yellow backpack, which is a mod's picture in both rounds.
