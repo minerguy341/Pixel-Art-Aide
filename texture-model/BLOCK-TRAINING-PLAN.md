@@ -1277,6 +1277,7 @@ Short of the goal, and busy things (bee, spider, ladybug, tent, light bulb) stil
 - **Within the limits, but not free.** Shapes in usual materials are 2.5 points lower than in round 13, and that is more than chance (95% range -5.2 to -0.3); rods and swords lose most. The limit was three points.
 - **Symmetry:** mirrored shapes never drawn 97.7 (93.1), round ones never drawn 87.3 (68.3), drawn mirrored ones 100 (99.8), uneven things unchanged at 57.4 (57.6). Markings on round things we draw are less even, 61.7 (67.0).
 - **Copies of mod pictures among the 304 common-things pictures:** 8 (round 13: 16). Bacon, camera, fried egg and yellow backpack still come out as the mod's own picture, because one mod picture has exactly that name. The app says so under the picture. None repeats a sprite of the collection.
+  Of the 378 pictures of our shapes, one is flagged (round 13: none): a square pumpkin plate against a square hardtack biscuit, same outline, 16% the same colors.
 - Three pictures (cooking pot twice, fried egg) have an outline close to a TerraFirmaCraft icon, by the strict rule.
 
 **Things nobody drew (added after the fixed tests, so not a fixed test).** All 144 things above were practised. So also 91 other names from CLIP's list, two tries each, seed 1409:
