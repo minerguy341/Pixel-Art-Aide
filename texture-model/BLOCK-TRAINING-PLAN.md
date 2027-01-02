@@ -1228,9 +1228,31 @@ I redrew about 20 things the check or my own look found unclear. It still misses
 
 **Sprites:** the 128 subjects that go by the same names (1,616 pictures) are left out of the collection, as we did for tools and armor in round 13.
 
-**Training, waiting for the owner:** go on from round 13 with the new drawings, same settings, about one to two hours here.
+**Training, the owner said "Train round 14":** go on from round 13 with the new drawings, same settings, about one to two hours here.
 
 **Tests, fixed before training:**
 1. The check above on the same names, seed 1409, two tries. Goal: right name first in at least 60% of the 144 things. The eight never drawn color versions (`HELD` in `things.py`) are counted apart.
 2. All fixed tests of round 13 again. Our shapes in usual, unusual and never seen materials may not fall by more than three points; symmetry, armor, ingredients, tools and copy checks as before.
 3. Blind test 12, round 13 against round 14, first try only, seed 6014: teapot, jellyfish, guitar, donut (weak in blind test 11), orange umbrella, yellow backpack (never drawn in that color), and iron key, hourglass, copper sickle, emerald pickaxe (good before).
+
+### Part 1 (2 January 2027)
+
+4,800 steps from round 13 in 42 minutes, without the 1,616 sprites of the same names. Error on unseen art 0.142 (round 13: 0.141).
+
+| Fixed test | Round 13 | Round 14, part 1 |
+|---|---|---|
+| Right name first without being told, 144 things, 288 pictures | 27% | 53% (goal 60%) |
+| The same, eight color versions never drawn, 16 pictures | 6% | 62% |
+| Our shape, usual materials | 93.5% | 92.0% |
+| Our shape, unusual materials (jade, topaz, coral ...) | 91.4% | 92.6% |
+| Our shape, seven materials never drawn (ivory, lava, cactus ...) | 66.4% | 69.8% |
+| Our shape, 18 names never drawn in round 13 (two are drawn now) | 94.9% | 99.5% |
+| Armor and ingredients with our outline | 194 of 200 | 198 of 200 |
+| Tools with the right outline | 79 of 84 | 79 of 84 |
+| Mod pictures given out as copies | 0 of 96 | 1 of 96 (a stack of coins) |
+
+Short of the goal, and busy things (bee, spider, ladybug, tent, light bulb) still come out dark and muddled. Found while looking for the reason:
+- Six names learned from an odd mod picture, or from two kinds at once: a folded umbrella, a telescope on a stand, a lump of toast, torn music discs, and stacks of gold and bronze coins (one of these came out as a copy). These 13 pictures are retired: no longer practised, still in the copy check.
+- Our four drawings under those names (umbrella, telescope, toast, music disc) are practised now.
+
+**Part 2:** 6,000 more steps, and our common things get half as much practice again (18% of our item practice before, 24% now).

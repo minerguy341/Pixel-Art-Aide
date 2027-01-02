@@ -2154,7 +2154,7 @@ aaaaaaaaaaaaaaaa
 ..cccccz##zccc..
 """
 HELD={'green teapot','blue guitar','red jellyfish','purple vase','yellow backpack','orange umbrella','black top hat','pink muffin'}   # never drawn: to test a known thing in a new color
-W=dict(base=2.,version=1.)   # of 1 for a usual picture
+W=dict(base=3.,version=1.3)   # of 1 for a usual picture
 def read(t=THINGS):
     """-> one dict per thing, with its map"""
     L=[]
