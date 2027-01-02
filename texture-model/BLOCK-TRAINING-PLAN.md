@@ -1256,3 +1256,36 @@ Short of the goal, and busy things (bee, spider, ladybug, tent, light bulb) stil
 - Our four drawings under those names (umbrella, telescope, toast, music disc) are practised now.
 
 **Part 2:** 6,000 more steps, and our common things get half as much practice again (18% of our item practice before, 24% now).
+
+### Part 2 (2 January 2027)
+
+54 minutes. This is the version for blind test 12; the app stays on round 13 until the owner has scored it.
+
+| Fixed test | Round 13 | Part 1 | Part 2 |
+|---|---|---|---|
+| Right name first without being told, 144 things, 288 pictures | 27% | 53% | **75%** (goal 60%; our drawings themselves 84%) |
+| The same, eight color versions never drawn, 16 pictures | 6% | 62% | 56% |
+| Our shape, usual materials | 93.5% | 92.0% | 91.0% |
+| Our shape, unusual materials | 91.4% | 92.6% | 92.0% |
+| Our shape, seven materials never drawn | 66.4% | 69.8% | 68.3% |
+| Our shape, 18 names never drawn in round 13 (two are drawn now) | 94.9% | 99.5% | 100% |
+| Armor and ingredients with our outline | 194 of 200 | 198 of 200 | 197 of 200 |
+| Tools with the right outline | 79 of 84 | 79 of 84 | 78 of 84 |
+| Mod pictures given out as copies | 0 of 96 | 1 of 96 | 0 of 96 |
+| Error on unseen art | 0.141 | 0.142 | 0.144 |
+
+- **Within the limits, but not free.** Shapes in usual materials are 2.5 points lower than in round 13, and that is more than chance (95% range -5.2 to -0.3); rods and swords lose most. The limit was three points.
+- **Symmetry:** mirrored shapes never drawn 97.7 (93.1), round ones never drawn 87.3 (68.3), drawn mirrored ones 100 (99.8), uneven things unchanged at 57.4 (57.6). Markings on round things we draw are less even, 61.7 (67.0).
+- **Copies of mod pictures among the 304 common-things pictures:** 8 (round 13: 16). Bacon, camera, fried egg and yellow backpack still come out as the mod's own picture, because one mod picture has exactly that name. The app says so under the picture. None repeats a sprite of the collection.
+- Three pictures (cooking pot twice, fried egg) have an outline close to a TerraFirmaCraft icon, by the strict rule.
+
+**Things nobody drew (added after the fixed tests, so not a fixed test).** All 144 things above were practised. So also 91 other names from CLIP's list, two tries each, seed 1409:
+
+| | Round 13, right name first | Round 14 | Round 13, in the first five | Round 14 |
+|---|---|---|---|---|
+| 65 names whose word is in some practice picture | 42% | 43% | 62% | 65% |
+| 26 names in no practice picture (penguin, phone, car, saxophone ...) | 12% | 21% | 46% | 40% |
+
+So the gain comes from drawing the things, and it does not spread to things that were not drawn: phone, computer, car, typewriter and binoculars are still dark lumps. With so few names, 12% against 21% can be chance.
+
+**Blind test 12** is ready (`feedback/blind-12`). Purple vase stands in for yellow backpack, which is a mod's picture in both rounds.
